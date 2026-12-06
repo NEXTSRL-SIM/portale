@@ -303,6 +303,8 @@ html,body{overscroll-behavior:none}
 .ctop{display:flex;gap:6px;align-items:stretch}.ctop .tape{flex:1}.cst{flex:0 0 38px;border:0;border-radius:12px;background:#2f2b27;color:#efe7da;display:flex;align-items:center;justify-content:center}.cst[aria-pressed=true]{background:#b8452f;color:#fff}.cstoria{background:#0f0d0c;border-radius:14px;margin-top:6px;padding:4px;max-height:min(52vh,340px);overflow:auto;display:flex;flex-direction:column;gap:2px}.cstoria[hidden],.keys[hidden]{display:none!important}.ch{display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:right;border:0;background:none;color:#a99c8c;padding:8px 10px;border-radius:10px;font:500 14px/1.3 Inter}.ch b{color:#fff;font-weight:600}.ch small{grid-column:1/3;font-size:11px;color:#6f655a}.ch:active{background:#2f2b27}.chx{border:0;background:none;color:#d9826f;font:500 13px Inter;padding:10px}.ch0{color:#a99c8c;font:13px/1.4 Inter;padding:12px;margin:0}.tape b{color:#efe7da;font-weight:600}.k[data-k="( )"]{font-size:15px}
 .selL{position:absolute;inset:0;pointer-events:none;z-index:6}.selL i{position:absolute;border:1.5px solid #2f6fd6;background:#2f6fd61a;border-radius:6px}.selT{position:absolute;z-index:13;display:none;gap:2px;padding:4px;border-radius:14px;background:#1b1815;box-shadow:0 8px 22px #0006;white-space:nowrap}.selT.on{display:flex}.selT button{border:0;background:none;color:#efe7da;font:600 13px Inter,sans-serif;padding:8px 10px;border-radius:10px;min-height:38px}.selT button:active{background:#3a342d}.selT button[data-a=del]{color:#f08c78}.selT button[hidden]{display:none}
 .cbar{position:sticky;top:0;display:flex;gap:6px;padding:4px;background:#0f0d0c;z-index:1}.cbar button{border:0;border-radius:10px;background:#2f2b27;color:#efe7da;font:600 13px Inter;padding:9px 10px}.cbar .cgo{flex:1;background:#b8452f;color:#fff}.cbar .cgo:disabled{background:#3a342d;color:#8a7f72}.chr{display:flex;align-items:center}.chr .ch{flex:1}.cb{flex:0 0 26px;width:26px;height:26px;margin-left:6px;border-radius:50%;border:2px solid #6f655a;background:none}.cb[aria-pressed=true]{background:#b8452f;border-color:#b8452f;box-shadow:inset 0 0 0 3px #0f0d0c}
+.selP{position:absolute;z-index:14;display:none;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:#1b1815;box-shadow:0 8px 22px #0006;max-width:360px}.selP.on{display:flex}.selP small{color:#a99c8c;font:12px Inter}.spc{display:grid;grid-template-columns:repeat(8,30px);gap:6px}.spc button{width:30px;height:30px;border-radius:50%;border:2px solid #0006;box-shadow:inset 0 0 0 1px #fff3}.spf{display:grid;grid-template-columns:1fr 1fr;gap:6px}.spf button{border:0;border-radius:10px;background:#2f2b27;color:#efe7da;padding:8px 10px;text-align:left;display:flex;flex-direction:column;font:12px Inter}.spf b{font-weight:600;font-size:13px}.spf span{color:#a99c8c}.copt{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:6px 0 2px}.cfm{display:flex;gap:3px}.cfm button{border:0;border-radius:9px;background:#2f2b27;color:#efe7da;font:600 12px Inter;padding:6px 8px;min-height:30px}.cfm button[aria-pressed=true]{background:#efe7da;color:#171513}.ccl{display:flex;gap:5px}.ccl button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px #fff3}.ccl button[aria-pressed=true]{border-color:#efe7da}
+.selT{flex-wrap:wrap;justify-content:center;max-width:calc(100% - 8px);box-sizing:border-box}.selT button{padding:8px 9px}.selP{max-width:calc(100% - 8px);box-sizing:border-box}.copt{flex-wrap:wrap;row-gap:6px}.cfm button{white-space:nowrap}.ccl button{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -328,7 +330,7 @@ html,body{overscroll-behavior:none}
     <div class="tabs" id="tabs"></div>
     <div class="book" id="book">
      <canvas id="bgc" aria-hidden="true"></canvas><canvas id="cv" aria-label="Pagina del quaderno"></canvas><canvas id="lv" aria-hidden="true" style="pointer-events:none"></canvas>
-     <div class="hov" id="hov"></div><div class="selL" id="selL"></div><div class="selT" id="selT" role="toolbar" aria-label="Testo selezionato"><button data-a="l" aria-label="Allinea a sinistra">⇤ Sinistra</button><button data-a="c" aria-label="Allinea al centro">↔ Centro</button><button data-a="r" aria-label="Allinea a destra">Destra ⇥</button><button data-a="col" aria-label="Metti in colonna">☰ In colonna</button><button data-a="ed" aria-label="Modifica">Modifica</button><button data-a="del" aria-label="Elimina">Elimina</button><button data-a="x" aria-label="Fine">✕</button></div><div class="pgno" id="pg"></div><button class="ipn" id="ipPrev" aria-label="Pagina precedente">‹</button><button class="ipn r" id="ipNext" aria-label="Pagina successiva">›</button>
+     <div class="hov" id="hov"></div><div class="selL" id="selL"></div><div class="selP" id="selP"></div><div class="selT" id="selT" role="toolbar" aria-label="Testo selezionato"><button data-a="l" aria-label="Allinea a sinistra">⇤ Sinistra</button><button data-a="c" aria-label="Allinea al centro">↔ Centro</button><button data-a="r" aria-label="Allinea a destra">Destra ⇥</button><button data-a="col" aria-label="Metti in colonna">☰ In colonna</button><button data-a="col2" aria-label="Colore">● Colore</button><button data-a="fmt" aria-label="Formato">€ Formato</button><button data-a="ed" aria-label="Modifica">Modifica</button><button data-a="del" aria-label="Elimina">Elimina</button><button data-a="x" aria-label="Fine">✕</button></div><div class="pgno" id="pg"></div><button class="ipn" id="ipPrev" aria-label="Pagina precedente">‹</button><button class="ipn r" id="ipNext" aria-label="Pagina successiva">›</button>
      <div class="ruler" id="ruler"><div class="tk"></div><div class="deg" id="deg">0°</div><button class="rot" id="rot" aria-label="Ruota il righello">⟳</button></div>
     </div>
    </div></div></div>
@@ -445,7 +447,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.44 · 06/12/2026';
+const VERSIONE='1.45 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -465,7 +467,7 @@ function diario(){for(const k of dirtyKeys()){ensureIds(ST[k]);jOp('put',{c:ST[k
 const SYN={},VER={},BSYN={},LOADED={},BIG={},NEW=new Set();let PSYN={},syncing=false,again=false,BOOTED=false,JOUR={};
 const bookRow=(b,i)=>({id:b.id,nome:b.n,copertina:b.c,carta_colore:b.pc,carta:b.p,formato:b.fmt||'large',inizio:b.start||new Date().toISOString().slice(0,10),segnapagina:b.tabs||[],carte_pagina:b.pp||{},ordine:i});
 const bookSig=(b,i)=>JSON.stringify({...bookRow(b,i),id:undefined});
-const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH'];
+const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcCol','calcFmt'];
 function stato(t){const el=$('sync');if(el){el.textContent=t;el.dataset.s=t}}
 function togliQuaderno(id,msg){const i=S.books.findIndex(b=>b.id===id);if(i<0)return;const aperto=S.open===i;S.books.splice(i,1);for(const k of Object.keys(ST))if(k.startsWith(id+'#')){delete ST[k];jOp('delete',k)}delete S.pg[id];
  if(aperto)S.open=-1;else if(S.open>i)S.open--;view();if(msg)toast(msg,5000)}
@@ -890,7 +892,7 @@ cv.addEventListener('pointerleave',()=>{hov.style.display='none'});
 cv.addEventListener('pointerdown',e=>{closePops();hov.style.display='none';const W=book.clientWidth,H=book.clientHeight;RC=cv.getBoundingClientRect();const [ox,oy]=LOC(e,RC);
  if(tabPlace&&e.pointerType==='pen'){tabPlace=null;$('hint').classList.remove('on')}
  if(tabPlace){const c=tabPlace;tabPlace=null;$('hint').classList.remove('on');addTab(c,oy/H);return}
- if(place){const L=Array.isArray(place)?place:[place],nw=L.map((t,i)=>({t,x:ox/W,y:(oy+i*35)/H,c:'#1d3f8f',f:28}));page().push(...nw);place=null;$('hint').classList.remove('on');save();draw();if(nw.length>1){SEL=nw;SELK=pkey(pn());selDraw()}return}
+ if(place){const L=Array.isArray(place)?place:[place],nw=L.map((t,i)=>({t,x:ox/W,y:(oy+i*35)/H,c:S.calcCol||'#1d3f8f',f:28}));page().push(...nw);place=null;$('hint').classList.remove('on');save();draw();if(nw.length>1){SEL=nw;SELK=pkey(pn());selDraw()}return}
  const fingerSm=e.pointerType==='touch'&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
  if(!fingerSm&&!palmOk(e))return;
  if(S.tool!=='sposta'&&!fingerSm){const ts=hitT(ox,oy);if(ts){cv.setPointerCapture(e.pointerId);pend={s:ts,x:e.clientX,y:e.clientY,ox,oy,e0:e,lp:setTimeout(()=>{if(!pend)return;const p=pend;pend=null;if(!SEL.includes(p.s)){SEL=[p.s];SELK=pkey(pn())}selStartDrag(p);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},450)};return}if(SEL.length){SEL=[];selDraw()}}
@@ -934,13 +936,22 @@ function lassoDraw(){const L=$('selL');if(!lasso)return;L.innerHTML=`<svg width=
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 function lassoEnd(L){if(L.length<4){SEL=[];selDraw();return}const pg=visible();SEL=pg.filter(o=>{if(o.img||o.pi||o.stp){const b=sBoxN(o);return inPoly((b[0]+b[2])/2,(b[1]+b[3])/2,L)}if(o.p){if(o.k==='sfum'||o.k==='gomma')return false;let n=0,k=0;for(let i=0;i<o.p.length;i+=Math.max(1,o.p.length>>4)){n++;const W=book.clientWidth,H=book.clientHeight;if(inPoly(o.p[i][0]*W,o.p[i][1]*H,L))k++}return n&&k/n>=.6}
   if(o.t!=null){const b=sBoxN(o);return inPoly((b[0]+b[2])/2,(b[1]+b[3])/2,L)}return false});SELK=pkey(pn());if(!SEL.length)toast('Nessuna scritta dentro il giro');selDraw()}
+function selP(k){const P=$('selP'),T=$('selT');P.dataset.k=k||'';if(!k){P.classList.remove('on');return}
+ if(k==='col2')P.innerHTML=`<div class="spc">${COLS.map(c=>`<button data-pc="${c}" style="background:${c}" aria-label="Colore"></button>`).join('')}</div><small>Il colore va a testi, scritte a mano e post-it selezionati</small>`;
+ else P.innerHTML=`<div class="spf">${Object.entries(NFMT).map(([k2,v])=>`<button data-pf="${k2}"><b>${v.l}</b><span>${v.e}</span></button>`).join('')}</div><small>Cambia il formato dei numeri e dei risultati dopo «=»</small>`;
+ P.classList.add('on');P.style.left=Math.max(4,Math.min(book.clientWidth-(P.offsetWidth||360)-4,parseFloat(T.style.left)))+'px';P.style.top=(parseFloat(T.style.top)+T.offsetHeight+6)+'px'}
+$('selP').addEventListener('pointerdown',e=>e.stopPropagation());
+$('selP').onclick=e=>{const c=e.target.closest('[data-pc]'),f=e.target.closest('[data-pf]');if(!c&&!f)return;
+ for(const o of SEL){if(c){if(o.k==='gomma'||o.k==='sfum')continue;o.c=c.dataset.pc}else if(f&&o.t!=null&&!o.p&&!o.pi&&!o.stp){o.t=String(o.t).split('\n').map(l=>rifmt(l,f.dataset.pf)).join('\n')}}
+ save();draw();selDraw();selP(null)};
 function selDraw(){const L=$('selL'),T=$('selT');if(!L)return;let ok=false;try{ok=S.open>=0&&B()&&SELK===pkey(pn())}catch(_){}
- if(ok){const pg=page();SEL=SEL.filter(o=>pg.includes(o))}if(!ok||!SEL.length){SEL=[];L.innerHTML='';T.classList.remove('on');return}
+ if(ok){const pg=page();SEL=SEL.filter(o=>pg.includes(o))}if(!ok||!SEL.length){SEL=[];L.innerHTML='';T.classList.remove('on');selP(null);return}
  const W=book.clientWidth,H=book.clientHeight,U=units();let top=1e9,mx=1e9,Mx=-1e9;L.innerHTML=U.map(u=>{const [x0,y0,x1,y1]=u.b;top=Math.min(top,y0);mx=Math.min(mx,x0);Mx=Math.max(Mx,x1);return `<i style="left:${x0-5}px;top:${y0-4}px;width:${x1-x0+10}px;height:${y1-y0+8}px"></i>`}).join('');
- T.querySelector('[data-a="ed"]').hidden=!(SEL.length===1&&(SEL[0].pi||(SEL[0].t!=null&&!SEL[0].p&&!SEL[0].stp)));T.querySelector('[data-a="col"]').hidden=U.length<2;T.classList.add('on');const tw=T.offsetWidth||420;T.style.left=Math.max(4,Math.min(W-tw-4,(mx+Mx)/2-tw/2))+'px';T.style.top=(top>60?top-56:Math.min(H-50,top+60))+'px'}
+ T.querySelector('[data-a="ed"]').hidden=!(SEL.length===1&&(SEL[0].pi||(SEL[0].t!=null&&!SEL[0].p&&!SEL[0].stp)));T.querySelector('[data-a="col"]').hidden=U.length<2;T.querySelector('[data-a="fmt"]').hidden=!SEL.some(o=>o.t!=null&&!o.p&&!o.pi&&!o.stp&&/\d/.test(o.t));T.classList.add('on');const tw=Math.min(T.offsetWidth||420,W-8),th=T.offsetHeight||50;T.style.left=Math.max(4,Math.min(W-tw-4,(mx+Mx)/2-tw/2))+'px';T.style.top=(top>th+10?top-th-6:Math.min(H-th-4,top+60))+'px'}
 $('selT').addEventListener('pointerdown',e=>e.stopPropagation());
 $('selT').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,W=book.clientWidth,H=book.clientHeight;
- if(a==='x'){SEL=[];selDraw();return}
+ if(a==='x'){SEL=[];selP(null);selDraw();return}
+ if(a==='col2'||a==='fmt'){selP($('selP').dataset.k===a?null:a);return}
  if(a==='ed'){const s0=SEL[0];SEL=[];selDraw();editText(s0);return}
  if(a==='del'){const pg=page();for(const o of SEL){const i=pg.indexOf(o);if(i>=0)pg.splice(i,1)}SEL=[];save();draw();selDraw();return}
  const U=units(),one=U.length===1,mv=(u,nx0,ny0)=>shiftIt(u.it,nx0-u.b[0],ny0==null?0:ny0-u.b[1]);
@@ -1158,7 +1169,7 @@ $('mGrafo').onclick=()=>{closePops();openClaude();$('grafo').click()};
 /* --- calcolatrice (iPad e iPhone) --- */
 const KEYS=['C','( )','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','⌫','0',',','='];
 const CLK=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>`;
-const calcHtml=p=>`<div class="ctop"><button class="cst" id="${p}hist" aria-label="Storico dei conti" aria-pressed="false">${CLK}</button><div class="tape" id="${p}tape" aria-live="polite"></div></div><div class="cstoria" id="${p}storia" hidden></div><div class="disp" id="${p}disp">0</div><div class="keys" id="${p}keys">${KEYS.map(k=>`<button class="k ${'÷×−+='.includes(k)?'op':['C','( )','%','⌫'].includes(k)?'fn':''}" data-k="${k}" aria-label="${k==='( )'?'Parentesi':k==='⌫'?'Cancella':k}">${k}</button>`).join('')}</div><button class="put" id="${p}put">Scrivi sulla pagina…</button>`;
+const calcHtml=p=>`<div class="ctop"><button class="cst" id="${p}hist" aria-label="Storico dei conti" aria-pressed="false">${CLK}</button><div class="tape" id="${p}tape" aria-live="polite"></div></div><div class="copt" id="${p}opt"></div><div class="cstoria" id="${p}storia" hidden></div><div class="disp" id="${p}disp">0</div><div class="keys" id="${p}keys">${KEYS.map(k=>`<button class="k ${'÷×−+='.includes(k)?'op':['C','( )','%','⌫'].includes(k)?'fn':''}" data-k="${k}" aria-label="${k==='( )'?'Parentesi':k==='⌫'?'Cancella':k}">${k}</button>`).join('')}</div><button class="put" id="${p}put">Scrivi sulla pagina…</button>`;
 $('calcpop').innerHTML=calcHtml('i');$('pcalc').innerHTML=calcHtml('p');
 /* percentuale come sulle calcolatrici: a+b% = a+a·b/100, a−b% = a−a·b/100, a×b% e b% da solo = b/100 */
 function pct(js){let g=0;while(js.includes('%')&&g++<20){const i=js.indexOf('%');let j=i;while(j>0&&/[\d.]/.test(js[j-1]))j--;const n=js.slice(j,i);if(!n)return null;let k=j;while(k>0&&js[k-1]===' ')k--;const op=js[k-1];
@@ -1167,24 +1178,33 @@ function pct(js){let g=0;while(js.includes('%')&&g++<20){const i=js.indexOf('%')
 const calc=s=>{let js=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.');if(js.includes('%'))js=pct(js);if(js==null||!/^[\d+\-*/(). ]+$/.test(js))return null;try{const v=Function('return ('+js+')')();return isFinite(v)?v:null}catch(e){return null}};
 const CS={i:{ex:'',res:'0'},p:{ex:'',res:'0'}};
 const fmtN=v=>(Math.round(v*100)/100).toLocaleString('it-IT');
+const numTxt=r=>String(r).replace(/[€\s.]/g,'').replace(/,0+$/,'');
+const NFMT={n:{l:'Numero',e:'1.234,5',f:v=>fmtN(v)},eur:{l:'Euro',e:'€ 1.234,50',f:v=>'€ '+v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})},eur0:{l:'Euro intero',e:'€ 1.235',f:v=>'€ '+Math.round(v).toLocaleString('it-IT')},d2:{l:'Due decimali',e:'1.234,50',f:v=>v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})}};
+const fmtC=v=>(NFMT[S.calcFmt]||NFMT.n).f(v);
+const parseIt=t=>{const x=parseFloat(numTxt(t).replace(',','.'));return isFinite(x)?x:null};
+/* rifà il formato del risultato (dopo l'ultimo «=») o del numero da solo */
+function rifmt(t,k){const f=(NFMT[k]||NFMT.n).f,i=t.lastIndexOf('=');if(i>=0){const v=parseIt(t.slice(i+1));return v==null?t:t.slice(0,i+1)+' '+f(v)}const v=parseIt(t);return v==null||!/^[\s€\d.,\-]+$/.test(t)?t:f(v)}
 const CSEL=new Set();
+const CCOL=['#1d3f8f','#1f1b16','#b8452f','#2e6b4f','#6a3d8f','#e8762b'];
+function calcOpt(){['i','p'].forEach(p=>{const o=$(p+'opt');if(!o)return;const c=S.calcCol||'#1d3f8f',f=S.calcFmt||'n';o.innerHTML=`<div class="cfm">${Object.entries(NFMT).map(([k,v])=>`<button data-fmt="${k}" aria-pressed="${k===f}" title="${v.l}">${k==='n'?'123':k==='eur'?'€ 0,00':k==='eur0'?'€ 0':'0,00'}</button>`).join('')}</div><div class="ccl">${CCOL.map(x=>`<button data-ccol="${x}" aria-pressed="${x===c}" aria-label="Colore" style="background:${x}"></button>`).join('')}</div>`})}
 function calcStoria(){const H=Array.isArray(S.calcH)?S.calcH:[];['i','p'].forEach(p=>{const t=$(p+'tape'),st=$(p+'storia');if(!t)return;
  t.innerHTML=H.slice(-3).map(h=>`<div>${escH(h.e)} = <b>${escH(h.r)}</b></div>`).join('');t.scrollTop=1e9;
  st.innerHTML=H.length?`<div class="cbar"><button data-all="1">${CSEL.size===H.length?'Togli tutti':'Scegli tutti'}</button><button class="cgo" data-go="1" ${CSEL.size?'':'disabled'}>Scrivi sulla pagina${CSEL.size?' i '+CSEL.size+' scelti':''}</button></div>`+H.slice().reverse().map((h,i)=>{const n=H.length-1-i;return `<div class="chr"><button class="cb" data-sel="${n}" aria-pressed="${CSEL.has(n)}" aria-label="Scegli questo conto"></button><button class="ch" data-i="${n}"><span>${escH(h.e)}</span><b>= ${escH(h.r)}</b><small>${escH(h.q||'')}</small></button></div>`}).join('')+`<button class="chx" data-x="1">Svuota lo storico</button>`:'<p class="ch0">Nessun conto ancora. I conti fatti con «=» compaiono qui, anche sull\'altro dispositivo.</p>'})}
 ['i','p'].forEach(p=>{$(p+'keys').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,s=CS[p];
  if(k==='C'){s.ex='';s.res='0'}else if(k==='⌫')s.ex=s.ex.slice(0,-1);
  else if(k==='( )'){const o=(s.ex.match(/\(/g)||[]).length,c=(s.ex.match(/\)/g)||[]).length,last=s.ex.slice(-1);s.ex+=(o>c&&/[\d)%,]/.test(last))?')':'('}
- else if(k==='='){const v=calc(s.ex);if(v!==null&&!/[+×÷−%]/.test(s.ex.replace(/^\(?−/,''))){s.res=fmtN(v);s.ex=''}else if(v!==null){s.res=fmtN(v);const H=Array.isArray(S.calcH)?S.calcH:[];H.push({e:s.ex,r:s.res,q:new Date().toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});S.calcH=H.slice(-60);s.ex='';calcStoria();save()}else toast('Conto non valido')}
- else{if(!s.ex&&s.res!=='0'&&'÷×−+%'.includes(k))s.ex=s.res.replace(/\./g,'');s.ex+=k}$(p+'disp').textContent=s.ex||s.res};
+ else if(k==='='){const v=calc(s.ex);if(v!==null&&!/[+×÷−%]/.test(s.ex.replace(/^\(?−/,''))){s.res=fmtN(v);s.ex=''}else if(v!==null){s.res=fmtC(v);const H=Array.isArray(S.calcH)?S.calcH:[];H.push({e:s.ex,r:s.res,q:new Date().toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});S.calcH=H.slice(-60);s.ex='';calcStoria();save()}else toast('Conto non valido')}
+ else{if(!s.ex&&s.res!=='0'&&'÷×−+%'.includes(k))s.ex=numTxt(s.res);s.ex+=k}$(p+'disp').textContent=s.ex||s.res};
+ $(p+'opt').onclick=e=>{const f=e.target.closest('[data-fmt]'),c=e.target.closest('[data-ccol]');if(f){S.calcFmt=f.dataset.fmt;const s=CS[p];const v=parseIt(s.res);if(v!=null&&!s.ex){s.res=fmtC(v);$(p+'disp').textContent=s.res}}if(c)S.calcCol=c.dataset.ccol;if(f||c){calcOpt();save()}};
  $(p+'hist').onclick=()=>{const st=$(p+'storia'),on=st.hidden;st.hidden=!on;$(p+'keys').hidden=on;$(p+'hist').setAttribute('aria-pressed',on);if(on)calcStoria()};
  $(p+'storia').onclick=e=>{if(e.target.closest('[data-x]')){S.calcH=[];CSEL.clear();save();calcStoria();return}
   const H0=S.calcH||[];const sb=e.target.closest('[data-sel]');if(sb){const n=+sb.dataset.sel;CSEL.has(n)?CSEL.delete(n):CSEL.add(n);calcStoria();return}
   if(e.target.closest('[data-all]')){if(CSEL.size===H0.length)CSEL.clear();else H0.forEach((_,n)=>CSEL.add(n));calcStoria();return}
   if(e.target.closest('[data-go]')){const L=[...CSEL].sort((a,b)=>a-b).map(n=>H0[n]).filter(Boolean).map(h=>h.e+' = '+h.r);if(!L.length)return;CSEL.clear();calcStoria();
    if(PH&&p==='p'){if(R&&remoteOn){R.emit('posa',{l:L});toast('Ora tocca la pagina sull\'iPad dove vuoi i conti')}else toast('iPad non collegato');return}
-   if(S.open<0)return;place=L;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere i '+L.length+' conti';$('hint').classList.add('on');return}const b=e.target.closest('[data-i]');if(!b)return;const h=(S.calcH||[])[+b.dataset.i];if(!h)return;const s=CS[p];s.ex=(s.ex&&/[+\-×÷−(]$/.test(s.ex)?s.ex:'')+h.r.replace(/\./g,'');$(p+'disp').textContent=s.ex;$(p+'storia').hidden=true;$(p+'keys').hidden=false;$(p+'hist').setAttribute('aria-pressed','false')};
+   if(S.open<0)return;place=L;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere i '+L.length+' conti';$('hint').classList.add('on');return}const b=e.target.closest('[data-i]');if(!b)return;const h=(S.calcH||[])[+b.dataset.i];if(!h)return;const s=CS[p];s.ex=(s.ex&&/[+\-×÷−(]$/.test(s.ex)?s.ex:'')+numTxt(h.r);$(p+'disp').textContent=s.ex;$(p+'storia').hidden=true;$(p+'keys').hidden=false;$(p+'hist').setAttribute('aria-pressed','false')};
  $(p+'put').onclick=()=>{const H=S.calcH||[],l=H[H.length-1];if(!l)return;const txt=l.e+' = '+l.r;if(PH&&p==='p'){if(R&&remoteOn){R.emit('posa',{t:txt});toast('Ora tocca la pagina sull\'iPad dove vuoi il risultato')}else toast('iPad non collegato');return}if(S.open<0)return;place=txt;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere il risultato';$('hint').classList.add('on')}});
-setTimeout(()=>{try{calcStoria()}catch(e){}},0);
+setTimeout(()=>{try{calcStoria();calcOpt()}catch(e){}},0);
 
 /* --- pannello iPhone --- */
 function phone(){const t=S.tool;$('ptools').innerHTML=slotsHtml(true);if(document.body.classList.contains('solo-phone')){$('pcmd').innerHTML=pcmdHtml();try{openPop()}catch(e){}return}
