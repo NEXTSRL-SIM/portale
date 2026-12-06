@@ -445,7 +445,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.43 · 06/12/2026';
+const VERSIONE='1.44 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -918,9 +918,10 @@ const end=()=>{audioOff();
 cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 
 /* --- selezione dei testi posati (conti, scritte): tocco = seleziona, tenere premuto = sposta, barra = allinea --- */
-function hitT(x,y){const s=hit(x,y);return s&&s.t!=null&&!s.p&&!s.pi&&!s.img&&!s.stp?s:null}
+function hitT(x,y){const s=hit(x,y);return s&&!s.p&&(s.t!=null||s.pi||s.img||s.stp)?s:null}
 function tW(s){ctx.save();ctx.font=s.font||`${s.f||28}px Caveat, cursive`;const L=String(s.t).split('\n');const w=Math.max(...L.map(l=>ctx.measureText(l).width));ctx.restore();return{w,lh:s.lh||(s.f||28),n:L.length,f:s.f||28}}
 function sBoxN(o){const W=book.clientWidth,H=book.clientHeight;if(o.p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of o.p){const x=q[0]*W,y=q[1]*H;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const m=(o.w||2)/2;return[x0-m,y0-m,x1+m,y1+m]}
+ if(o.pi||o.img)return[o.x*W,o.y*H,(o.x+o.w)*W,(o.y+o.h)*H];if(o.stp){const r=o.f*H*.6;return[o.x*W-r,o.y*H-r,o.x*W+r,o.y*H+r]}
  const t=tW(o),x=o.x*W,y=o.y*H;return[x,y-t.f*.85,x+t.w,y+t.lh*(t.n-1)+t.f*.3]}
 /* gruppi da allineare: ogni testo da solo; i tratti a mano raccolti per riga (si sovrappongono in altezza) */
 function units(){const W=book.clientWidth,H=book.clientHeight,U=[],st=[];for(const o of SEL){if(o.p)st.push({o,b:sBoxN(o)});else U.push({it:[o],b:sBoxN(o)})}
@@ -931,12 +932,12 @@ function insideSel(x,y){if(!SEL.length)return false;try{if(SELK!==pkey(pn()))ret
 function selStartDrag(p){mdrag={x:p.x,y:p.y,dx:0,dy:0,it:SEL.slice(),moved:false};selDraw()}
 function lassoDraw(){const L=$('selL');if(!lasso)return;L.innerHTML=`<svg width="100%" height="100%" style="position:absolute;inset:0;overflow:visible"><path d="M${lasso.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}Z" fill="#2f6fd612" stroke="#2f6fd6" stroke-width="1.5" stroke-dasharray="6 4"/></svg>`}
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
-function lassoEnd(L){if(L.length<4){SEL=[];selDraw();return}const pg=visible();SEL=pg.filter(o=>{if(o.img||o.pi||o.stp)return false;if(o.p){if(o.k==='sfum'||o.k==='gomma')return false;let n=0,k=0;for(let i=0;i<o.p.length;i+=Math.max(1,o.p.length>>4)){n++;const W=book.clientWidth,H=book.clientHeight;if(inPoly(o.p[i][0]*W,o.p[i][1]*H,L))k++}return n&&k/n>=.6}
+function lassoEnd(L){if(L.length<4){SEL=[];selDraw();return}const pg=visible();SEL=pg.filter(o=>{if(o.img||o.pi||o.stp){const b=sBoxN(o);return inPoly((b[0]+b[2])/2,(b[1]+b[3])/2,L)}if(o.p){if(o.k==='sfum'||o.k==='gomma')return false;let n=0,k=0;for(let i=0;i<o.p.length;i+=Math.max(1,o.p.length>>4)){n++;const W=book.clientWidth,H=book.clientHeight;if(inPoly(o.p[i][0]*W,o.p[i][1]*H,L))k++}return n&&k/n>=.6}
   if(o.t!=null){const b=sBoxN(o);return inPoly((b[0]+b[2])/2,(b[1]+b[3])/2,L)}return false});SELK=pkey(pn());if(!SEL.length)toast('Nessuna scritta dentro il giro');selDraw()}
 function selDraw(){const L=$('selL'),T=$('selT');if(!L)return;let ok=false;try{ok=S.open>=0&&B()&&SELK===pkey(pn())}catch(_){}
  if(ok){const pg=page();SEL=SEL.filter(o=>pg.includes(o))}if(!ok||!SEL.length){SEL=[];L.innerHTML='';T.classList.remove('on');return}
  const W=book.clientWidth,H=book.clientHeight,U=units();let top=1e9,mx=1e9,Mx=-1e9;L.innerHTML=U.map(u=>{const [x0,y0,x1,y1]=u.b;top=Math.min(top,y0);mx=Math.min(mx,x0);Mx=Math.max(Mx,x1);return `<i style="left:${x0-5}px;top:${y0-4}px;width:${x1-x0+10}px;height:${y1-y0+8}px"></i>`}).join('');
- T.querySelector('[data-a="ed"]').hidden=!(SEL.length===1&&!SEL[0].p);T.querySelector('[data-a="col"]').hidden=U.length<2;T.classList.add('on');const tw=T.offsetWidth||420;T.style.left=Math.max(4,Math.min(W-tw-4,(mx+Mx)/2-tw/2))+'px';T.style.top=(top>60?top-56:Math.min(H-50,top+60))+'px'}
+ T.querySelector('[data-a="ed"]').hidden=!(SEL.length===1&&(SEL[0].pi||(SEL[0].t!=null&&!SEL[0].p&&!SEL[0].stp)));T.querySelector('[data-a="col"]').hidden=U.length<2;T.classList.add('on');const tw=T.offsetWidth||420;T.style.left=Math.max(4,Math.min(W-tw-4,(mx+Mx)/2-tw/2))+'px';T.style.top=(top>60?top-56:Math.min(H-50,top+60))+'px'}
 $('selT').addEventListener('pointerdown',e=>e.stopPropagation());
 $('selT').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,W=book.clientWidth,H=book.clientHeight;
  if(a==='x'){SEL=[];selDraw();return}
