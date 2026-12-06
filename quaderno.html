@@ -303,7 +303,7 @@ html,body{overscroll-behavior:none}
 </head>
 <body>
 <div class="screen" id="screen">
- <div class="lib" id="lib"><div class="lh"><div><h2>I tuoi quaderni</h2><p class="sub" style="margin:0">Tocca una copertina per aprirla · <span id="chi"></span> · <button class="lnk" id="esci">Esci</button></p></div><div class="chips" id="shz" role="group" aria-label="Grandezza delle copertine"><button data-z="150">Piccole</button><button data-z="210">Medie</button><button data-z="290">Grandi</button></div></div><div class="shelf" id="shelf"></div></div>
+ <div class="lib" id="lib"><div class="lh"><div><h2>I tuoi quaderni <span class="vtag" id="verL" style="vertical-align:middle;font-size:12px"></span></h2><p class="sub" style="margin:0">Tocca una copertina per aprirla · <span id="chi"></span> · <button class="lnk" id="esci">Esci</button></p></div><div class="chips" id="shz" role="group" aria-label="Grandezza delle copertine"><button data-z="150">Piccole</button><button data-z="210">Medie</button><button data-z="290">Grandi</button></div></div><div class="shelf" id="shelf"></div></div>
 
  <div class="open" id="open">
   <div class="hd">
@@ -441,7 +441,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.33 · 06/12/2026';
+const VERSIONE='1.34 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -810,12 +810,20 @@ let SCRB=null;function sBox(s,W,H){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q
 function scratch(c,W,H,bx){const k=c.getTransform().a||1;if(!SCR)SCR=document.createElement('canvas');const sw=Math.ceil(W*k),sh=Math.ceil(H*k);if(SCR.width!==sw||SCR.height!==sh){SCR.width=sw;SCR.height=sh;SCRB=null}const x=SCR.getContext('2d');x.setTransform(1,0,0,1,0,0);if(SCRB){x.clearRect(SCRB[0],SCRB[1],SCRB[2],SCRB[3])}else x.clearRect(0,0,sw,sh);SCRB=bx?[Math.floor(bx[0]*k),Math.floor(bx[1]*k),Math.ceil((bx[2]-bx[0])*k)+2,Math.ceil((bx[3]-bx[1])*k)+2]:null;x.setTransform(k,0,0,k,0,0);return x}
 function wrapText(c,t,maxW){const out=[];for(const para of String(t).split('\n')){let l='';for(const w of para.split(' ')){const tr=l?l+' '+w:w;if(c.measureText(tr).width>maxW&&l){out.push(l);l=w}else l=tr}out.push(l)}return out}
 const SMF=['carbone','pastello','matita','colore','acq','sfumino'];
-const SMT=document.createElement('canvas'),SMX=SMT.getContext('2d');
-const SMK={};function smMask(px){px=Math.max(4,Math.round(px));if(SMK[px])return SMK[px];const m=document.createElement('canvas');m.width=m.height=px;const g=m.getContext('2d'),gr=g.createRadialGradient(px/2,px/2,0,px/2,px/2,px/2);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.7)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,px,px);return SMK[px]=m}
-function smudge(c,s,W,H,from){const cvs=c.canvas,k=cvs.width/W,r=Math.max(5,s.w*1.1),D=Math.ceil(2*r*k);if(SMT.width<D+2){SMT.width=SMT.height=D+2}const M=smMask(D);
- for(let i=Math.max(1,from||1);i<s.p.length;i++){const a=s.p[i-1],b2=s.p[i],x0=a[0]*W,y0=a[1]*H,x1=b2[0]*W,y1=b2[1]*H,d=Math.hypot(x1-x0,y1-y0),st=Math.max(1,Math.ceil(d/(r*.5))),dx=(x1-x0)/st,dy=(y1-y0)/st,pr=b2[2]==null?.5:b2[2],al=.26+.22*pr;
-  for(let j=1;j<=st;j++){const x=x0+dx*j,y=y0+dy*j,px=x-dx,py=y-dy;SMX.setTransform(1,0,0,1,0,0);SMX.globalCompositeOperation='copy';try{SMX.drawImage(cvs,(px-r)*k,(py-r)*k,D,D,0,0,D,D)}catch(e){continue}SMX.globalCompositeOperation='destination-in';SMX.drawImage(M,0,0);SMX.globalCompositeOperation='source-over';
-   c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=al;c.globalCompositeOperation='destination-out';c.drawImage(M,(x-r)*k,(y-r)*k,D,D);c.globalCompositeOperation='lighter';c.drawImage(SMT,0,0,D,D,(x-r)*k,(y-r)*k,D,D);c.restore()}}}
+const SMK2={};function smMask2(D){if(SMK2[D])return SMK2[D];const m=new Float32Array(D*D),h=D/2;for(let y=0;y<D;y++)for(let x=0;x<D;x++){const t=Math.hypot(x+.5-h,y+.5-h)/h;m[y*D+x]=t<.55?1-.3*t/.55:t<1?.7*(1-(t-.55)/.45):0}return SMK2[D]=m}
+/* sfumino: una sola lettura della zona per tratto, il resto in memoria (Safari rallenta moltissimo se si legge la tela a ogni passo) */
+function smudge(c,s,W,H,from){const P=s.p;const i0=Math.max(1,from||1);if(P.length<2||i0>=P.length)return;const cvs=c.canvas,k=cvs.width/W,r=Math.max(5,s.w*1.1),R=r*k,D=Math.max(4,Math.ceil(2*R));
+ let mx=1e9,my=1e9,Mx=-1e9,My=-1e9;for(let i=i0-1;i<P.length;i++){const x=P[i][0]*W*k,y=P[i][1]*H*k;if(x<mx)mx=x;if(x>Mx)Mx=x;if(y<my)my=y;if(y>My)My=y}
+ const bx=Math.max(0,Math.floor(mx-R-2)),by=Math.max(0,Math.floor(my-R-2)),ex=Math.min(cvs.width,Math.ceil(Mx+R+2)),ey=Math.min(cvs.height,Math.ceil(My+R+2)),bw=ex-bx,bh=ey-by;if(bw<=0||bh<=0)return;
+ let img;try{img=c.getImageData(bx,by,bw,bh)}catch(e){return}const d=img.data,n=bw*bh,F=new Float32Array(n*4);
+ for(let i=0;i<n*4;i+=4){const a=d[i+3]/255;F[i]=d[i]*a;F[i+1]=d[i+1]*a;F[i+2]=d[i+2]*a;F[i+3]=d[i+3]}
+ const M=smMask2(D),T=new Float32Array(D*D*4);
+ for(let i=i0;i<P.length;i++){const a=P[i-1],b2=P[i],x0=a[0]*W,y0=a[1]*H,x1=b2[0]*W,y1=b2[1]*H,dd=Math.hypot(x1-x0,y1-y0),st=Math.max(1,Math.ceil(dd/(r*.5))),dx=(x1-x0)/st,dy=(y1-y0)/st,pr=b2[2]==null?.5:b2[2],al=.26+.22*pr;
+  for(let j=1;j<=st;j++){const x=x0+dx*j,y=y0+dy*j,sx=Math.round((x-dx-r)*k)-bx,sy=Math.round((y-dy-r)*k)-by,tx=Math.round((x-r)*k)-bx,ty=Math.round((y-r)*k)-by;
+   for(let yy=0;yy<D;yy++){const Y=sy+yy,o=yy*D*4;if(Y<0||Y>=bh){T.fill(0,o,o+D*4);continue}for(let xx=0;xx<D;xx++){const X=sx+xx,q=o+xx*4;if(X<0||X>=bw){T[q]=T[q+1]=T[q+2]=T[q+3]=0}else{const z=(Y*bw+X)*4;T[q]=F[z];T[q+1]=F[z+1];T[q+2]=F[z+2];T[q+3]=F[z+3]}}}
+   for(let yy=0;yy<D;yy++){const Y=ty+yy;if(Y<0||Y>=bh)continue;for(let xx=0;xx<D;xx++){const X=tx+xx;if(X<0||X>=bw)continue;const m=M[yy*D+xx]*al;if(m<=0)continue;const z=(Y*bw+X)*4,q=(yy*D+xx)*4;F[z]+=(T[q]-F[z])*m;F[z+1]+=(T[q+1]-F[z+1])*m;F[z+2]+=(T[q+2]-F[z+2])*m;F[z+3]+=(T[q+3]-F[z+3])*m}}}}
+ for(let i=0;i<n*4;i+=4){const A=F[i+3];if(A<.5){d[i]=d[i+1]=d[i+2]=d[i+3]=0;continue}const f=255/A;d[i]=F[i]*f;d[i+1]=F[i+1]*f;d[i+2]=F[i+2]*f;d[i+3]=A}
+ c.putImageData(img,bx,by)}
 function compose(c,s,W,H,b){
  if(s.clr)return;
  if(s.k==='sfum'){smudge(c,s,W,H,1);return}
@@ -1077,7 +1085,7 @@ $('mShare').onclick=async()=>{closePops();const bl=await pageBlob();const f=new 
  saveImg(bl)};
 function saveImg(bl){const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=fname();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 $('mSave').onclick=async()=>{closePops();saveImg(await pageBlob())};
-$('ver').textContent=VERSIONE;$('verP').textContent='v'+VERSIONE.split(' ')[0];$('verI').textContent='v'+VERSIONE.split(' ')[0];$('riprova').onclick=()=>boot();
+$('ver').textContent=VERSIONE;$('verP').textContent='v'+VERSIONE.split(' ')[0];$('verI').textContent='v'+VERSIONE.split(' ')[0];$('verL').textContent='v'+VERSIONE.split(' ')[0];$('riprova').onclick=()=>boot();
 $('aGo').onclick=entra;$('aPw').addEventListener('keydown',e=>{if(e.key==='Enter')entra()});
 $('esci').onclick=async()=>{await saveNow();let t=0;while(syncing&&t<60){await sleep(250);t++}if(dirtyKeys().length||$('sync').dataset.s==='non salvato'){toast('Non posso uscire: ci sono scritte non ancora salvate. Controlla la connessione e riprova.',6000);return}try{await fetch(SBURL+'/functions/v1/portale-accesso',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({azione:'esci',token:TOKEN})})}catch(e){}TOKEN='';try{localStorage.removeItem('portale_token')}catch(e){}location.reload()};
 $('mRen').onclick=()=>{closePops();editing={ren:true};$('tT').textContent='Nome del quaderno';$('tTxt').value=B().n;$('tdlg').classList.add('on')};
