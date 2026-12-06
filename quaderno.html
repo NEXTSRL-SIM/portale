@@ -292,6 +292,7 @@ body.solo-phone.astvia #pquick{display:none!important}
 .gres{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 2px 14px;border-bottom:1px solid #f0f0f0;color:#202124}.gres .gs{display:flex;align-items:center;gap:10px;margin-bottom:4px}.gres .gs img{width:26px;height:26px;border-radius:50%;background:#f1f3f4;padding:4px;box-sizing:border-box}.gres .gs b{display:block;font:400 14px Arial,Inter,sans-serif;color:#202124}.gres .gs small{display:block;font:400 12px Arial,Inter,sans-serif;color:#4d5156;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:330px}.gres h3{font:400 20px/1.3 Arial,Inter,sans-serif;color:#1a0dab;margin:2px 0 4px}.gres p{font:400 14px/1.58 Arial,Inter,sans-serif;color:#4d5156;margin:0}.gres p i{color:#70757a;font-style:normal}
 .gai{border-radius:16px;background:#f8fafd;border:1px solid #e1e7f0;padding:14px 16px;margin:8px 0 10px;font:15px/1.6 Arial,Inter,sans-serif;color:#202124}.gai b{display:flex;align-items:center;gap:6px;font:500 13px Arial,Inter,sans-serif;color:#444;margin-bottom:6px}.gcount{font:13px Arial,sans-serif;color:#70757a;margin:4px 0 6px}
 .open.web .bar{overflow-x:auto;scrollbar-width:none}.open.web .bar::-webkit-scrollbar{display:none}
+.fsask{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:150;display:none;border:0;border-radius:22px;background:#161514e6;color:#f3ead9;padding:22px 30px;font:600 18px Inter,sans-serif;box-shadow:0 20px 50px #0008}.fsask small{display:block;font-weight:400;font-size:13px;opacity:.7;margin-top:6px}.fsask.on{display:block}
 </style>
 </head>
 <body>
@@ -400,6 +401,7 @@ body.solo-phone.astvia #pquick{display:none!important}
 
 <div class="trayxl" id="trayxl" role="dialog" aria-label="Scegli il colore"><div class="tt"><span id="trayT">Scegli il colore</span><button id="trayOk">Fatto</button></div><div id="trayB"></div></div>
 <div class="dlg libdlg" id="libdlg" role="dialog" aria-modal="true" aria-labelledby="libT"><div class="card"><h3 id="libT">Quaderno</h3><label for="libN">Nome</label><input type="text" id="libN" maxlength="80"><div class="row" style="margin-top:12px"><button class="btn pr" id="libSave">Salva il nome</button><button class="btn" id="libOpen">Apri</button></div><div class="row" style="margin-top:10px"><button class="btn dg" id="libDel" style="width:100%">Elimina il quaderno</button></div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn" id="libClose">Chiudi</button></div></div></div>
+<button class="fsask" id="fsAsk">⤢ Tocca qui per lo schermo intero<small>l'iPad vuole un tocco sullo schermo</small></button>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -432,7 +434,7 @@ S.books.forEach(b=>{b.tabs=b.tabs||[]});if(!T(S.tool))S.tool='roller';
 const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),ms||3500)};
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
-const VERSIONE='1.19 · 06/12/2026';
+const VERSIONE='1.20 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -1184,6 +1186,8 @@ $('plink').onclick=()=>{if(!remoteOn)return;const k=ASTQUI?'torna':'prendi';if(s
 $('remb').onclick=()=>{PREFTEL=false;setPhone(false);if(R&&remoteOn)R.emit('stato',{...toolState(),ph:false})};
 async function aggiorna(tutti){toast('Salvo e aggiorno…');try{await saveNow();let t=0;while(syncing&&t<40){await sleep(250);t++}}catch(e){}if(tutti&&R&&remoteOn){try{R.emit('ricarica',{})}catch(e){}await sleep(500)}location.reload()}
 $('aggBtn').onclick=()=>aggiorna(true);
+function fsRemoto(){const f=document.fullscreenElement||document.webkitFullscreenElement;if(f||$('open').classList.contains('fs')){fsSet(false);$('fsAsk').classList.remove('on');return}$('open').classList.add('fs');setTimeout(()=>{layout();size()},120);$('fsAsk').classList.add('on')}
+$('fsAsk').onclick=()=>{$('fsAsk').classList.remove('on');fsSet(true)};
 function doCmd(d){if(PH||!d||S.open<0&&d.x!=='torna'&&d.x!=='prendi')return;const x=d.x;
  if(x==='undo'||x==='redo'||x==='prev'||x==='next')$(x).click();
  else if(x==='rul'){S.ruler.on=!S.ruler.on;save();ruler();bar()}
@@ -1191,9 +1195,9 @@ function doCmd(d){if(PH||!d||S.open<0&&d.x!=='torna'&&d.x!=='prendi')return;cons
  else if(x==='obj')toggle('objp');
  else if(x==='clr')clearPage();
  else if(x==='set'&&(d.k==='snd'||d.k==='palm')){S[d.k]=!!d.v;if(d.k==='snd'&&!S.snd)audioOff();save();mSync();toast(d.k==='snd'?(S.snd?'Suoni accesi':'Suoni spenti'):(S.palm?'Appoggio del palmo attivo':'Appoggio del palmo spento'))}
- else if(x==='fs')fsSet(!$('open').classList.contains('fs'));
+ else if(x==='fs')fsRemoto();
  else if(x==='mclick'&&['mWeb','mRead','mGrafo','mShare','mSave','mRen'].includes(d.id))$(d.id).click();
- else if(x==='mclick'&&d.id==='mFs')fsSet(!$('open').classList.contains('fs'));
+ else if(x==='mclick'&&d.id==='mFs')fsRemoto();
  else if(x==='all')$('allBtn').click();
  else if(x==='web')webSet(!$('open').classList.contains('web'));
  else if(x==='torna'){PREFTEL=false;setPhone(false)}
