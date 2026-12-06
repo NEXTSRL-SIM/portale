@@ -445,7 +445,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.42 · 06/12/2026';
+const VERSIONE='1.43 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -871,7 +871,7 @@ function flipSound(len){if(!S.snd)return;len=len||1;try{ensureAC();AC.resume();c
  const th=AC.createOscillator(),tg=AC.createGain();th.frequency.setValueAtTime(130,T0+D*.8);th.frequency.exponentialRampToValueAtTime(55,T0+D*.95);tg.gain.setValueAtTime(0,T0+D*.8);tg.gain.linearRampToValueAtTime(.045*len,T0+D*.81);tg.gain.setTargetAtTime(0,T0+D*.82,.03);th.connect(tg).connect(AC.destination);th.start(T0+D*.8);th.stop(T0+D+.2)}catch(e){}}
 
 /* --- scrittura con la Pencil: pressione, inclinazione, direzione, passaggio sopra la pagina --- */
-let pend=null,mdrag=null,SEL=[],SELK='';let cur=null,place=null,penSeen=false,RC=null,snapping=false,drag=null;
+let pend=null,mdrag=null,lasso=null,SEL=[],SELK='';let cur=null,place=null,penSeen=false,RC=null,snapping=false,drag=null;
 const palmOk=e=>{if(e.pointerType==='pen'){penSeen=true;return true}if(e.pointerType==='touch'){if((e.width||0)>40||(e.height||0)>40)return false;if(S.palm&&penSeen)return false}return true};
 const R4=v=>Math.round(v*1e4)/1e4,R2=v=>Math.round(v*100)/100,R2n=v=>v==null?null:Math.round(v*100)/100;
 const PR=e=>e.pointerType==='pen'?Math.max(.02,e.pressure||0):.5;
@@ -894,7 +894,7 @@ cv.addEventListener('pointerdown',e=>{closePops();hov.style.display='none';const
  const fingerSm=e.pointerType==='touch'&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
  if(!fingerSm&&!palmOk(e))return;
  if(S.tool!=='sposta'&&!fingerSm){const ts=hitT(ox,oy);if(ts){cv.setPointerCapture(e.pointerId);pend={s:ts,x:e.clientX,y:e.clientY,ox,oy,e0:e,lp:setTimeout(()=>{if(!pend)return;const p=pend;pend=null;if(!SEL.includes(p.s)){SEL=[p.s];SELK=pkey(pn())}selStartDrag(p);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},450)};return}if(SEL.length){SEL=[];selDraw()}}
- if(S.tool==='sposta'){const s=hit(ox,oy);if(!s)return;cv.setPointerCapture(e.pointerId);drag={s,x:e.clientX,y:e.clientY,sx:s.x,sy:s.y,moved:false};return}
+ if(S.tool==='sposta'){const s=hit(ox,oy);if(s&&SEL.includes(s)){cv.setPointerCapture(e.pointerId);selStartDrag({x:e.clientX,y:e.clientY});return}if(!s||insideSel(ox,oy)){cv.setPointerCapture(e.pointerId);if(insideSel(ox,oy)){selStartDrag({x:e.clientX,y:e.clientY});return}lasso=[[ox,oy]];SEL=[];selDraw();return}cv.setPointerCapture(e.pointerId);drag={s,x:e.clientX,y:e.clientY,sx:s.x,sy:s.y,moved:false};return}
  beginStroke(e,ox,oy)});
 function beginStroke(e,ox,oy){const W=book.clientWidth,H=book.clientHeight;const fingerSm=e.pointerType==='touch'&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
  cv.setPointerCapture(e.pointerId);audioOn(S.tool);let x=ox,y=oy;const sp=snap(x,y);snapping=!!sp;if(sp)[x,y]=sp;
@@ -902,7 +902,8 @@ function beginStroke(e,ox,oy){const W=book.clientWidth,H=book.clientHeight;const
  if(t==='sfum')return;if(WET(t))live();else dabs(ctx,cur,W,H,0,cur.st)}
 cv.addEventListener('pointermove',e=>{
  if(pend){if(Math.hypot(e.clientX-pend.x,e.clientY-pend.y)>8){clearTimeout(pend.lp);const p=pend;pend=null;if(SEL.length){SEL=[];selDraw()}beginStroke(p.e0,p.ox,p.oy)}else return}
- if(mdrag){const r=book.getBoundingClientRect();const dx=(e.clientX-mdrag.x)/r.width,dy=(e.clientY-mdrag.y)/r.height;mdrag.it.forEach((o,i)=>{o.x=mdrag.o[i][0]+dx;o.y=mdrag.o[i][1]+dy});if(!mdrag.q){mdrag.q=1;requestAnimationFrame(()=>{mdrag.q=0;draw();selDraw()})}return}
+ if(lasso){const [x,y]=LOC(e,RC);const l=lasso[lasso.length-1];if(Math.hypot(x-l[0],y-l[1])>3){lasso.push([x,y]);lassoDraw()}return}
+ if(mdrag){const r=book.getBoundingClientRect(),W=book.clientWidth,H=book.clientHeight;const dx=(e.clientX-mdrag.x)/r.width*W,dy=(e.clientY-mdrag.y)/r.height*H;shiftIt(mdrag.it,dx-mdrag.dx,dy-mdrag.dy);mdrag.dx=dx;mdrag.dy=dy;if(Math.abs(dx)+Math.abs(dy)>3)mdrag.moved=true;if(!mdrag.q){const m=mdrag;m.q=1;requestAnimationFrame(()=>{m.q=0;EPOCH++;draw();selDraw()})}return}
  if(drag){const r=book.getBoundingClientRect();const dx=(e.clientX-drag.x)/r.width,dy=(e.clientY-drag.y)/r.height;if(Math.abs(dx)+Math.abs(dy)>.004)drag.moved=true;drag.s.x=drag.sx+dx;drag.s.y=drag.sy+dy;if(!drag.q){drag.q=1;requestAnimationFrame(()=>{drag.q=0;draw()})}return}
  if(!cur||(e.pointerType==='touch'&&cur.k!=='sfum'&&!palmOk(e)))return;const W=book.clientWidth,H=book.clientHeight;const n0=cur.p.length,rc=RC||cv.getBoundingClientRect();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];
  for(const v of(ev.length?ev:[e])){let x=(v.clientX-rc.left)/rc.width*W,y=(v.clientY-rc.top)/rc.height*H;if(snapping){const sp=snap(x,y);if(sp)[x,y]=sp}cur.p.push([R4(x/W),R4(y/H),R2(PR(v)),Date.now()-cur.t0,R2n(AL(v)),R2n(AZ(v))])}
@@ -910,7 +911,8 @@ cv.addEventListener('pointermove',e=>{
  if(cur.k==='sfum'){smudge(ctx,cur,W,H,n0);return}if(WET(cur.k)){if(!live.q){live.q=1;requestAnimationFrame(()=>{live.q=0;live()})}}else dabs(ctx,cur,W,H,n0,cur.st)});
 const end=()=>{audioOff();
  if(pend){clearTimeout(pend.lp);const s0=pend.s;pend=null;const i=SEL.indexOf(s0);if(SELK!==pkey(pn()))SEL=[];if(i>=0)SEL.splice(i,1);else SEL.push(s0);SELK=pkey(pn());selDraw();return}
- if(mdrag){mdrag=null;save();draw();selDraw();return}
+ if(lasso){const L=lasso;lasso=null;lassoEnd(L);return}
+ if(mdrag){const m=mdrag;mdrag=null;if(m.moved){save();draw()}selDraw();return}
  if(drag){const d=drag;drag=null;if(!d.moved&&(d.s.pi||(d.s.t!=null&&!d.s.p)))editText(d.s);save();draw();return}
  if(cur){const s=cur;cur=null;delete s.st;page().push(s);if(WET(s.k))compose(ctx,s,book.clientWidth,book.clientHeight);live();save()}};
 cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
@@ -918,21 +920,33 @@ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 /* --- selezione dei testi posati (conti, scritte): tocco = seleziona, tenere premuto = sposta, barra = allinea --- */
 function hitT(x,y){const s=hit(x,y);return s&&s.t!=null&&!s.p&&!s.pi&&!s.img&&!s.stp?s:null}
 function tW(s){ctx.save();ctx.font=s.font||`${s.f||28}px Caveat, cursive`;const L=String(s.t).split('\n');const w=Math.max(...L.map(l=>ctx.measureText(l).width));ctx.restore();return{w,lh:s.lh||(s.f||28),n:L.length,f:s.f||28}}
-function selStartDrag(p){mdrag={x:p.x,y:p.y,it:SEL.slice(),o:SEL.map(o=>[o.x,o.y])};selDraw()}
+function sBoxN(o){const W=book.clientWidth,H=book.clientHeight;if(o.p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of o.p){const x=q[0]*W,y=q[1]*H;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const m=(o.w||2)/2;return[x0-m,y0-m,x1+m,y1+m]}
+ const t=tW(o),x=o.x*W,y=o.y*H;return[x,y-t.f*.85,x+t.w,y+t.lh*(t.n-1)+t.f*.3]}
+/* gruppi da allineare: ogni testo da solo; i tratti a mano raccolti per riga (si sovrappongono in altezza) */
+function units(){const W=book.clientWidth,H=book.clientHeight,U=[],st=[];for(const o of SEL){if(o.p)st.push({o,b:sBoxN(o)});else U.push({it:[o],b:sBoxN(o)})}
+ st.sort((a,b)=>a.b[1]-b.b[1]);for(const x of st){const h=x.b[3]-x.b[1];const u=U.find(u=>u.it[0].p&&Math.min(u.b[3],x.b[3])-Math.max(u.b[1],x.b[1])>Math.min(h,u.b[3]-u.b[1])*.35);
+  if(u){u.it.push(x.o);u.b=[Math.min(u.b[0],x.b[0]),Math.min(u.b[1],x.b[1]),Math.max(u.b[2],x.b[2]),Math.max(u.b[3],x.b[3])]}else U.push({it:[x.o],b:x.b.slice()})}return U}
+function shiftIt(it,dx,dy){if(!dx&&!dy)return;const W=book.clientWidth,H=book.clientHeight,ax=dx/W,ay=dy/H;for(const o of it){if(o.p){for(const q of o.p){q[0]=R4(q[0]+ax);q[1]=R4(q[1]+ay)}}else{o.x+=ax;o.y+=ay}}}
+function insideSel(x,y){if(!SEL.length)return false;try{if(SELK!==pkey(pn()))return false}catch(_){return false}return units().some(u=>x>=u.b[0]-8&&x<=u.b[2]+8&&y>=u.b[1]-8&&y<=u.b[3]+8)}
+function selStartDrag(p){mdrag={x:p.x,y:p.y,dx:0,dy:0,it:SEL.slice(),moved:false};selDraw()}
+function lassoDraw(){const L=$('selL');if(!lasso)return;L.innerHTML=`<svg width="100%" height="100%" style="position:absolute;inset:0;overflow:visible"><path d="M${lasso.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}Z" fill="#2f6fd612" stroke="#2f6fd6" stroke-width="1.5" stroke-dasharray="6 4"/></svg>`}
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function lassoEnd(L){if(L.length<4){SEL=[];selDraw();return}const pg=visible();SEL=pg.filter(o=>{if(o.img||o.pi||o.stp)return false;if(o.p){if(o.k==='sfum'||o.k==='gomma')return false;let n=0,k=0;for(let i=0;i<o.p.length;i+=Math.max(1,o.p.length>>4)){n++;const W=book.clientWidth,H=book.clientHeight;if(inPoly(o.p[i][0]*W,o.p[i][1]*H,L))k++}return n&&k/n>=.6}
+  if(o.t!=null){const b=sBoxN(o);return inPoly((b[0]+b[2])/2,(b[1]+b[3])/2,L)}return false});SELK=pkey(pn());if(!SEL.length)toast('Nessuna scritta dentro il giro');selDraw()}
 function selDraw(){const L=$('selL'),T=$('selT');if(!L)return;let ok=false;try{ok=S.open>=0&&B()&&SELK===pkey(pn())}catch(_){}
  if(ok){const pg=page();SEL=SEL.filter(o=>pg.includes(o))}if(!ok||!SEL.length){SEL=[];L.innerHTML='';T.classList.remove('on');return}
- const W=book.clientWidth,H=book.clientHeight;let top=1e9,mx=1e9,Mx=-1e9;L.innerHTML=SEL.map(o=>{const m=tW(o),x=o.x*W-5,y=o.y*H-m.f*.9,h=m.lh*(m.n-1)+m.f*1.25;top=Math.min(top,y);mx=Math.min(mx,x);Mx=Math.max(Mx,x+m.w+10);return `<i style="left:${x}px;top:${y}px;width:${m.w+10}px;height:${h}px"></i>`}).join('');
- T.querySelector('[data-a="ed"]').hidden=SEL.length!==1;T.querySelector('[data-a="col"]').hidden=SEL.length<2;T.classList.add('on');const tw=T.offsetWidth||420;T.style.left=Math.max(4,Math.min(W-tw-4,(mx+Mx)/2-tw/2))+'px';T.style.top=(top>60?top-52:Math.min(H-50,top+60))+'px'}
+ const W=book.clientWidth,H=book.clientHeight,U=units();let top=1e9,mx=1e9,Mx=-1e9;L.innerHTML=U.map(u=>{const [x0,y0,x1,y1]=u.b;top=Math.min(top,y0);mx=Math.min(mx,x0);Mx=Math.max(Mx,x1);return `<i style="left:${x0-5}px;top:${y0-4}px;width:${x1-x0+10}px;height:${y1-y0+8}px"></i>`}).join('');
+ T.querySelector('[data-a="ed"]').hidden=!(SEL.length===1&&!SEL[0].p);T.querySelector('[data-a="col"]').hidden=U.length<2;T.classList.add('on');const tw=T.offsetWidth||420;T.style.left=Math.max(4,Math.min(W-tw-4,(mx+Mx)/2-tw/2))+'px';T.style.top=(top>60?top-56:Math.min(H-50,top+60))+'px'}
 $('selT').addEventListener('pointerdown',e=>e.stopPropagation());
 $('selT').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,W=book.clientWidth,H=book.clientHeight;
  if(a==='x'){SEL=[];selDraw();return}
  if(a==='ed'){const s0=SEL[0];SEL=[];selDraw();editText(s0);return}
  if(a==='del'){const pg=page();for(const o of SEL){const i=pg.indexOf(o);if(i>=0)pg.splice(i,1)}SEL=[];save();draw();selDraw();return}
- const M=SEL.map(o=>({o,...tW(o)})),one=M.length===1;
- if(a==='l'){const x=one?.07*W:Math.min(...M.map(m=>m.o.x*W));M.forEach(m=>m.o.x=x/W)}
- else if(a==='r'){const R=one?.93*W:Math.max(...M.map(m=>m.o.x*W+m.w));M.forEach(m=>m.o.x=(R-m.w)/W)}
- else if(a==='c'){const C=one?W/2:M.reduce((t,m)=>t+m.o.x*W+m.w/2,0)/M.length;M.forEach(m=>m.o.x=(C-m.w/2)/W)}
- else if(a==='col'){M.sort((p,q)=>p.o.y-q.o.y);const R=Math.max(...M.map(m=>m.o.x*W+m.w)),st=Math.max(...M.map(m=>m.f))*1.25;let y=M[0].o.y*H;M.forEach(m=>{m.o.x=(R-m.w)/W;m.o.y=y/H;y+=m.lh*(m.n-1)+st})}
+ const U=units(),one=U.length===1,mv=(u,nx0,ny0)=>shiftIt(u.it,nx0-u.b[0],ny0==null?0:ny0-u.b[1]);
+ if(a==='l'){const x=one?.07*W:Math.min(...U.map(u=>u.b[0]));U.forEach(u=>mv(u,x))}
+ else if(a==='r'){const R=one?.93*W:Math.max(...U.map(u=>u.b[2]));U.forEach(u=>mv(u,R-(u.b[2]-u.b[0])))}
+ else if(a==='c'){const C=one?W/2:U.reduce((t,u)=>t+(u.b[0]+u.b[2])/2,0)/U.length;U.forEach(u=>mv(u,C-(u.b[2]-u.b[0])/2))}
+ else if(a==='col'){U.sort((p,q)=>p.b[1]-q.b[1]);const R=Math.max(...U.map(u=>u.b[2])),gap=Math.max(8,Math.min(...U.map(u=>u.b[3]-u.b[1]))*.35);let y=U[0].b[1];U.forEach(u=>{mv(u,R-(u.b[2]-u.b[0]),y);y+=u.b[3]-u.b[1]+gap})}
  save();draw();selDraw()};
 
 /* --- testo di post-it e ritagli --- */
