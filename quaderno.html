@@ -296,6 +296,8 @@ body.solo-phone.astvia #pquick{display:none!important}
 .vtag{font:500 11px Inter,sans-serif;color:#a39c90;border:1px solid #ffffff22;border-radius:10px;padding:2px 7px;margin-left:8px;white-space:nowrap}
 .two .bookwrap{z-index:3}.two .book{overflow:visible}.two .book>canvas{border-radius:inherit}.two .ruler{width:150%}
 html,body{overscroll-behavior:none}body{position:fixed;inset:0;width:100%}
+.cvw{align-self:end;display:flex;flex-direction:column}.cvw>.cover{width:100%}
+.cvname{color:#2d2620!important;text-align:left!important;font-size:15px!important}.cover.new .cv{aspect-ratio:3/4}
 </style>
 </head>
 <body>
@@ -437,7 +439,7 @@ S.books.forEach(b=>{b.tabs=b.tabs||[]});if(!T(S.tool))S.tool='roller';
 const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),ms||3500)};
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
-const VERSIONE='1.26 · 06/12/2026';
+const VERSIONE='1.27 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
