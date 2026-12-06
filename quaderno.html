@@ -441,7 +441,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.32 · 06/12/2026';
+const VERSIONE='1.33 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -577,7 +577,7 @@ function layout(){const b=B();if(!b)return;const a=fmtOf(b);const two=!!S.two&&!
  const n=pn(),left=n%2===0;$('wrap').classList.toggle('left',two&&left);$('otherW').classList.toggle('right',two&&left);
  if(two){const m=left?n+1:n-1;$('otherW').style.display='';$('otherW').dataset.n=m;$('opg').textContent=m>=1?'pagina '+m:''}}
 function endpaper(x,W,H){const b=B();x.fillStyle=PCOL[b.pc===5?5:1][1];x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(grain(),'repeat');x.fillRect(0,0,W,H);x.fillStyle=b.pc===5?'#bbb':'#8a7c68';x.font='600 11px Inter, sans-serif';x.fillText('QUESTO QUADERNO APPARTIENE A',W*.14,H*.3);x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(W*.14,H*.3+34);x.lineTo(W*.86,H*.3+34);x.stroke();x.font='700 26px Caveat, cursive';x.fillText(UTENTE||'',W*.14,H*.3+28);x.font='600 30px Newsreader, serif';x.fillText(b.n,W*.14,H*.18);x.font='500 10px Inter, sans-serif';x.fillText('Next · Move Energy',W*.14,H*.92)}
-function drawOther(){if(!S.two||closed)return;const m=+$('otherW').dataset.n;const W=book.clientWidth,H=book.clientHeight,c=$('oc'),d=devicePixelRatio||1;c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);if(m>=1){const k='o'+pkey(m),arr=ST[pkey(m)]||[],sig=aid(arr)+'|'+arr.length+'|'+EPOCH+'|'+c.width+'x'+c.height+'|'+paperOf(B(),m)+B().pc;const e=PC.get(k);if(e&&e.sig===sig){x.setTransform(1,0,0,1,0,0);x.drawImage(e.cv,0,0);return}render(x,W,H,m);const cv2=(e&&e.cv)||document.createElement('canvas');cv2.width=c.width;cv2.height=c.height;cv2.getContext('2d').drawImage(c,0,0);PC.set(k,{sig,cv:cv2});if(PC.size>6)PC.delete(PC.keys().next().value)}else endpaper(x,W,H)}
+function drawOther(){if(!S.two||closed)return;const m=+$('otherW').dataset.n;const W=book.clientWidth,H=book.clientHeight,c=$('oc'),d=devicePixelRatio||1;c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);if(m>=1){const k='o'+pkey(m),arr=ST[pkey(m)]||[],sig=aid(arr)+'|'+arr.length+'|'+EPOCH+'|'+c.width+'x'+c.height+'|'+paperOf(B(),m)+B().pc;const e=PC.get(k);if(e&&e.sig===sig){x.setTransform(1,0,0,1,0,0);x.drawImage(e.cv,0,0);return}render(x,W,H,m);const cv2=(e&&e.cv)||document.createElement('canvas');cv2.width=c.width;cv2.height=c.height;cv2.getContext('2d').drawImage(c,0,0);PC.set(k,{sig,cv:cv2});pcTrim()}else endpaper(x,W,H)}
 $('otherW').addEventListener('pointerdown',e=>{const m=+$('otherW').dataset.n;if(!(m>=1))return;e.preventDefault();S.pg[B().id]=m;redo=[];layout();size();draw();save();try{cv.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType,pressure:e.pressure,tiltX:e.tiltX,tiltY:e.tiltY,isPrimary:e.isPrimary,buttons:e.buttons,button:e.button}))}catch(_){}});
 $('spreadBtn').onclick=()=>{S.two=!S.two;save();layout();requestAnimationFrame(size)};
 function size(){layout();const W=book.clientWidth,H=book.clientHeight;if(!W)return;const zs=(typeof Z!=='undefined'&&Z)?Z.s:1;const d=Math.min(3,(devicePixelRatio||1)*zs);for(const [c,x] of [[cv,ctx],[bgc,bctx],[lv,lctx]]){c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0)}draw()}
@@ -830,11 +830,11 @@ function compose(c,s,W,H,b){
  dabs(c,s,W,H,0,newSt(s))}
 function visible(n){return page(n).filter(s=>!s.clr)}
 function render(c,W,H,n){const b=B();bg(c,W,H,b,n||pn());for(const s of visible(n))compose(c,s,W,H,b)}
-let EPOCH=0;const PC=new Map(),AID=new WeakMap();let AIDN=0;const aid=a=>{if(!AID.has(a))AID.set(a,++AIDN);return AID.get(a)};
+let EPOCH=0;const PC=new Map();function pcTrim(){while(PC.size>2){const k=PC.keys().next().value,e=PC.get(k);if(e&&e.cv){e.cv.width=0;e.cv.height=0}PC.delete(k)}}const AID=new WeakMap();let AIDN=0;const aid=a=>{if(!AID.has(a))AID.set(a,++AIDN);return AID.get(a)};
 function strokesCached(c,W,H,n){const k=pkey(n),arr=ST[k]||[],cw=c.canvas.width,ch=c.canvas.height,sig=aid(arr)+'|'+arr.length+'|'+EPOCH+'|'+cw+'x'+ch;const e=PC.get(k);c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cw,ch);c.restore();
  if(e&&e.sig===sig){c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(e.cv,0,0);c.restore();return}
  for(const s of arr)if(!s.clr)compose(c,s,W,H);
- const cv2=(e&&e.cv)||document.createElement('canvas');cv2.width=cw;cv2.height=ch;cv2.getContext('2d').drawImage(c.canvas,0,0);PC.set(k,{sig,cv:cv2});if(PC.size>6){PC.delete(PC.keys().next().value)}}
+ const cv2=(e&&e.cv)||document.createElement('canvas');cv2.width=cw;cv2.height=ch;cv2.getContext('2d').drawImage(c.canvas,0,0);PC.set(k,{sig,cv:cv2});pcTrim()}
 function draw(){const W=book.clientWidth,H=book.clientHeight,b=B();if(!b)return;bg(bctx,W,H,b,pn());strokesCached(ctx,W,H,pn());$('pg').textContent='pagina '+pn();tabs();layout();drawOther()}
 function pageCanvas(){const W=book.clientWidth,H=book.clientHeight,c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);render(x,W,H);return c}
 function live(){const W=book.clientWidth,H=book.clientHeight;lctx.clearRect(0,0,W,H);if(!cur||!WET(cur.k))return;wet(lctx,cur,W,H);lv.style.opacity=WALPHA(cur);lv.style.mixBlendMode='multiply'}
@@ -1154,6 +1154,17 @@ $('libClose').onclick=()=>$('libdlg').classList.remove('on');
 $('libOpen').onclick=()=>{$('libdlg').classList.remove('on');const c=document.querySelector(`.cover[data-i="${LIBI}"]`);if(c)c.click()};
 $('libSave').onclick=()=>{const b=S.books[LIBI];if(!b)return;const n=$('libN').value.trim().slice(0,80);if(n){b.n=n;save();shelf();toast('Nome cambiato')}$('libdlg').classList.remove('on')};
 $('libDel').onclick=async()=>{const el=$('libDel'),b=S.books[LIBI];if(!b)return;if(!el.dataset.c){el.dataset.c='1';el.textContent='Sì, elimina «'+b.n+'» per sempre';return}if(syncing){toast('Sto salvando: riprova tra un attimo.');return}try{if(!NEW.has(b.id))await api('elimina_quaderno',{id:b.id})}catch(e){if(e.codice!=='sparito'){toast('Non riesco a eliminarlo: '+e.message);return}}NEW.delete(b.id);togliQuaderno(b.id);save();shelf();$('libdlg').classList.remove('on');toast('Quaderno eliminato')};
+
+
+/* --- diagnostica: errori e lentezze, salvati nelle impostazioni per poterli leggere --- */
+const DIAG={err:[],slow:[],lag:0,dirty:false};
+const dPush=(a,x)=>{a.push(x);if(a.length>15)a.shift();DIAG.dirty=true};
+addEventListener('error',e=>{dPush(DIAG.err,{t:new Date().toISOString().slice(11,19),m:String(e.message||e.error||'').slice(0,200),l:e.lineno||0,c:e.colno||0});try{toast('Errore: '+String(e.message||'').slice(0,90))}catch(_){}});
+addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reason.message||e.reason||'');if(/server non risponde|sessione/.test(m))return;dPush(DIAG.err,{t:new Date().toISOString().slice(11,19),m:'promessa: '+m.slice(0,200)})});
+const timed=(name,fn)=>function(...a){const t0=performance.now();try{return fn.apply(this,a)}finally{const d=performance.now()-t0;if(d>300)dPush(DIAG.slow,{t:new Date().toISOString().slice(11,19),f:name,ms:Math.round(d),pg:(S.open>=0&&B())?pn():0})}};
+draw=timed('draw',draw);size=timed('size',size);
+{let last=performance.now();setInterval(()=>{const n=performance.now(),lag=n-last-1000;last=n;if(lag>DIAG.lag+200){DIAG.lag=Math.round(lag);DIAG.dirty=true}},1000)}
+setInterval(()=>{if(!DIAG.dirty||!BOOTED||PH)return;DIAG.dirty=false;api('impostazioni',{patch:{diag:{v:VERSIONE,quando:new Date().toISOString(),ua:navigator.userAgent.slice(0,140),err:DIAG.err,slow:DIAG.slow,lag:DIAG.lag,pagine:Object.keys(ST).length}}}).catch(()=>{})},15000);
 
 /* --- striscia web a sinistra --- */
 
