@@ -295,9 +295,10 @@ body.solo-phone.astvia #pquick{display:none!important}
 .fsask{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:150;display:none;border:0;border-radius:22px;background:#161514e6;color:#f3ead9;padding:22px 30px;font:600 18px Inter,sans-serif;box-shadow:0 20px 50px #0008}.fsask small{display:block;font-weight:400;font-size:13px;opacity:.7;margin-top:6px}.fsask.on{display:block}
 .vtag{font:500 11px Inter,sans-serif;color:#a39c90;border:1px solid #ffffff22;border-radius:10px;padding:2px 7px;margin-left:8px;white-space:nowrap}
 .two .bookwrap{z-index:3}.two .book{overflow:visible}.two .book>canvas{border-radius:inherit}.two .ruler{width:150%}
-html,body{overscroll-behavior:none}body{position:fixed;inset:0;width:100%}
+html,body{overscroll-behavior:none}
 .cvw{align-self:end;display:flex;flex-direction:column}.cvw>.cover{width:100%}
 .cvname{color:#2d2620!important;text-align:left!important;font-size:15px!important}.cover.new .cv{aspect-ratio:3/4}
+.shelf{align-items:start}.shelf .cvw,.shelf>.cover{align-self:start}
 </style>
 </head>
 <body>
@@ -439,7 +440,8 @@ S.books.forEach(b=>{b.tabs=b.tabs||[]});if(!T(S.tool))S.tool='roller';
 const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),ms||3500)};
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
-const VERSIONE='1.29 · 06/12/2026';
+var UTENTE='';
+const VERSIONE='1.30 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -468,7 +470,7 @@ async function saveNow(){clearTimeout(saveNow.h);if(!TOKEN||!BOOTED)return;if(cu
   try{if(NEW.has(b.id)){await api('salva_quaderno',{q:bookRow(b,i),nuovo:true});NEW.delete(b.id);BSYN[b.id]=sig;LOADED[b.id]=true}
    else if(BSYN[b.id]!==sig){await api('salva_quaderno',{q:bookRow(b,i)});BSYN[b.id]=sig}}
   catch(e){if(e.codice==='sparito'){togliQuaderno(b.id,'Il quaderno «'+b.n+'» è stato eliminato da un altro dispositivo.');i--;continue}if(e.message==='sessione'){fail='sessione';break}fail=e.message}}
- if(fail!=='sessione')for(const k of Object.keys(ST)){const p=k.lastIndexOf('#'),id=k.slice(0,p),n=+k.slice(p+1);if(!LOADED[id]||NEW.has(id)||!ST[k])continue;const arr=ST[k];ensureIds(arr);const js=JSON.stringify(arr);
+ if(fail!=='sessione')for(const k of Object.keys(ST)){const p=k.lastIndexOf('#'),id=k.slice(0,p),n=+k.slice(p+1);if(!LOADED[id]||NEW.has(id)||!ST[k])continue;ensureIds(ST[k]);const arr=ST[k].map(x=>x&&x.clr&&x.clr!==1?{id:x.id,clr:1}:x);const js=JSON.stringify(arr);
   if(SYN[k]===js||BIG[k]===js)continue;if(SYN[k]===undefined&&arr.length===0)continue;
   try{const r=await api('salva_pagina',{quaderno_id:id,numero:n,contenuto:arr,versione:VER[k]||0});
    if(r.conflitto){const srv=r.pagina.contenuto||[];ST[k]=merge3(SYN[k]?JSON.parse(SYN[k]):[],srv,ST[k]);VER[k]=r.pagina.versione;SYN[k]=JSON.stringify(srv);again=true;if(S.open>=0&&B()&&B().id===id&&pn()===n)draw()}
@@ -498,7 +500,7 @@ async function boot(){if(BOOTED){$('accesso').classList.remove('on');saveNow();r
   S.books=(r.quaderni||[]).map(q=>({id:q.id,n:q.nome,c:q.copertina,pc:q.carta_colore,p:q.carta,fmt:q.formato,start:q.inizio,tabs:q.segnapagina||[],pp:q.carte_pagina||{}}));
   S.books.forEach((b,i)=>{BSYN[b.id]=bookSig(b,i)});
   const keys=(await jOp('getAllKeys'))||[];for(const k of keys){const v=await jOp('get',k);if(v)JOUR[k]=v}
-  S.open=-1;BOOTED=true;$('chi').textContent=r.utente.nome||r.utente.email;view();bar();collegaTempoReale();$('caric').classList.remove('on');
+  S.open=-1;BOOTED=true;UTENTE=r.utente.nome||r.utente.email||'';$('chi').textContent=UTENTE;view();bar();collegaTempoReale();$('caric').classList.remove('on');
   const daRecuperare=[...new Set(Object.keys(JOUR).map(k=>k.slice(0,k.lastIndexOf('#'))))].filter(id=>S.books.some(b=>b.id===id));
   for(const id of daRecuperare){try{await loadPages(id)}catch(e){}}if(daRecuperare.length)toast('Ho recuperato scritte non ancora salvate: le salvo adesso.',5000)}
  catch(e){if(String(e.message)==='sessione')return;$('caricT').textContent='Non riesco a raggiungere i tuoi quaderni ('+e.message+'). Controlla la connessione.';$('riprova').hidden=false}}
@@ -573,7 +575,7 @@ function layout(){const b=B();if(!b)return;const a=fmtOf(b);const two=!!S.two&&!
  let pw=Math.min(S.two?aw/2:aw,ah*a);if(!(pw>50))pw=Math.max(200,Math.min(window.innerWidth-140,(window.innerHeight-190)*a));const ph=pw/a;for(const el of [$('wrap'),$('otherW')]){el.style.width=pw+'px';el.style.height=ph+'px';el.style.aspectRatio='auto'}$('spread').style.height=ph+'px';$('spread').classList.toggle('two',two);$('spreadBtn').setAttribute('aria-pressed',two);
  const n=pn(),left=n%2===0;$('wrap').classList.toggle('left',two&&left);$('otherW').classList.toggle('right',two&&left);
  if(two){const m=left?n+1:n-1;$('otherW').style.display='';$('otherW').dataset.n=m;$('opg').textContent=m>=1?'pagina '+m:''}}
-function endpaper(x,W,H){const b=B();x.fillStyle=PCOL[b.pc===5?5:1][1];x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(grain(),'repeat');x.fillRect(0,0,W,H);x.fillStyle=b.pc===5?'#bbb':'#8a7c68';x.font='600 11px Inter, sans-serif';x.fillText('QUESTO QUADERNO APPARTIENE A',W*.14,H*.3);x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(W*.14,H*.3+34);x.lineTo(W*.86,H*.3+34);x.stroke();x.font='700 26px Caveat, cursive';x.fillText(b.n,W*.14,H*.3+28);x.font='500 10px Inter, sans-serif';x.fillText('Next · Move Energy',W*.14,H*.92)}
+function endpaper(x,W,H){const b=B();x.fillStyle=PCOL[b.pc===5?5:1][1];x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(grain(),'repeat');x.fillRect(0,0,W,H);x.fillStyle=b.pc===5?'#bbb':'#8a7c68';x.font='600 11px Inter, sans-serif';x.fillText('QUESTO QUADERNO APPARTIENE A',W*.14,H*.3);x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(W*.14,H*.3+34);x.lineTo(W*.86,H*.3+34);x.stroke();x.font='700 26px Caveat, cursive';x.fillText(UTENTE||'',W*.14,H*.3+28);x.font='600 30px Newsreader, serif';x.fillText(b.n,W*.14,H*.18);x.font='500 10px Inter, sans-serif';x.fillText('Next · Move Energy',W*.14,H*.92)}
 function drawOther(){if(!S.two||closed)return;const m=+$('otherW').dataset.n;const W=book.clientWidth,H=book.clientHeight,c=$('oc'),d=devicePixelRatio||1;c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);if(m>=1)render(x,W,H,m);else endpaper(x,W,H)}
 $('otherW').addEventListener('pointerdown',e=>{const m=+$('otherW').dataset.n;if(!(m>=1))return;e.preventDefault();S.pg[B().id]=m;redo=[];layout();size();draw();save();try{cv.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType,pressure:e.pressure,tiltX:e.tiltX,tiltY:e.tiltY,isPrimary:e.isPrimary,buttons:e.buttons,button:e.button}))}catch(_){}});
 $('spreadBtn').onclick=()=>{S.two=!S.two;save();layout();requestAnimationFrame(size)};
@@ -1040,7 +1042,7 @@ $('op').oninput=()=>{S.op[S.tool]=+$('op').value;save();preview()};
 $('clearAll').onclick=()=>{$('clearAll').hidden=true;$('clrOk').hidden=false;$('clrSi').textContent='Sì, cancella la pagina '+pn()};
 $('clrNo').onclick=()=>{$('clearAll').hidden=false;$('clrOk').hidden=true};
 $('clrSi').onclick=()=>{$('clearAll').hidden=false;$('clrOk').hidden=true;if(PH){if(sendCmd({x:'clr'}))toast('Pagina cancellata sull\'iPad');return}clearPage()};
-$('undo').onclick=()=>{const p=page(),s=p.pop();if(!s)return;if(s.clr){ST[pkey(pn())]=s.clr;redo.push({clr:s.clr,_c:1})}else redo.push(s);save();draw()};
+$('undo').onclick=()=>{const p=page(),s=p.pop();if(!s)return;if(s.clr){if(Array.isArray(s.clr)){ST[pkey(pn())]=s.clr;redo.push({clr:s.clr,_c:1})}else{p.push(s);toast('Questa pagina è stata cancellata in una sessione precedente: non si può più riportare indietro');return}}else redo.push(s);save();draw()};
 $('redo').onclick=()=>{const s=redo.pop();if(!s)return;if(s._c){ST[pkey(pn())]=[{clr:s.clr}]}else page().push(s);save();draw()};
 
 /* --- pagine, carta, menu --- */
