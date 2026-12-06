@@ -300,6 +300,7 @@ html,body{overscroll-behavior:none}
 .cvname{color:#2d2620!important;text-align:left!important;font-size:15px!important}.cover.new .cv{aspect-ratio:3/4}
 .shelf{align-items:start}.shelf .cvw,.shelf>.cover{align-self:start}
 .latta.big.xl{height:calc(var(--ph) + 34px);margin-top:calc(var(--ph) * .22)}.latta.big.xl .lfila{height:calc(var(--ph) * 1.3)}.latta.big.xl .lfila button{flex:0 0 var(--pw);width:var(--pw);height:var(--ph);margin:0 2px;transform:translateY(calc(var(--ph) * .17))}.latta.big.xl .lfila button svg{width:var(--pw);height:var(--ph)}.latta.big.xl .lfila button[aria-pressed=true]{transform:translateY(calc(var(--ph) * -.1))}.latta.big.xl.k-hl .lfila button{flex-basis:calc(var(--pw) * 1.18);width:calc(var(--pw) * 1.18)}.latta.big.xl.k-hl .lfila button svg{width:calc(var(--pw) * 1.18)}
+.ctop{display:flex;gap:6px;align-items:stretch}.ctop .tape{flex:1}.cst{flex:0 0 38px;border:0;border-radius:12px;background:#2f2b27;color:#efe7da;display:flex;align-items:center;justify-content:center}.cst[aria-pressed=true]{background:#b8452f;color:#fff}.cstoria{background:#0f0d0c;border-radius:14px;margin-top:6px;padding:4px;max-height:min(52vh,340px);overflow:auto;display:flex;flex-direction:column;gap:2px}.cstoria[hidden],.keys[hidden]{display:none!important}.ch{display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:right;border:0;background:none;color:#a99c8c;padding:8px 10px;border-radius:10px;font:500 14px/1.3 Inter}.ch b{color:#fff;font-weight:600}.ch small{grid-column:1/3;font-size:11px;color:#6f655a}.ch:active{background:#2f2b27}.chx{border:0;background:none;color:#d9826f;font:500 13px Inter;padding:10px}.ch0{color:#a99c8c;font:13px/1.4 Inter;padding:12px;margin:0}.tape b{color:#efe7da;font-weight:600}.k[data-k="( )"]{font-size:15px}
 </style>
 </head>
 <body>
@@ -442,7 +443,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.39 · 06/12/2026';
+const VERSIONE='1.40 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -462,7 +463,7 @@ function diario(){for(const k of dirtyKeys()){ensureIds(ST[k]);jOp('put',{c:ST[k
 const SYN={},VER={},BSYN={},LOADED={},BIG={},NEW=new Set();let PSYN={},syncing=false,again=false,BOOTED=false,JOUR={};
 const bookRow=(b,i)=>({id:b.id,nome:b.n,copertina:b.c,carta_colore:b.pc,carta:b.p,formato:b.fmt||'large',inizio:b.start||new Date().toISOString().slice(0,10),segnapagina:b.tabs||[],carte_pagina:b.pp||{},ordine:i});
 const bookSig=(b,i)=>JSON.stringify({...bookRow(b,i),id:undefined});
-const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg'];
+const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH'];
 function stato(t){const el=$('sync');if(el){el.textContent=t;el.dataset.s=t}}
 function togliQuaderno(id,msg){const i=S.books.findIndex(b=>b.id===id);if(i<0)return;const aperto=S.open===i;S.books.splice(i,1);for(const k of Object.keys(ST))if(k.startsWith(id+'#')){delete ST[k];jOp('delete',k)}delete S.pg[id];
  if(aperto)S.open=-1;else if(S.open>i)S.open--;view();if(msg)toast(msg,5000)}
@@ -1107,14 +1108,29 @@ $('mRead').onclick=()=>{closePops();openClaude();$('read').click()};
 $('mGrafo').onclick=()=>{closePops();openClaude();$('grafo').click()};
 
 /* --- calcolatrice (iPad e iPhone) --- */
-const KEYS=['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0',',','⌫','='];
-const calcHtml=p=>`<div class="tape" id="${p}tape" aria-live="polite"></div><div class="disp" id="${p}disp">0</div><div class="keys" id="${p}keys">${KEYS.map(k=>`<button class="k ${'÷×−+='.includes(k)?'op':'C()⌫'.includes(k)?'fn':''}" data-k="${k}">${k}</button>`).join('')}</div><button class="put" id="${p}put">Scrivi sulla pagina…</button>`;
+const KEYS=['C','( )','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','⌫','0',',','='];
+const CLK=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>`;
+const calcHtml=p=>`<div class="ctop"><button class="cst" id="${p}hist" aria-label="Storico dei conti" aria-pressed="false">${CLK}</button><div class="tape" id="${p}tape" aria-live="polite"></div></div><div class="cstoria" id="${p}storia" hidden></div><div class="disp" id="${p}disp">0</div><div class="keys" id="${p}keys">${KEYS.map(k=>`<button class="k ${'÷×−+='.includes(k)?'op':['C','( )','%','⌫'].includes(k)?'fn':''}" data-k="${k}" aria-label="${k==='( )'?'Parentesi':k==='⌫'?'Cancella':k}">${k}</button>`).join('')}</div><button class="put" id="${p}put">Scrivi sulla pagina…</button>`;
 $('calcpop').innerHTML=calcHtml('i');$('pcalc').innerHTML=calcHtml('p');
-const calc=s=>{const js=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.');if(!/^[\d+\-*/(). ]+$/.test(js))return null;try{const v=Function('return ('+js+')')();return isFinite(v)?v:null}catch(e){return null}};
+/* percentuale come sulle calcolatrici: a+b% = a+a·b/100, a−b% = a−a·b/100, a×b% e b% da solo = b/100 */
+function pct(js){let g=0;while(js.includes('%')&&g++<20){const i=js.indexOf('%');let j=i;while(j>0&&/[\d.]/.test(js[j-1]))j--;const n=js.slice(j,i);if(!n)return null;let k=j;while(k>0&&js[k-1]===' ')k--;const op=js[k-1];
+  if((op==='+'||op==='-')&&k-1>0){let d=0,a=k-2;for(;a>=0;a--){const c=js[a];if(c===')')d++;else if(c==='('){if(d===0)break;d--}}const L=js.slice(a+1,k-1);js=js.slice(0,j)+'(('+L+')*'+n+'/100)'+js.slice(i+1)}
+  else js=js.slice(0,j)+'('+n+'/100)'+js.slice(i+1)}return js}
+const calc=s=>{let js=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.');if(js.includes('%'))js=pct(js);if(js==null||!/^[\d+\-*/(). ]+$/.test(js))return null;try{const v=Function('return ('+js+')')();return isFinite(v)?v:null}catch(e){return null}};
 const CS={i:{ex:'',res:'0'},p:{ex:'',res:'0'}};
+const fmtN=v=>(Math.round(v*100)/100).toLocaleString('it-IT');
+function calcStoria(){const H=Array.isArray(S.calcH)?S.calcH:[];['i','p'].forEach(p=>{const t=$(p+'tape'),st=$(p+'storia');if(!t)return;
+ t.innerHTML=H.slice(-3).map(h=>`<div>${escH(h.e)} = <b>${escH(h.r)}</b></div>`).join('');t.scrollTop=1e9;
+ st.innerHTML=H.length?H.slice().reverse().map((h,i)=>`<button class="ch" data-i="${H.length-1-i}"><span>${escH(h.e)}</span><b>= ${escH(h.r)}</b><small>${escH(h.q||'')}</small></button>`).join('')+`<button class="chx" data-x="1">Svuota lo storico</button>`:'<p class="ch0">Nessun conto ancora. I conti fatti con «=» compaiono qui, anche sull\'altro dispositivo.</p>'})}
 ['i','p'].forEach(p=>{$(p+'keys').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,s=CS[p];
- if(k==='C'){s.ex='';s.res='0'}else if(k==='⌫')s.ex=s.ex.slice(0,-1);else if(k==='='){const v=calc(s.ex);if(v!==null){s.res=(Math.round(v*100)/100).toLocaleString('it-IT');const d=document.createElement('div');d.textContent=s.ex+' = '+s.res;$(p+'tape').append(d);$(p+'tape').scrollTop=1e9;s.ex=''}}else s.ex+=k;$(p+'disp').textContent=s.ex||s.res};
- $(p+'put').onclick=()=>{const l=$(p+'tape').lastElementChild;if(!l)return;if(PH&&p==='p'){if(R&&remoteOn){R.emit('posa',{t:l.textContent});toast('Ora tocca la pagina sull\'iPad dove vuoi il risultato')}else toast('iPad non collegato');return}if(S.open<0)return;place=l.textContent;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere il risultato';$('hint').classList.add('on')}});
+ if(k==='C'){s.ex='';s.res='0'}else if(k==='⌫')s.ex=s.ex.slice(0,-1);
+ else if(k==='( )'){const o=(s.ex.match(/\(/g)||[]).length,c=(s.ex.match(/\)/g)||[]).length,last=s.ex.slice(-1);s.ex+=(o>c&&/[\d)%,]/.test(last))?')':'('}
+ else if(k==='='){const v=calc(s.ex);if(v!==null&&!/[+×÷−%]/.test(s.ex.replace(/^\(?−/,''))){s.res=fmtN(v);s.ex=''}else if(v!==null){s.res=fmtN(v);const H=Array.isArray(S.calcH)?S.calcH:[];H.push({e:s.ex,r:s.res,q:new Date().toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});S.calcH=H.slice(-60);s.ex='';calcStoria();save()}else toast('Conto non valido')}
+ else{if(!s.ex&&s.res!=='0'&&'÷×−+%'.includes(k))s.ex=s.res.replace(/\./g,'');s.ex+=k}$(p+'disp').textContent=s.ex||s.res};
+ $(p+'hist').onclick=()=>{const st=$(p+'storia'),on=st.hidden;st.hidden=!on;$(p+'keys').hidden=on;$(p+'hist').setAttribute('aria-pressed',on);if(on)calcStoria()};
+ $(p+'storia').onclick=e=>{if(e.target.closest('[data-x]')){S.calcH=[];save();calcStoria();return}const b=e.target.closest('[data-i]');if(!b)return;const h=(S.calcH||[])[+b.dataset.i];if(!h)return;const s=CS[p];s.ex=(s.ex&&/[+\-×÷−(]$/.test(s.ex)?s.ex:'')+h.r.replace(/\./g,'');$(p+'disp').textContent=s.ex;$(p+'storia').hidden=true;$(p+'keys').hidden=false;$(p+'hist').setAttribute('aria-pressed','false')};
+ $(p+'put').onclick=()=>{const H=S.calcH||[],l=H[H.length-1];if(!l)return;const txt=l.e+' = '+l.r;if(PH&&p==='p'){if(R&&remoteOn){R.emit('posa',{t:txt});toast('Ora tocca la pagina sull\'iPad dove vuoi il risultato')}else toast('iPad non collegato');return}if(S.open<0)return;place=txt;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere il risultato';$('hint').classList.add('on')}});
+setTimeout(()=>{try{calcStoria()}catch(e){}},0);
 
 /* --- pannello iPhone --- */
 function phone(){const t=S.tool;$('ptools').innerHTML=slotsHtml(true);if(document.body.classList.contains('solo-phone')){$('pcmd').innerHTML=pcmdHtml();try{openPop()}catch(e){}return}
