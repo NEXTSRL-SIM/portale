@@ -293,6 +293,7 @@ body.solo-phone.astvia #pquick{display:none!important}
 .gai{border-radius:16px;background:#f8fafd;border:1px solid #e1e7f0;padding:14px 16px;margin:8px 0 10px;font:15px/1.6 Arial,Inter,sans-serif;color:#202124}.gai b{display:flex;align-items:center;gap:6px;font:500 13px Arial,Inter,sans-serif;color:#444;margin-bottom:6px}.gcount{font:13px Arial,sans-serif;color:#70757a;margin:4px 0 6px}
 .open.web .bar{overflow-x:auto;scrollbar-width:none}.open.web .bar::-webkit-scrollbar{display:none}
 .fsask{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:150;display:none;border:0;border-radius:22px;background:#161514e6;color:#f3ead9;padding:22px 30px;font:600 18px Inter,sans-serif;box-shadow:0 20px 50px #0008}.fsask small{display:block;font-weight:400;font-size:13px;opacity:.7;margin-top:6px}.fsask.on{display:block}
+.vtag{font:500 11px Inter,sans-serif;color:#a39c90;border:1px solid #ffffff22;border-radius:10px;padding:2px 7px;margin-left:8px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -302,7 +303,7 @@ body.solo-phone.astvia #pquick{display:none!important}
  <div class="open" id="open">
   <div class="hd">
    <button class="ic" id="back"><svg viewBox="0 0 20 20"><path d="M12 4 6 10l6 6" stroke="currentColor" fill="none" stroke-width="2"/></svg><span class="lt">Quaderni</span></button>
-   <span class="t" id="ttl"></span><span class="sp"></span><span class="sync" id="sync" role="status"></span><span class="chip" id="link">Solo questo iPad</span>
+   <span class="t" id="ttl"></span><span class="sp"></span><span class="sync" id="sync" role="status"></span><span class="vtag" id="verI"></span><span hidden></span><span class="chip" id="link">Solo questo iPad</span>
    <button class="ic" id="allBtn" aria-label="Tutte le pagine"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="2" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="11" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lt">Pagine</span></button>
    <button class="ic" id="spreadBtn" aria-pressed="false" aria-label="Due pagine"><svg viewBox="0 0 20 20"><path d="M10 4c-2-1.3-5-1.6-8-1v13c3-.6 6-.3 8 1 2-1.3 5-1.6 8-1V3c-3-.6-6-.3-8 1Zm0 0v13" stroke="currentColor" fill="none" stroke-width="1.6"/></svg><span class="lt">2 pagine</span></button>
    <button class="ic" id="zoomBtn" style="display:none" aria-label="Torna al 100%">100%</button>
@@ -383,7 +384,7 @@ body.solo-phone.astvia #pquick{display:none!important}
 </div>
 
 <aside class="phone" id="phone" aria-label="Pannello iPhone e Claude"><div class="ps">
- <div class="ptop"><b id="phTitle">Claude</b><span class="chip" id="plink" style="display:none"></span><button id="pclose" aria-label="Chiudi">✕</button></div>
+ <div class="ptop"><b id="phTitle">Claude</b><span class="vtag" id="verP"></span><span class="chip" id="plink" style="display:none"></span><button id="pclose" aria-label="Chiudi">✕</button></div>
  <div class="tabsr" role="tablist"><button role="tab" aria-selected="false" data-p="ast">Astuccio</button><button role="tab" aria-selected="false" data-p="pcalc">Calcolatrice</button><button role="tab" aria-selected="false" data-p="pmn">Menu</button><button role="tab" aria-selected="true" data-p="ia">Claude</button></div>
  <div class="pane" id="ast"><div class="astoff" id="astOff" hidden><div class="aoI">✎</div><b>L'astuccio è sull'iPad</b><p>Gli strumenti adesso sono sul tablet. Toccando qui li sposti sul telefono e il tablet resta tutto per la pagina.</p><button id="astPrendi">Sposta l'astuccio sul telefono</button></div><div class="pquick" id="pquick"></div><div class="ptools" id="ptools"></div><div id="psz" hidden></div><div id="ppal" hidden></div></div>
  <div class="pane" id="pcalc"></div><div class="pane" id="pmn"><div class="pcmd" id="pcmd"></div><div class="pcarta" id="pcarta" hidden></div><div class="pcarta pmenu" id="pmenu"></div></div>
@@ -1059,7 +1060,7 @@ $('mShare').onclick=async()=>{closePops();const bl=await pageBlob();const f=new 
  saveImg(bl)};
 function saveImg(bl){const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=fname();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 $('mSave').onclick=async()=>{closePops();saveImg(await pageBlob())};
-$('ver').textContent=VERSIONE;$('riprova').onclick=()=>boot();
+$('ver').textContent=VERSIONE;$('verP').textContent='v'+VERSIONE.split(' ')[0];$('verI').textContent='v'+VERSIONE.split(' ')[0];$('riprova').onclick=()=>boot();
 $('aGo').onclick=entra;$('aPw').addEventListener('keydown',e=>{if(e.key==='Enter')entra()});
 $('esci').onclick=async()=>{await saveNow();let t=0;while(syncing&&t<60){await sleep(250);t++}if(dirtyKeys().length||$('sync').dataset.s==='non salvato'){toast('Non posso uscire: ci sono scritte non ancora salvate. Controlla la connessione e riprova.',6000);return}try{await fetch(SBURL+'/functions/v1/portale-accesso',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({azione:'esci',token:TOKEN})})}catch(e){}TOKEN='';try{localStorage.removeItem('portale_token')}catch(e){}location.reload()};
 $('mRen').onclick=()=>{closePops();editing={ren:true};$('tT').textContent='Nome del quaderno';$('tTxt').value=B().n;$('tdlg').classList.add('on')};
