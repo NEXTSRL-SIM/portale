@@ -441,7 +441,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.37 · 06/12/2026';
+const VERSIONE='1.38 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -474,7 +474,7 @@ async function saveNow(){clearTimeout(saveNow.h);if(!TOKEN||!BOOTED)return;if(cu
   if(SYN[k]===js||BIG[k]===js){DIRTY.delete(k);continue}if(SYN[k]===undefined&&arr.length===0)continue;
   try{const r=await api('salva_pagina',{quaderno_id:id,numero:n,contenuto:arr,versione:VER[k]||0});
    if(r.conflitto){const srv=r.pagina.contenuto||[];ST[k]=merge3(SYN[k]?JSON.parse(SYN[k]):[],srv,ST[k]);VER[k]=r.pagina.versione;SYN[k]=JSON.stringify(srv);again=true;if(S.open>=0&&B()&&B().id===id&&pn()===n)draw()}
-   else{VER[k]=r.versione;SYN[k]=js;DIRTY.delete(k);jOp('get',k).then(v=>{if(v&&JSON.stringify(v.c)===js)jOp('delete',k)});if(RT)RT.emit('pagina',{q:id,n,v:r.versione})}}
+   else{VER[k]=r.versione;SYN[k]=js;DIRTY.delete(k);LQ[k]=Date.now();jOp('get',k).then(v=>{if(v&&JSON.stringify(v.c)===js)jOp('delete',k)});if(RT)RT.emit('pagina',{q:id,n,v:r.versione})}}
   catch(e){if(e.codice==='sparito'){togliQuaderno(id,'Questo quaderno è stato eliminato da un altro dispositivo.');continue}if(e.message==='sessione'){fail='sessione';break}
    if(e.status===413){BIG[k]=js;fail='pagina '+n+' troppo grande';toast('La pagina '+n+' è troppo piena per essere salvata: togli qualche foto o continua su una pagina nuova.',8000)}else fail=e.message}}
  if(!fail){const cur=prefs(),patch={},togli=[];for(const k of Object.keys(cur)){const a=JSON.stringify(cur[k]);if(PSYN[k]!==a)patch[k]=cur[k]}for(const k of Object.keys(PSYN))if(!(k in cur))togli.push(k);
@@ -1141,7 +1141,7 @@ function metriche(){const st=page().filter(s=>s.p&&s.k!=='gomma'&&s.p.length>2);
  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,sd=a=>{const m=avg(a);return Math.sqrt(avg(a.map(x=>(x-m)**2)))},med=a=>{const b=[...a].sort((x,y)=>x-y);return b[b.length>>1]||0};
  return `tratti ${st.length} (con Pencil ${penN}); pressione media ${avg(pr).toFixed(2)} (variabilità ${sd(pr).toFixed(2)}, scala 0-1${penN?'':', NON misurata: scritto col dito'}); velocità media ${Math.round(avg(v))} px/s (variabilità ${Math.round(sd(v))}); altezza mediana dei tratti ${Math.round(med(h))} px su pagina alta ${Math.round(H)} px; pausa mediana tra tratti ${Math.round(med(pause.filter(x=>x>0&&x<10000)))} ms`}
 async function askClaude(q,onText,mode){if(S.open<0)return'Apri un quaderno sull\'iPad e scrivi qualcosa: poi lo leggo.';
- try{const im=pageCanvas().toDataURL('image/png');const r=await api('leggi',{immagine:im,domanda:q||'',modo:mode||'',metriche:metriche()||'',nome:B().n,pagina:pn()});return r.testo||'Non ho trovato niente da leggere.'}catch(e){return e.message==='sessione'?'Devi rientrare con la tua mail e password.':'Non sono riuscito a leggere la pagina: '+e.message}}
+ try{const im=pageCanvas().toDataURL('image/png');const r=await api('leggi',{quaderno_id:B().id,immagine:im,domanda:q||'',modo:mode||'',metriche:metriche()||'',nome:B().n,pagina:pn()});return r.testo||'Non ho trovato niente da leggere.'}catch(e){return e.message==='sessione'?'Devi rientrare con la tua mail e password.':'Non sono riuscito a leggere la pagina: '+e.message}}
 $('read').onclick=async()=>{const q=$('q').value.trim();$('q').value='';say(q||'Leggi la pagina',true);
  if(PH){if(!R||!remoteOn){say('Non vedo l\'iPad: apri la stessa pagina sull\'iPad.');return}R.emit('leggi',{q});say('Sto leggendo la pagina sull\'iPad…');return}
  const m=say('Sto leggendo…');m.textContent=await askClaude(q,({text})=>{m.textContent=text})};
@@ -1223,6 +1223,18 @@ $('pcmd').onclick=e=>{const b=e.target.closest('[data-cmd]');if(!b)return;const 
 $('pcarta').onclick=e=>{const s=e.target.closest('[data-sc]');if(s){PCS=s.dataset.sc;$('pcarta').innerHTML=pcartaHtml();return}const b=e.target.closest('[data-p]');if(!b)return;if(sendCmd({x:'carta',p:b.dataset.p,sc:PCS})){$('pcarta').querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));toast('Carta cambiata sull\'iPad')}};
 $('plink').onclick=()=>{if(!remoteOn)return;const k=ASTQUI?'torna':'prendi';if(sendCmd({x:k}))ASTQUI=!ASTQUI;astMode()};
 $('remb').onclick=()=>{PREFTEL=false;setPhone(false);if(R&&remoteOn)R.emit('stato',{...toolState(),ph:false})};
+/* lettura automatica: le pagine scritte vengono trascritte da Claude e collegate allo storico di Next (appunti, mai ordini) */
+const LQ={};
+function trImg(k){const arr=(ST[k]||[]).filter(s=>s&&!s.clr);if(!arr.some(s=>s.p||s.t!=null||s.stp||s.pi))return null;
+ let W=800,H=1067;try{if(S.open>=0&&B()&&k.startsWith(B().id+'#')&&book.clientWidth>100){W=book.clientWidth;H=book.clientHeight}}catch(e){}
+ const sc=Math.min(1.6,1300/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.setTransform(sc,0,0,sc,0,0);
+ for(const s of arr){try{compose(x,s,W,H)}catch(e){}}const u=c.toDataURL('image/jpeg',.82);c.width=c.height=0;return u}
+async function trasc(){if(PH||!BOOTED||!TOKEN||trasc.busy||document.hidden||cur)return;let ck='';try{if(S.open>=0&&B())ck=B().id+'#'+pn()}catch(e){}
+ const now=Date.now();const k=Object.keys(LQ).find(k=>!DIRTY.has(k)&&LQ[k]<=now&&(k!==ck||now-LQ[k]>25000));if(!k)return;
+ const p=k.lastIndexOf('#'),id=k.slice(0,p),n=+k.slice(p+1);trasc.busy=true;
+ try{const im=trImg(k);if(!im){delete LQ[k];return}const v=VER[k]||0;await api('trascrivi',{quaderno_id:id,numero:n,versione:v,immagine:im});if((VER[k]||0)===v&&LQ[k]<=now)delete LQ[k]}
+ catch(e){if(e.codice==='sparito')delete LQ[k];else LQ[k]=Date.now()+180000}finally{trasc.busy=false}}
+setInterval(trasc,15000);
 /* aggiornamento automatico: se è uscita una versione nuova, salva e ricarica da sola */
 async function chkVer(){if(!BOOTED)return;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const VERSIONE='([^']+)'/);if(!m||m[1]===VERSIONE)return;const nv=m[1].split(' ')[0];let tent='';try{tent=sessionStorage.getItem('qv')||''}catch(e){}if(tent===nv)return;try{sessionStorage.setItem('qv',nv)}catch(e){}toast('Esce la versione '+nv+': salvo e aggiorno…');try{await saveNow();let t=0;while(syncing&&t<40){await sleep(250);t++}}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(nv)+location.hash)}catch(e){}}
 setTimeout(chkVer,8000);setInterval(chkVer,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chkVer,1500)});
