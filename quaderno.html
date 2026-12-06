@@ -434,7 +434,7 @@ S.books.forEach(b=>{b.tabs=b.tabs||[]});if(!T(S.tool))S.tool='roller';
 const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),ms||3500)};
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
-const VERSIONE='1.21 · 06/12/2026';
+const VERSIONE='1.22 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -476,7 +476,7 @@ async function saveNow(){clearTimeout(saveNow.h);if(!TOKEN||!BOOTED)return;if(cu
  if(fail){stato('non salvato');if(fail!=='sessione'){clearTimeout(saveNow.h);saveNow.h=setTimeout(saveNow,8000)}}else stato(dirtyKeys().length?'da salvare':'salvato');
  if(again){again=false;clearTimeout(saveNow.h);saveNow.h=setTimeout(saveNow,300)}}
 const prefs=()=>{const o={};PREFK.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});return o};
-const save=()=>{if(!BOOTED)return;clearTimeout(saveNow.h);stato('da salvare');saveNow.h=setTimeout(saveNow,1200)};
+const save=()=>{pushTool();if(!BOOTED)return;clearTimeout(saveNow.h);stato('da salvare');saveNow.h=setTimeout(saveNow,1200)};
 async function loadPages(id){if(!id||LOADED[id]||NEW.has(id))return;stato('apro…');const r=await api('pagine',{quaderno_id:id});
  for(const p of r.pagine){const k=id+'#'+p.numero;const loc=ST[k];ST[k]=loc&&loc.length&&SYN[k]===undefined?merge(p.contenuto,loc):p.contenuto;VER[k]=p.versione;SYN[k]=JSON.stringify(p.contenuto)}
  for(const k of Object.keys(JOUR))if(k.startsWith(id+'#')){const j=JOUR[k];ST[k]=(j.v||0)===(VER[k]||0)?(j.c||[]):merge3(j.b?JSON.parse(j.b):null,ST[k]||[],j.c||[]);delete JOUR[k]}
@@ -859,7 +859,7 @@ cv.addEventListener('pointerleave',()=>{hov.style.display='none'});
 cv.addEventListener('pointerdown',e=>{closePops();hov.style.display='none';const W=book.clientWidth,H=book.clientHeight;RC=cv.getBoundingClientRect();const [ox,oy]=LOC(e,RC);
  if(tabPlace){const c=tabPlace;tabPlace=null;$('hint').classList.remove('on');addTab(c,oy/H);return}
  if(place){page().push({t:place,x:ox/W,y:oy/H,c:'#1d3f8f',f:28});place=null;$('hint').classList.remove('on');save();draw();return}
- const fingerSm=e.pointerType==='touch'&&penSeen&&SMF.includes(S.tool)&&(e.width||0)<=40&&(e.height||0)<=40;
+ const fingerSm=e.pointerType==='touch'&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
  if(!fingerSm&&!palmOk(e))return;
  if(S.tool==='sposta'){const s=hit(ox,oy);if(!s)return;cv.setPointerCapture(e.pointerId);drag={s,x:e.clientX,y:e.clientY,sx:s.x,sy:s.y,moved:false};return}
  cv.setPointerCapture(e.pointerId);audioOn(S.tool);let x=ox,y=oy;const sp=snap(x,y);snapping=!!sp;if(sp)[x,y]=sp;
@@ -1124,8 +1124,8 @@ $('grafo').onclick=async()=>{say('Analizza la mia scrittura',true);
  const m=say('Sto analizzando…');m.textContent=await askClaude('',({text})=>{m.textContent=text},'grafo')};
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('read').click()});
 const toolState=()=>({ph:PH?undefined:!!S.phone,tool:S.tool,col:tc(S.tool),sz:S.sz[S.tool]??T(S.tool).d,v:(S.var||{})[S.tool]||'',g:S.grade||'HB',op:(S.op||{})[S.tool]??null,grp:S.grp||{},model:S.model||'',metal:S.metal||''});
-const _bar=bar;bar=function(){_bar();const st=JSON.stringify(toolState());if(R&&remoteOn&&st!==lastTool){lastTool=st;R.emit(PH?'tool':'stato',toolState())}};
-function takeTool(d){if(!d||!T(d.tool))return;lastTool=JSON.stringify(d);S.tool=d.tool;if(typeof d.col==='string'&&/^#[0-9a-f]{6}$/i.test(d.col))S.col[d.tool]=d.col;if(Number.isInteger(d.sz)&&d.sz>=0&&d.sz<8)S.sz[d.tool]=d.sz;if(typeof d.v==='string'&&d.v.length<20){S.var=S.var||{};if(d.v)S.var[d.tool]=d.v}if(GRADES[d.g])S.grade=d.g;if(typeof d.op==='number'&&d.op>=0&&d.op<=100){S.op=S.op||{};S.op[d.tool]=d.op}if(d.grp&&typeof d.grp==='object'){S.grp=S.grp||{};for(const k of Object.keys(d.grp))if(GROUPS[k]&&T(d.grp[k]))S.grp[k]=d.grp[k]}if(/^[a-z]{0,12}$/.test(d.model||''))S.model=d.model||S.model;if(/^[a-z]{0,12}$/.test(d.metal||''))S.metal=d.metal||S.metal;save();_bar();lastTool=JSON.stringify(toolState())}
+function pushTool(){try{const st=JSON.stringify(toolState());if(R&&remoteOn&&st!==lastTool){lastTool=st;R.emit(PH?'tool':'stato',toolState())}}catch(e){}}const _bar=bar;bar=function(){_bar();pushTool()};
+function takeTool(d){if(!d||!T(d.tool))return;lastTool=JSON.stringify(d);S.tool=d.tool;if(typeof d.col==='string'&&/^#[0-9a-f]{6}$/i.test(d.col))S.col[d.tool]=d.col;if(Number.isInteger(d.sz)&&d.sz>=0&&d.sz<8)S.sz[d.tool]=d.sz;if(typeof d.v==='string'&&d.v.length<20){S.var=S.var||{};if(d.v)S.var[d.tool]=d.v}if(GRADES[d.g])S.grade=d.g;if(typeof d.op==='number'&&d.op>=0&&d.op<=100){S.op=S.op||{};S.op[d.tool]=d.op}if(d.grp&&typeof d.grp==='object'){S.grp=S.grp||{};for(const k of Object.keys(d.grp))if(GROUPS[k]&&T(d.grp[k]))S.grp[k]=d.grp[k]}if(/^[a-z]{0,12}$/.test(d.model||''))S.model=d.model||S.model;if(/^[a-z]{0,12}$/.test(d.metal||''))S.metal=d.metal||S.metal;lastTool=JSON.stringify(toolState());save();_bar();lastTool=JSON.stringify(toolState())}
 
 
 
@@ -1172,7 +1172,7 @@ function pcmdHtml(){const C=[['undo','Annulla','undo'],['redo','Ripeti','redo'],
 function pcartaHtml(){return `<div class="sc"><button data-sc="all" aria-pressed="${PCS==='all'}">Tutto il quaderno</button><button data-sc="one" aria-pressed="${PCS==='one'}">Solo questa pagina</button></div><div class="grid">${PAPERS.map(p=>`<button class="pp" data-p="${p[0]}"><i style="background:url(${paperThumb(p[0],1)}) center/cover"></i>${p[1]}</button>`).join('')}</div>`}
 const pquickHtml=()=>[['undo','Annulla'],['redo','Ripeti'],['prev','Pagina indietro'],['next','Pagina avanti']].map(c=>`<button data-cmd="${c[0]}" aria-label="${c[1]}">${pico(c[0])}</button>`).join('');
 $('pquick').onclick=e=>{const b=e.target.closest('[data-cmd]');if(b)sendCmd({x:b.dataset.cmd})};
-function astMode(){if(!PH)return;$('pquick').innerHTML=pquickHtml();$('pmenu').innerHTML=pmenuHtml();const via=!ASTQUI&&remoteOn;document.body.classList.toggle('astvia',via);$('astOff').hidden=!via;$('pcmd').innerHTML=pcmdHtml()}
+function astMode(){if(!PH)return;$('pquick').innerHTML=pquickHtml();$('pmenu').innerHTML=pmenuHtml();const via=!ASTQUI&&remoteOn;if(via&&!document.body.classList.contains('astvia')){const at=document.querySelector('[role=tab][data-p=ast]');if(at)at.click()}document.body.classList.toggle('astvia',via);$('astOff').hidden=!via;$('pcmd').innerHTML=pcmdHtml()}
 $('astPrendi').onclick=()=>{if(sendCmd({x:'prendi'})){ASTQUI=true;astMode()}};
 function pmenuHtml(){const sw=(k,ic,t,sm)=>`<button class="mit" data-set="${k}" aria-pressed="${!!S[k]}"><span class="ico">${ic}</span><span>${t}<small>${sm}</small></span><i class="sw"></i></button>`,go=(id,ic,t,sm)=>`<button class="mit" data-mc="${id}"><span class="ico">${ic}</span><span>${t}${sm?`<small>${sm}</small>`:''}</span></button>`;return `<h4 style="margin:0 0 6px;font:600 17px Newsreader,serif">Menu</h4><span class="lb">Web</span>${go('mWeb','◍','Striscia Web sull\'iPad','cerca e leggi accanto alla pagina')}<span class="lb">Claude</span>${go('mRead','✳','Leggi la pagina','trascrivo, controllo i conti, capisco il disegno')}${go('mGrafo','✍','Analisi della scrittura','misure del tratto e lettura grafologica')}<span class="lb">Condividi</span>${go('mShare','↗','Condividi la pagina','dall\'iPad: WhatsApp, Mail, Foto')}${go('mSave','⤓','Salva come immagine','sull\'iPad')}<span class="lb">Quaderno</span>${sw('snd','♪','Suoni','scrittura e sfoglio delle pagine')}${sw('palm','✎','Scrive solo la Pencil','il polso appoggiato non lascia segni')}${go('mRen','✎','Rinomina il quaderno','')}${go('mFs','⤢','Schermo intero sull\'iPad','tocca di nuovo per uscire')}`}
 $('pmenu').onclick=e=>{const b=e.target.closest('[data-set]'),g=e.target.closest('[data-go]');if(b){const k=b.dataset.set;S[k]=!S[k];save();if(k==='snd'&&!S.snd)audioOff();sendCmd({x:'set',k,v:S[k]});$('pmenu').innerHTML=pmenuHtml();return}if(g)sendCmd({x:g.dataset.go});const mc=e.target.closest('[data-mc]');if(mc){sendCmd({x:'mclick',id:mc.dataset.mc});toast('Fatto sull\'iPad')}};
@@ -1211,11 +1211,11 @@ function avviaCollegamento(){R=RT;
  R.onPeers(ch=>{const other=PH?'ipad':'iphone';const on=ch.peers.some(p=>!p.sameTab&&p.presence&&p.presence.ruolo===other);
   if(on!==remoteOn){remoteOn=on;const L=PH?$('plink'):$('link');L.textContent=on?(PH?'Collegato all\'iPad':'iPhone collegato'):(PH?'Cerco l\'iPad…':'Solo questo iPad');L.classList.toggle('ok',on);
    if(!PH){setPhone(on&&PREFTEL);toast(on?(PREFTEL?'iPhone avvicinato: l\'astuccio passa al telefono':'iPhone collegato'):'L\'astuccio torna sull\'iPad')}else toast(on?'Collegato all\'iPad':'iPad non più collegato');
-   if(on){lastTool='';bar()}if(PH){if(on)ASTQUI=true;astMode()}}});
+   if(on){lastTool='';bar()}if(PH){if(on)ASTQUI=true;R.pushed=0;astMode()}}});
  R.on('tool',m=>{if(!PH)takeTool(m.data)});
  R.on('cmd',m=>doCmd(m.data));
  R.on('ricarica',()=>aggiorna(false));
- R.on('stato',m=>{if(PH){if(m.data&&typeof m.data.ph==='boolean'){ASTQUI=m.data.ph;astMode()}takeTool(m.data)}});
+ R.on('stato',m=>{if(PH){if(m.data&&typeof m.data.ph==='boolean'){ASTQUI=m.data.ph;astMode()}if(!ASTQUI)takeTool(m.data);else if(!R.pushed){R.pushed=1;lastTool='';pushTool()}}});
  R.on('posa',m=>{if(PH||S.open<0)return;const t=m.data&&String(m.data.t||'').slice(0,80);if(!t)return;place=t;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere il risultato';$('hint').classList.add('on')});
  R.on('leggi',async m=>{if(PH)return;const q=String((m.data&&m.data.q)||'').slice(0,500);const t=await askClaude(q);R.emit('risposta',{t:t.slice(0,3500)})});
  R.on('grafo',async m=>{if(PH)return;const t=await askClaude('',null,'grafo');R.emit('risposta',{t:t.slice(0,3500)})});
