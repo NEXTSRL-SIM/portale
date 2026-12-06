@@ -299,6 +299,7 @@ html,body{overscroll-behavior:none}
 .cvw{align-self:end;display:flex;flex-direction:column}.cvw>.cover{width:100%}
 .cvname{color:#2d2620!important;text-align:left!important;font-size:15px!important}.cover.new .cv{aspect-ratio:3/4}
 .shelf{align-items:start}.shelf .cvw,.shelf>.cover{align-self:start}
+.latta.big.xl{height:calc(var(--ph) + 34px);margin-top:calc(var(--ph) * .22)}.latta.big.xl .lfila{height:calc(var(--ph) * 1.3)}.latta.big.xl .lfila button{flex:0 0 var(--pw);width:var(--pw);height:var(--ph);margin:0 2px;transform:translateY(calc(var(--ph) * .17))}.latta.big.xl .lfila button svg{width:var(--pw);height:var(--ph)}.latta.big.xl .lfila button[aria-pressed=true]{transform:translateY(calc(var(--ph) * -.1))}.latta.big.xl.k-hl .lfila button{flex-basis:calc(var(--pw) * 1.18);width:calc(var(--pw) * 1.18)}.latta.big.xl.k-hl .lfila button svg{width:calc(var(--pw) * 1.18)}
 </style>
 </head>
 <body>
@@ -441,7 +442,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.38 · 06/12/2026';
+const VERSIONE='1.39 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -1230,7 +1231,7 @@ function trImg(k){const arr=(ST[k]||[]).filter(s=>s&&!s.clr);if(!arr.some(s=>s.p
  const sc=Math.min(1.6,1300/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.setTransform(sc,0,0,sc,0,0);
  for(const s of arr){try{compose(x,s,W,H)}catch(e){}}const u=c.toDataURL('image/jpeg',.82);c.width=c.height=0;return u}
 async function trasc(){if(PH||!BOOTED||!TOKEN||trasc.busy||document.hidden||cur)return;let ck='';try{if(S.open>=0&&B())ck=B().id+'#'+pn()}catch(e){}
- const now=Date.now();const k=Object.keys(LQ).find(k=>!DIRTY.has(k)&&LQ[k]<=now&&(k!==ck||now-LQ[k]>25000));if(!k)return;
+ const now=Date.now();const k=Object.keys(LQ).find(k=>!DIRTY.has(k)&&LQ[k]<=now&&(k!==ck||now-LQ[k]>180000));if(!k)return;
  const p=k.lastIndexOf('#'),id=k.slice(0,p),n=+k.slice(p+1);trasc.busy=true;
  try{const im=trImg(k);if(!im){delete LQ[k];return}const v=VER[k]||0;await api('trascrivi',{quaderno_id:id,numero:n,versione:v,immagine:im});if((VER[k]||0)===v&&LQ[k]<=now)delete LQ[k]}
  catch(e){if(e.codice==='sparito')delete LQ[k];else LQ[k]=Date.now()+180000}finally{trasc.busy=false}}
