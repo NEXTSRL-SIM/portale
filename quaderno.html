@@ -445,7 +445,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.41 · 06/12/2026';
+const VERSIONE='1.42 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -842,7 +842,11 @@ function compose(c,s,W,H,b){
  dabs(c,s,W,H,0,newSt(s))}
 function visible(n){return page(n).filter(s=>!s.clr)}
 function render(c,W,H,n){const b=B();bg(c,W,H,b,n||pn());for(const s of visible(n))compose(c,s,W,H,b)}
-let EPOCH=0;const PC=new Map();function pcTrim(){while(PC.size>2){const k=PC.keys().next().value,e=PC.get(k);if(e&&e.cv){e.cv.width=0;e.cv.height=0}PC.delete(k)}}const AID=new WeakMap();let AIDN=0;const aid=a=>{if(!AID.has(a))AID.set(a,++AIDN);return AID.get(a)};
+let EPOCH=0;const PC=new Map();
+/* il carattere dei testi (Caveat) arriva dopo: quando è pronto rifaccio le pagine tenute in memoria, così i testi non restano col carattere di riserva */
+const fontPronto=()=>{EPOCH++;try{if(S.open>=0&&B())draw()}catch(e){}};
+try{document.fonts.load('700 28px Caveat').then(fontPronto,()=>{});document.fonts.load('500 28px Caveat').then(fontPronto,()=>{});document.fonts.ready.then(fontPronto);document.fonts.addEventListener('loadingdone',fontPronto)}catch(e){}
+function pcTrim(){while(PC.size>2){const k=PC.keys().next().value,e=PC.get(k);if(e&&e.cv){e.cv.width=0;e.cv.height=0}PC.delete(k)}}const AID=new WeakMap();let AIDN=0;const aid=a=>{if(!AID.has(a))AID.set(a,++AIDN);return AID.get(a)};
 function strokesCached(c,W,H,n){const k=pkey(n),arr=ST[k]||[],cw=c.canvas.width,ch=c.canvas.height,sig=aid(arr)+'|'+arr.length+'|'+EPOCH+'|'+cw+'x'+ch;const e=PC.get(k);c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cw,ch);c.restore();
  if(e&&e.sig===sig){c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(e.cv,0,0);c.restore();return}
  for(const s of arr)if(!s.clr)compose(c,s,W,H);
