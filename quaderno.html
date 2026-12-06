@@ -439,7 +439,7 @@ S.books.forEach(b=>{b.tabs=b.tabs||[]});if(!T(S.tool))S.tool='roller';
 const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),ms||3500)};
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
-const VERSIONE='1.28 · 06/12/2026';
+const VERSIONE='1.29 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -863,6 +863,7 @@ const LOC=(e,r)=>{r=r||cv.getBoundingClientRect();return[(e.clientX-r.left)/r.wi
 cv.addEventListener('pointermove',e=>{if(cur||drag)return;if(e.pointerType!=='pen'||e.buttons){hov.style.display='none';return}const t=S.tool;if(!T(t).s){hov.style.display='none';return}const d=Math.max(4,t==='stilo'?tsz(t)*2.5:tsz(t));hov.style.display='block';hov.style.width=hov.style.height=d+'px';const lc=LOC(e);hov.style.left=lc[0]+'px';hov.style.top=lc[1]+'px';hov.style.borderColor=t==='gomma'?'#0007':tc(t)});
 cv.addEventListener('pointerleave',()=>{hov.style.display='none'});
 cv.addEventListener('pointerdown',e=>{closePops();hov.style.display='none';const W=book.clientWidth,H=book.clientHeight;RC=cv.getBoundingClientRect();const [ox,oy]=LOC(e,RC);
+ if(tabPlace&&e.pointerType==='pen'){tabPlace=null;$('hint').classList.remove('on')}
  if(tabPlace){const c=tabPlace;tabPlace=null;$('hint').classList.remove('on');addTab(c,oy/H);return}
  if(place){page().push({t:place,x:ox/W,y:oy/H,c:'#1d3f8f',f:28});place=null;$('hint').classList.remove('on');save();draw();return}
  const fingerSm=e.pointerType==='touch'&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
@@ -978,9 +979,10 @@ function placeObj(o,x,y){const W=book.clientWidth,H=book.clientHeight;
  else if(o.o==='rul'){S.ruler.on=!S.ruler.on;rulSpan();save();ruler();bar()}}
 {let g=null;$('objs').addEventListener('pointerdown',e=>{const b=e.target.closest('.ob');if(!b)return;e.preventDefault();g={o:{...b.dataset},x:e.clientX,y:e.clientY,el:null}});
  addEventListener('pointermove',e=>{if(!g)return;if(!g.el&&Math.hypot(e.clientX-g.x,e.clientY-g.y)>8){g.el=document.createElement('div');g.el.className='ghost';const o=g.o;g.el.innerHTML=o.o==='pi'?`<div style="width:90px;height:90px;background:${o.c};box-shadow:2px 4px 8px #0005"></div>`:o.o==='tab'?`<div style="width:44px;height:30px;border-radius:0 7px 7px 0;background:${o.c}"></div>`:o.o==='stp'?`<div style="font:700 44px Inter;color:${o.c}">${o.s}</div>`:'';document.body.append(g.el);$('objp').classList.remove('on')}if(g.el){g.el.style.left=e.clientX+'px';g.el.style.top=e.clientY+'px'}});
+ addEventListener('pointercancel',()=>{if(g){if(g.el)g.el.remove();g=null}});
  addEventListener('pointerup',e=>{if(!g)return;const o=g.o,el=g.el;g=null;const r=book.getBoundingClientRect();
   if(el){el.remove();if(e.clientX>=r.left-40&&e.clientX<=r.right+50&&e.clientY>=r.top&&e.clientY<=r.bottom)placeObj(o,Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),(e.clientY-r.top)/r.height)}
-  else{$('objp').classList.remove('on');if(o.o==='tab'){tabPlace=o.c;$('hint').textContent='Tocca il punto del bordo dove vuoi il segnapagina';$('hint').classList.add('on')}else placeObj(o,.5,.4)}})}
+  else{$('objp').classList.remove('on');if(o.o==='tab'){tabPlace=o.c;$('hint').textContent='Tocca col dito il punto del bordo dove vuoi il segnapagina';$('hint').classList.add('on');clearTimeout(window.__tp);window.__tp=setTimeout(()=>{tabPlace=null;$('hint').classList.remove('on')},10000)}else placeObj(o,.5,.4)}})}
 let tabPlace=null;
 $('nibPic').onchange=()=>{const f=$('nibPic').files[0];$('nibPic').value='';if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.nibImg=S.nibImg||{};S.nibImg[vOf('stilo')]=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(im.src);save();openPop()};im.src=URL.createObjectURL(f)};
 $('pic').onchange=()=>{const f=$('pic').files[0];if(f)addImage(f,.2,.2);$('pic').value=''};
