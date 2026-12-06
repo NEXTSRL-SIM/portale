@@ -252,6 +252,9 @@ body.solo-phone #pop{position:static;display:block;transform:none;width:auto;max
 .ipn{position:absolute;bottom:4px;left:4px;z-index:5;width:44px;height:44px;border:0;border-radius:50%;background:#0000;color:#8a7c68;font-size:26px;line-height:1;opacity:.45}.ipn.r{left:auto;right:4px;bottom:30px}.ipn:active{background:#0001;opacity:.9}.closed .ipn{display:none}
 @media (orientation:portrait){.desk{padding:6px 12px 112px}.open.fs .desk{padding:10px 12px 100px}.open.rem .desk{padding:8px 10px 10px}.navp{display:none}}
 [hidden]{display:none!important}
+.astoff{background:#22201d;border-radius:18px;padding:26px 18px;text-align:center;margin-bottom:10px}.astoff .aoI{font-size:34px;opacity:.6}.astoff b{display:block;font:600 18px Newsreader,serif;margin:8px 0 6px}.astoff p{font-size:13px;opacity:.75;margin:0 0 16px;line-height:1.4}.astoff button{min-height:50px;width:100%;border:0;border-radius:14px;background:#efe7da;color:#171513;font:600 14px Inter,sans-serif}
+body.solo-phone.astvia #pcmd,body.solo-phone.astvia #pcarta,body.solo-phone.astvia #ptools,body.solo-phone.astvia #pop{display:none!important}
+.latta.big{height:178px;max-width:none;margin-top:44px}.latta.big .lfila{height:210px;justify-content:flex-start;overflow-x:auto;touch-action:pan-x;scroll-behavior:smooth;padding:0 4px}.latta.big .lfila button{flex:0 0 22px;width:22px;height:150px;margin:0 1px;transform:translateY(26px)}.latta.big .lfila button svg{width:22px;height:150px}.latta.big .lfila button[aria-pressed=true]{transform:translateY(-14px)}.latta.big .llabbro{height:58px}.lnome{text-align:center;font:500 13px Inter,sans-serif;color:#5d5348;margin:2px 0 6px}
 </style>
 </head>
 <body>
@@ -345,7 +348,7 @@ body.solo-phone #pop{position:static;display:block;transform:none;width:auto;max
 <aside class="phone" id="phone" aria-label="Pannello iPhone e Claude"><div class="ps">
  <div class="ptop"><b id="phTitle">Claude</b><span class="chip" id="plink" style="display:none"></span><button id="pclose" aria-label="Chiudi">✕</button></div>
  <div class="tabsr" role="tablist"><button role="tab" aria-selected="false" data-p="ast">Astuccio</button><button role="tab" aria-selected="false" data-p="pcalc">Calcolatrice</button><button role="tab" aria-selected="true" data-p="ia">Claude</button></div>
- <div class="pane" id="ast"><div class="pcmd" id="pcmd"></div><div class="pcarta" id="pcarta" hidden></div><div class="ptools" id="ptools"></div><div id="psz" hidden></div><div id="ppal" hidden></div></div>
+ <div class="pane" id="ast"><div class="astoff" id="astOff" hidden><div class="aoI">✎</div><b>L'astuccio è sull'iPad</b><p>Gli strumenti adesso sono sul tablet. Toccando qui li sposti sul telefono e il tablet resta tutto per la pagina.</p><button id="astPrendi">Sposta l'astuccio sul telefono</button></div><div class="pcmd" id="pcmd"></div><div class="pcarta" id="pcarta" hidden></div><div class="ptools" id="ptools"></div><div id="psz" hidden></div><div id="ppal" hidden></div></div>
  <div class="pane" id="pcalc"></div>
  <div class="pane on" id="ia"><div class="chat" id="chat"><div class="msg">Sono accanto a te. Quando vuoi leggo la pagina che stai scrivendo.</div></div>
   <div class="ask"><input id="q" placeholder="Chiedimi qualcosa sulla pagina" aria-label="Domanda per Claude"></div>
@@ -391,7 +394,7 @@ S.books.forEach(b=>{b.tabs=b.tabs||[]});if(!T(S.tool))S.tool='roller';
 const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),ms||3500)};
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
-const VERSIONE='1.7 · 06/12/2026';
+const VERSIONE='1.10 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -526,7 +529,7 @@ function layout(){const b=B();if(!b)return;const a=fmtOf(b);const two=!!S.two&&!
  if(two){const m=left?n+1:n-1;$('otherW').style.display='';$('otherW').dataset.n=m;$('opg').textContent=m>=1?'pagina '+m:''}}
 function endpaper(x,W,H){const b=B();x.fillStyle=PCOL[b.pc===5?5:1][1];x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(grain(),'repeat');x.fillRect(0,0,W,H);x.fillStyle=b.pc===5?'#bbb':'#8a7c68';x.font='600 11px Inter, sans-serif';x.fillText('QUESTO QUADERNO APPARTIENE A',W*.14,H*.3);x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(W*.14,H*.3+34);x.lineTo(W*.86,H*.3+34);x.stroke();x.font='700 26px Caveat, cursive';x.fillText(b.n,W*.14,H*.3+28);x.font='500 10px Inter, sans-serif';x.fillText('Next · Move Energy',W*.14,H*.92)}
 function drawOther(){if(!S.two||closed)return;const m=+$('otherW').dataset.n;const W=book.clientWidth,H=book.clientHeight,c=$('oc'),d=devicePixelRatio||1;c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);if(m>=1)render(x,W,H,m);else endpaper(x,W,H)}
-$('otherW').onclick=()=>{const m=+$('otherW').dataset.n;if(m>=1){S.pg[B().id]=m;redo=[];layout();draw();save()}};
+$('otherW').addEventListener('pointerdown',e=>{const m=+$('otherW').dataset.n;if(!(m>=1))return;e.preventDefault();S.pg[B().id]=m;redo=[];layout();size();draw();save();try{cv.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType,pressure:e.pressure,tiltX:e.tiltX,tiltY:e.tiltY,isPrimary:e.isPrimary,buttons:e.buttons,button:e.button}))}catch(_){}});
 $('spreadBtn').onclick=()=>{S.two=!S.two;save();layout();requestAnimationFrame(size)};
 function size(){layout();const W=book.clientWidth,H=book.clientHeight;if(!W)return;const zs=(typeof Z!=='undefined'&&Z)?Z.s:1;const d=Math.min(4,(devicePixelRatio||1)*zs);for(const [c,x] of [[cv,ctx],[bgc,bctx],[lv,lctx]]){c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0)}draw()}
 let GR=null;
@@ -599,7 +602,30 @@ const TIN0=['#ffffff','#fff200','#ffc20e','#ff7f00','#e8590c','#e10600','#9b111e
 function hexPencil(col){const l=/^#(f|e)/i.test(col);return `<svg viewBox="0 0 13 118" aria-hidden="true"><rect x="0" y="34" width="13" height="84" fill="${col}"/><rect x="0" y="34" width="3.6" height="84" fill="#000" opacity=".26"/><rect x="4.2" y="34" width="4.4" height="84" fill="#fff" opacity=".2"/><rect x="9.2" y="34" width="3.8" height="84" fill="#000" opacity=".38"/><path d="M3.9 34v84M8.9 34v84" stroke="#0003" stroke-width=".5"/><rect x="5.3" y="62" width="2.2" height="16" fill="#d9b65c" opacity=".85"/><path d="M0 36 Q1.9 30.5 3.9 33.6 Q6.5 28.6 8.9 33.6 Q11 30.5 13 36 L7.6 8 H5.4 Z" fill="#efd3a4"/><path d="M0 36 Q1.9 30.5 3.9 33.6 L5.6 8 H5.4Z" fill="#b8915c" opacity=".55"/><path d="M8.9 33.6 Q11 30.5 13 36 L7.6 8Z" fill="#9c7444" opacity=".45"/><path d="M0 36 Q1.9 30.5 3.9 33.6 Q6.5 28.6 8.9 33.6 Q11 30.5 13 36" fill="none" stroke="${l?'#0002':col}" stroke-width=".7"/><path d="M4.9 11.5 L5.4 8 H7.6 L8.1 11.5Z" fill="${col}"/><path d="M5.4 8 L6.5 0.8 L7.6 8Z" fill="${col}"/><path d="M5.4 8 L6.5 0.8 L7.6 8Z" fill="none" stroke="#0003" stroke-width=".3"/><path d="M6.2 7.5 L6.5 1.8 L6.8 7.5Z" fill="#fff" opacity=".45"/></svg>`}
 const GRAF=[['#1f1b16','Nero grafite'],['#3d3d3b','Grafite scura'],['#55534f','Grafite'],['#6b6a66','Grigio'],['#8a8884','Grigio chiaro'],['#a3a19b','Grigio perla'],['#ffffff','Bianco']];
 const favs=()=>Array.isArray(S.fav)&&S.fav.length?S.fav:TIN0;
-function latta(sel){const F=favs();return `<div class="latta"><div class="lfila">${F.map(c=>`<button data-c="${c}" aria-label="Matita colorata ${c}" aria-pressed="${c===sel}">${hexPencil(c)}</button>`).join('')}</div><div class="llabbro"><b>NEXT</b><i>${F.length} MATITE COLORATE · I TUOI PREFERITI</i></div></div>`}
+let GID=0;
+const gDefs=u=>`<linearGradient id="gm${u}" x1="0" x2="1"><stop offset="0" stop-color="#4b5155"/><stop offset=".22" stop-color="#c9ced2"/><stop offset=".38" stop-color="#ffffff"/><stop offset=".55" stop-color="#9aa1a6"/><stop offset=".8" stop-color="#e3e6e8"/><stop offset="1" stop-color="#565c60"/></linearGradient><linearGradient id="gg${u}" x1="0" x2="1"><stop offset="0" stop-color="#6e5216"/><stop offset=".25" stop-color="#d9b354"/><stop offset=".42" stop-color="#fff2c2"/><stop offset=".6" stop-color="#c8993a"/><stop offset=".85" stop-color="#f0d37f"/><stop offset="1" stop-color="#6a4e14"/></linearGradient><linearGradient id="gl${u}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".14" stop-color="#000" stop-opacity=".18"/><stop offset=".28" stop-color="#fff" stop-opacity=".55"/><stop offset=".36" stop-color="#fff" stop-opacity=".12"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#fff" stop-opacity=".16"/><stop offset=".9" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient><linearGradient id="gk${u}" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".3" stop-color="#3a3a3a"/><stop offset=".4" stop-color="#8a8a8a"/><stop offset=".5" stop-color="#262626"/><stop offset="1" stop-color="#050505"/></linearGradient><linearGradient id="gv${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>`;
+function penSvg(col){const u='p'+(++GID);return `<svg viewBox="0 0 22 150" aria-hidden="true"><defs>${gDefs(u)}</defs>
+<path d="M10.2 3.2 9 9.5h4L11.8 3.2Z" fill="url(#gm${u})"/><circle cx="11" cy="2.6" r=".9" fill="#d5d9dc" stroke="#555" stroke-width=".3"/>
+<path d="M8.8 9.5h4.4l2.6 9.5H6.2Z" fill="url(#gm${u})"/>
+<path d="M6.2 19h9.6l.8 32H5.4Z" fill="${col}"/><path d="M6.2 19h9.6l.8 32H5.4Z" fill="url(#gk${u})" opacity=".62"/>
+${[22,26,30,34,38,42,46].map(y=>`<path d="M5.9 ${y}h10.2" stroke="#000" stroke-opacity=".45" stroke-width=".9"/><path d="M5.9 ${y+1}h10.2" stroke="#fff" stroke-opacity=".12" stroke-width=".5"/>`).join('')}
+<rect x="4.8" y="51" width="12.4" height="5" rx=".8" fill="url(#gm${u})"/>
+<rect x="4.6" y="56" width="12.8" height="94" rx="1.5" fill="${col}"/><rect x="4.6" y="56" width="12.8" height="94" rx="1.5" fill="url(#gl${u})"/>
+<path d="M15.4 58.5h2.2v44a1.6 1.6 0 0 1-1.1 1.6l-.1 2.2a1 1 0 0 1-1.9 0l.2-2.6c-.7-.4-.9-.9-.9-1.6V60Z" fill="url(#gm${u})" stroke="#4b5155" stroke-width=".25"/>
+<rect x="4.6" y="56" width="12.8" height="1" fill="#000" opacity=".35"/></svg>`}
+function stiloSvg(col){const u='s'+(++GID);return `<svg viewBox="0 0 22 150" aria-hidden="true"><defs>${gDefs(u)}</defs>
+<path d="M7.4 22 7 14c0-4 2.6-9.5 4-13 1.4 3.5 4 9 4 13l-.4 8Z" fill="#111"/>
+<path d="M11 .8C9.6 4.6 6.6 10 6.4 14.4L7 23h8l.6-8.6C15.4 10 12.4 4.6 11 .8Z" fill="url(#gg${u})" stroke="#5a4210" stroke-width=".3"/>
+<path d="M11 1.5v12.8" stroke="#4a360c" stroke-width=".55"/><circle cx="11" cy="14.6" r="1.25" fill="#2a1f08"/>
+<path d="M8 17.5q3 2.2 6 0M7.7 19.8q3.3 2.3 6.6 0" fill="none" stroke="#6b4f14" stroke-width=".35"/><path d="M9.3 9.5q1.7-1.6 3.4 0" fill="none" stroke="#6b4f14" stroke-width=".3"/>
+<path d="M9.4 5.6 10.6 2.6" stroke="#fff" stroke-opacity=".7" stroke-width=".45"/>
+<path d="M6.6 23h8.8l.9 19H5.7Z" fill="url(#gk${u})"/>
+<rect x="5.3" y="42" width="11.4" height="3.2" rx=".6" fill="url(#gg${u})"/>
+<rect x="4.7" y="45" width="12.6" height="105" rx="2" fill="${col}"/><rect x="4.7" y="45" width="12.6" height="105" rx="2" fill="url(#gl${u})"/>
+<rect x="4.7" y="48.5" width="12.6" height="1.1" fill="url(#gg${u})"/><rect x="4.7" y="51" width="12.6" height=".6" fill="url(#gg${u})" opacity=".8"/>
+<rect x="8.6" y="58" width="4.8" height="22" rx="2.4" fill="#000" opacity=".25"/><rect x="9.1" y="58.5" width="3.8" height="21" rx="1.9" fill="${col}"/><rect x="9.1" y="58.5" width="3.8" height="21" rx="1.9" fill="url(#gv${u})"/><path d="M9.8 60v17" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>
+</svg>`}
+function latta(sel,kind){kind=kind||'colore';const F=favs(),all=[...new Set([...(CAT.some(x=>x[0]===sel)?[]:[sel]),...F,...CAT.map(c=>c[0])])];const N={colore:['Matita colorata','MATITE COLORATE',hexPencil],penna:['Penna','PENNE',penSvg],stilo:['Inchiostro','INCHIOSTRI PER STILOGRAFICA',stiloSvg]}[kind]||['Matita','MATITE',hexPencil];const nm=c=>(CAT.find(x=>x[0]===c)||GRAF.find(x=>x[0]===c)||[0,'Colore attuale'])[1];return `<div class="latta big k-${kind}"><div class="lfila">${all.map(c=>`<button data-c="${c}" aria-label="${N[0]} ${nm(c)}" title="${nm(c)}" aria-pressed="${c===sel}">${N[2](c)}</button>`).join('')}</div><div class="llabbro"><b>NEXT</b><i>${all.length} ${N[1]} · SCORRI ← →</i></div></div><div class="lnome" id="lnome">${nm(sel)}</div>`}
 function cPencilSvg(col,small){const id='cp'+col.slice(1);return `<svg class="nib" viewBox="0 0 40 110" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><rect x="5" y="30" width="30" height="79" fill="${col}"/><rect x="5" y="30" width="30" height="79" fill="url(#${id})"/><path d="M15 30v79M26 30v79" stroke="#0002"/><path d="M5 31 Q8 27 10 31 Q12.5 26.5 15 31 Q17.5 26 20 31 Q22.5 26 25 31 Q27.5 26.5 30 31 Q32 27 35 31 L21.6 7 H18.4 Z" fill="#efd6ad"/><path d="M5 31 Q8 27 10 31 Q12.5 26.5 15 31 L20 7 H18.4Z" fill="#c9a36f" opacity=".55"/><path d="M9 30 L19 9 M14 30 L19.6 9 M26 30 L20.4 9 M31 30 L21 9" stroke="#a37a46" stroke-width=".45" opacity=".5"/><path d="M17.4 10.5 L18.4 7 H21.6 L22.6 10.5Z" fill="${col}"/><path d="M18.4 7 L20 0.5 L21.6 7Z" fill="${col}"/><path d="M19.4 6.5 L20 1.5 L20.3 6.5Z" fill="#ffffff66"/></svg>`}
 function pencilSvg(g){const dk={'4H':'#9a9a9a','2H':'#7d7d7d','HB':'#5a5a5a','2B':'#3e3e3e','4B':'#2a2a2a','6B':'#151515'}[g];
  return `<svg viewBox="0 0 40 110" aria-hidden="true"><defs><linearGradient id="w${g}" x1="0" x2="1"><stop offset="0" stop-color="#c9a36f"/><stop offset=".45" stop-color="#f0d4a8"/><stop offset="1" stop-color="#b98f58"/></linearGradient></defs>
@@ -912,7 +938,7 @@ function openPop(){const t=S.tool,o=T(t);$('popT').textContent=o.full||o.n;
  $('szL').textContent=t==='stilo'?'Pennino':'Spessore';const cur_=S.sz[t]??o.d;
  $('sizes').innerHTML=o.s.map((v,i)=>{const d=Math.max(2,Math.min(30,t==='stilo'?v*6:t==='gomma'?v*.5:v*(t==='hl'||t==='marker'||t==='carbone'?1.1:2.4)));return `<button data-s="${i}" aria-pressed="${i===cur_}" aria-label="Spessore ${i+1}">${o.l?o.l[i]:`<i style="width:${d}px;height:${d}px"></i>`}</button>`}).join('');
  $('opW').style.display=WET(t)?'block':'none';$('opL').textContent=(t==='matita'||t==='colore')?'Intensità · da leggera a coprente':'Trasparenza';$('op').value=top_(t);
- $('colW').style.display=t==='gomma'?'none':'block';const used=[...new Set([tc(t),...(QUICK[t]||[]),...(S.recent||[]),'#1f1b16','#1d3f8f','#b8452f','#2e6b4f','#c9822b','#6a3d8f','#6b6a66','#0f7c86','#d23c5a','#f2d64b'])].slice(0,10);$('qrow').classList.toggle('pc',t==='colore');$('moreC').style.display=t==='matita'?'none':'';if(t==='matita')$('allC').hidden=true;$('qrow').innerHTML=t==='matita'?GRAF.map(c=>`<button data-c="${c[0]}" aria-label="${c[1]}" title="${c[1]}" aria-pressed="${c[0]===tc(t)}" style="background:${c[0]}"></button>`).join(''):t==='colore'?latta(tc(t)):used.map(c=>`<button data-c="${c}" aria-label="Colore ${c}" aria-pressed="${c===tc(t)}" style="background:${c}"></button>`).join('');if(t==='colore'){const f=$('qrow').querySelector('.lfila'),b=f&&f.querySelector('[aria-pressed=true]');if(b)requestAnimationFrame(()=>{f.scrollLeft=b.offsetLeft-f.clientWidth/2})}{const F=favs();$('pal').innerHTML=`<div class="favbar"><span>${FAVED?'Tocca i colori per metterli o toglierli dalla scatola':'Tutti i colori · '+CAT.length}</span><button class="favb" data-fav="1" aria-pressed="${FAVED}">${FAVED?'Fatto':'★ Scegli i preferiti'}</button></div>`+CAT.map(c=>`<button data-c="${c[0]}" title="${c[1]}" aria-label="${c[1]}" aria-pressed="${c[0]===tc(t)}" class="${F.includes(c[0])?'fv':''}" style="background:${c[0]}"></button>`).join('')}$('custom').value=tc(t);
+ $('colW').style.display=t==='gomma'?'none':'block';const used=[...new Set([tc(t),...(QUICK[t]||[]),...(S.recent||[]),'#1f1b16','#1d3f8f','#b8452f','#2e6b4f','#c9822b','#6a3d8f','#6b6a66','#0f7c86','#d23c5a','#f2d64b'])].slice(0,10);$('qrow').classList.toggle('pc',t==='colore');$('moreC').style.display=t==='matita'?'none':'';if(t==='matita')$('allC').hidden=true;const KND=t==='colore'?'colore':t==='stilo'?'stilo':grpOf(t)==='penna'?'penna':'';$('qrow').classList.toggle('pc',!!KND);$('qrow').innerHTML=t==='matita'?GRAF.map(c=>`<button data-c="${c[0]}" aria-label="${c[1]}" title="${c[1]}" aria-pressed="${c[0]===tc(t)}" style="background:${c[0]}"></button>`).join(''):KND?latta(tc(t),KND):used.map(c=>`<button data-c="${c}" aria-label="Colore ${c}" aria-pressed="${c===tc(t)}" style="background:${c}"></button>`).join('');if(KND){const f=$('qrow').querySelector('.lfila'),b=f&&f.querySelector('[aria-pressed=true]');if(b)requestAnimationFrame(()=>{f.scrollLeft=b.offsetLeft-f.clientWidth/2})}{const F=favs();$('pal').innerHTML=`<div class="favbar"><span>${FAVED?'Tocca i colori per metterli o toglierli dalla scatola':'Tutti i colori · '+CAT.length}</span><button class="favb" data-fav="1" aria-pressed="${FAVED}">${FAVED?'Fatto':'★ Scegli i preferiti'}</button></div>`+CAT.map(c=>`<button data-c="${c[0]}" title="${c[1]}" aria-label="${c[1]}" aria-pressed="${c[0]===tc(t)}" class="${F.includes(c[0])?'fv':''}" style="background:${c[0]}"></button>`).join('')}$('custom').value=tc(t);
  $('clrW').style.display=t==='gomma'?'block':'none';$('clearAll').textContent='Cancella tutta la pagina '+pn();$('clearAll').hidden=false;$('clrOk').hidden=true;preview()}
 const script=(n,x0,x1,amp,pr)=>{const P=[];for(let i=0;i<=n;i++){const t=i/n*Math.PI*2*4.2,u=x0+(x1-x0)*i/n;P.push([u-Math.sin(t)*.06,.55-Math.cos(t)*amp,pr?pr(t):.45+.4*Math.max(0,-Math.cos(t)),i*9,null,null])}return P};
 function varPreviews(){const t=S.tool;document.querySelectorAll('#vars canvas').forEach(c=>{const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,88,56);x.fillStyle=PCOL[B()?B().pc:1][1];x.fillRect(0,0,88,56);const pts=(c.dataset.pk||t)==='stilo'?script(90,.1,.9,.3):(()=>{const a=[];for(let i=0;i<=24;i++)a.push([.08+i*.035,.5+Math.sin(i/3.4)*.28,.25+.6*Math.abs(Math.sin(i/6)),i*14,null,null]);return a})();const kk=c.dataset.pk||t;compose(x,{k:kk,c:tc(kk),w:tsz(kk),o:top_(kk),v:c.dataset.pv||vOf(kk),m:S.model,g:S.grade||'HB',seed:5,p:pts},88,56)})}
@@ -923,7 +949,7 @@ $('vars').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=
 $('grades').onclick=e=>{const g=e.target.closest('[data-g]');if(g){S.grade=g.dataset.g;save();openPop()}};
 $('sizes').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sz[S.tool]=+b.dataset.s;save();openPop();bar()}};
 const pickC=c=>{S.col[S.tool]=c;S.recent=[c,...(S.recent||[]).filter(x=>x!==c)].slice(0,8);save();bar();openPop()};
-$('qrow').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.closest('.lfila')){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c;S.col[S.tool]=c;S.recent=[c,...(S.recent||[]).filter(x=>x!==c)].slice(0,8);save();bar();try{preview()}catch(e){}return}pickC(b.dataset.c)};
+$('qrow').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.closest('.lfila')){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c;S.col[S.tool]=c;S.recent=[c,...(S.recent||[]).filter(x=>x!==c)].slice(0,8);save();bar();try{preview()}catch(e){}if($('lnome'))$('lnome').textContent=b.title||'';return}pickC(b.dataset.c)};
 $('moreC').onclick=()=>{const o=$('allC').hidden;$('allC').hidden=!o;$('moreC').setAttribute('aria-expanded',o);$('moreC').textContent=o?'Meno colori ▴':'Tutti i colori ▾'};
 let FAVED=false;$('pal').onclick=e=>{if(e.target.closest('[data-fav]')){FAVED=!FAVED;openPop();return}const b=e.target.closest('[data-c]');if(!b)return;if(FAVED){let F=[...favs()];const c=b.dataset.c;F=F.includes(c)?F.filter(x=>x!==c):[...F,c].slice(0,48);if(!F.length){toast('Lascia almeno un colore nella scatola');return}F.sort((a,b2)=>CAT.findIndex(x=>x[0]===a)-CAT.findIndex(x=>x[0]===b2));S.fav=F;save();openPop();$('allC').hidden=false;return}pickC(b.dataset.c)};
 $('custom').oninput=()=>{S.col[S.tool]=$('custom').value;save();bar();preview()};
@@ -995,7 +1021,7 @@ $('ptools').onclick=e=>{if(e.target.closest('[data-x="rul"]')){S.ruler.on=!S.rul
 $('psz').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sz[S.tool]=+b.dataset.s;save();bar()};
 $('ppal').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.col[S.tool]=b.dataset.c;save();bar()};
 const setPhone=v=>{S.phone=v;$('open').classList.toggle('rem',!!v);closePops();bar()};
-$('back2').onclick=()=>setPhone(false);
+$('back2').onclick=()=>{PREFTEL=false;setPhone(false)};
 const tabsR=document.querySelectorAll('[role=tab]');
 tabsR.forEach(t=>t.onclick=()=>{tabsR.forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p))});
 S.phone=false;
@@ -1021,24 +1047,26 @@ $('grafo').onclick=async()=>{say('Analizza la mia scrittura',true);
  if(PH){if(!R||!remoteOn){say('Non vedo l\'iPad: apri la stessa pagina sull\'iPad.');return}R.emit('grafo',{});say('Analizzo la pagina aperta sull\'iPad…');return}
  const m=say('Sto analizzando…');m.textContent=await askClaude('',({text})=>{m.textContent=text},'grafo')};
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('read').click()});
-const toolState=()=>({tool:S.tool,col:tc(S.tool),sz:S.sz[S.tool]??T(S.tool).d,v:(S.var||{})[S.tool]||'',g:S.grade||'HB',op:(S.op||{})[S.tool]??null,grp:S.grp||{},model:S.model||'',metal:S.metal||''});
+const toolState=()=>({ph:PH?undefined:!!S.phone,tool:S.tool,col:tc(S.tool),sz:S.sz[S.tool]??T(S.tool).d,v:(S.var||{})[S.tool]||'',g:S.grade||'HB',op:(S.op||{})[S.tool]??null,grp:S.grp||{},model:S.model||'',metal:S.metal||''});
 const _bar=bar;bar=function(){_bar();const st=JSON.stringify(toolState());if(R&&remoteOn&&st!==lastTool){lastTool=st;R.emit(PH?'tool':'stato',toolState())}};
-function takeTool(d){if(!d||!T(d.tool))return;lastTool=JSON.stringify(d);S.tool=d.tool;if(typeof d.col==='string'&&/^#[0-9a-f]{6}$/i.test(d.col))S.col[d.tool]=d.col;if(Number.isInteger(d.sz)&&d.sz>=0&&d.sz<8)S.sz[d.tool]=d.sz;if(typeof d.v==='string'&&d.v.length<20){S.var=S.var||{};if(d.v)S.var[d.tool]=d.v}if(GRADES[d.g])S.grade=d.g;if(typeof d.op==='number'&&d.op>=0&&d.op<=100){S.op=S.op||{};S.op[d.tool]=d.op}if(d.grp&&typeof d.grp==='object'){S.grp=S.grp||{};for(const k of Object.keys(d.grp))if(GROUPS[k]&&T(d.grp[k]))S.grp[k]=d.grp[k]}if(/^[a-z]{0,12}$/.test(d.model||''))S.model=d.model||S.model;if(/^[a-z]{0,12}$/.test(d.metal||''))S.metal=d.metal||S.metal;save();_bar()}
+function takeTool(d){if(!d||!T(d.tool))return;lastTool=JSON.stringify(d);S.tool=d.tool;if(typeof d.col==='string'&&/^#[0-9a-f]{6}$/i.test(d.col))S.col[d.tool]=d.col;if(Number.isInteger(d.sz)&&d.sz>=0&&d.sz<8)S.sz[d.tool]=d.sz;if(typeof d.v==='string'&&d.v.length<20){S.var=S.var||{};if(d.v)S.var[d.tool]=d.v}if(GRADES[d.g])S.grade=d.g;if(typeof d.op==='number'&&d.op>=0&&d.op<=100){S.op=S.op||{};S.op[d.tool]=d.op}if(d.grp&&typeof d.grp==='object'){S.grp=S.grp||{};for(const k of Object.keys(d.grp))if(GROUPS[k]&&T(d.grp[k]))S.grp[k]=d.grp[k]}if(/^[a-z]{0,12}$/.test(d.model||''))S.model=d.model||S.model;if(/^[a-z]{0,12}$/.test(d.metal||''))S.metal=d.metal||S.metal;save();_bar();lastTool=JSON.stringify(toolState())}
 
 /* --- comandi dal telefono-astuccio --- */
-let PCS='all',ASTQUI=true;
+let PCS='all',ASTQUI=true,PREFTEL=true;
 const clearPage=()=>{const k=pkey(pn()),old=(ST[k]||[]).filter(x=>x);ST[k]=[{clr:old}];redo=[];closePops();draw();save();toast('Pagina '+pn()+' cancellata. «Annulla» in alto la riporta indietro.')};
 function pcmdHtml(){const C=[['undo','Annulla','undo'],['redo','Ripeti','redo'],['prev','Indietro','prev'],['next','Avanti','next'],['carta','Carta','carta'],['obj','Oggetti','oggetti'],['two','2 pagine','two'],['agg','Aggiorna','agg']];return C.map(c=>`<button data-cmd="${c[0]}"${c[0]==='carta'?` aria-pressed="${!$('pcarta').hidden}"`:''} aria-label="${c[1]}">${pico(c[2])}<span>${c[1]}</span></button>`).join('')+`<button class="wide" data-cmd="${ASTQUI?'torna':'prendi'}">${ASTQUI?'Riporta l\'astuccio sull\'iPad':'Riprendi l\'astuccio qui'}</button>`}
 function pcartaHtml(){return `<div class="sc"><button data-sc="all" aria-pressed="${PCS==='all'}">Tutto il quaderno</button><button data-sc="one" aria-pressed="${PCS==='one'}">Solo questa pagina</button></div><div class="grid">${PAPERS.map(p=>`<button class="pp" data-p="${p[0]}"><i style="background:url(${paperThumb(p[0],1)}) center/cover"></i>${p[1]}</button>`).join('')}</div>`}
+function astMode(){if(!PH)return;const via=!ASTQUI&&remoteOn;document.body.classList.toggle('astvia',via);$('astOff').hidden=!via;$('pcmd').innerHTML=pcmdHtml()}
+$('astPrendi').onclick=()=>{if(sendCmd({x:'prendi'})){ASTQUI=true;astMode()}};
 const sendCmd=d=>{if(!R||!remoteOn){toast('iPad non collegato');return false}R.emit('cmd',d);return true};
 $('pcmd').onclick=e=>{const b=e.target.closest('[data-cmd]');if(!b)return;const k=b.dataset.cmd;
  if(k==='carta'){const h=$('pcarta').hidden;$('pcarta').hidden=!h;if(h)$('pcarta').innerHTML=pcartaHtml();$('pcmd').innerHTML=pcmdHtml();return}
  if(k==='agg'){aggiorna(true);return}
  if(k==='rul'){S.ruler.on=!S.ruler.on}
- if(sendCmd({x:k})){if(k==='torna')ASTQUI=false;if(k==='prendi')ASTQUI=true}$('pcmd').innerHTML=pcmdHtml()};
+ if(sendCmd({x:k})){if(k==='torna')ASTQUI=false;if(k==='prendi')ASTQUI=true}astMode()};
 $('pcarta').onclick=e=>{const s=e.target.closest('[data-sc]');if(s){PCS=s.dataset.sc;$('pcarta').innerHTML=pcartaHtml();return}const b=e.target.closest('[data-p]');if(!b)return;if(sendCmd({x:'carta',p:b.dataset.p,sc:PCS})){$('pcarta').querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));toast('Carta cambiata sull\'iPad')}};
-$('plink').onclick=()=>{if(!remoteOn)return;const k=ASTQUI?'torna':'prendi';if(sendCmd({x:k}))ASTQUI=!ASTQUI;$('pcmd').innerHTML=pcmdHtml()};
-$('remb').onclick=()=>{setPhone(false);if(R&&remoteOn)R.emit('stato',{...toolState(),ph:false})};
+$('plink').onclick=()=>{if(!remoteOn)return;const k=ASTQUI?'torna':'prendi';if(sendCmd({x:k}))ASTQUI=!ASTQUI;astMode()};
+$('remb').onclick=()=>{PREFTEL=false;setPhone(false);if(R&&remoteOn)R.emit('stato',{...toolState(),ph:false})};
 async function aggiorna(tutti){toast('Salvo e aggiorno…');try{await saveNow();let t=0;while(syncing&&t<40){await sleep(250);t++}}catch(e){}if(tutti&&R&&remoteOn){try{R.emit('ricarica',{})}catch(e){}await sleep(500)}location.reload()}
 $('aggBtn').onclick=()=>aggiorna(true);
 function doCmd(d){if(PH||!d||S.open<0&&d.x!=='torna'&&d.x!=='prendi')return;const x=d.x;
@@ -1047,20 +1075,20 @@ function doCmd(d){if(PH||!d||S.open<0&&d.x!=='torna'&&d.x!=='prendi')return;cons
  else if(x==='two')$('spreadBtn').click();
  else if(x==='obj')toggle('objp');
  else if(x==='clr')clearPage();
- else if(x==='torna')setPhone(false);
- else if(x==='prendi')setPhone(true);
+ else if(x==='torna'){PREFTEL=false;setPhone(false)}
+ else if(x==='prendi'){PREFTEL=true;setPhone(true)}
  else if(x==='carta'&&PAPERS.some(p=>p[0]===d.p)){const bk=B();if(d.sc==='one'){bk.pp=bk.pp||{};bk.pp[pn()]=d.p}else{bk.p=d.p;if(bk.pp)Object.keys(bk.pp).forEach(k=>{if(!bk.pp[k])delete bk.pp[k]})}save();draw()}}
 applyRole();
 document.addEventListener('visibilitychange',()=>{if(RT)RT.presence({ruolo:document.hidden?'':(PH?'iphone':'ipad')})});
 function avviaCollegamento(){R=RT;
  R.onPeers(ch=>{const other=PH?'ipad':'iphone';const on=ch.peers.some(p=>!p.sameTab&&p.presence&&p.presence.ruolo===other);
   if(on!==remoteOn){remoteOn=on;const L=PH?$('plink'):$('link');L.textContent=on?(PH?'Collegato all\'iPad':'iPhone collegato'):(PH?'Cerco l\'iPad…':'Solo questo iPad');L.classList.toggle('ok',on);
-   if(!PH){setPhone(on);toast(on?'iPhone avvicinato: l\'astuccio passa al telefono':'L\'astuccio torna sull\'iPad')}else toast(on?'Collegato all\'iPad':'iPad non più collegato');
-   if(on){lastTool='';bar()}}});
+   if(!PH){setPhone(on&&PREFTEL);toast(on?(PREFTEL?'iPhone avvicinato: l\'astuccio passa al telefono':'iPhone collegato'):'L\'astuccio torna sull\'iPad')}else toast(on?'Collegato all\'iPad':'iPad non più collegato');
+   if(on){lastTool='';bar()}if(PH){if(on)ASTQUI=true;astMode()}}});
  R.on('tool',m=>{if(!PH)takeTool(m.data)});
  R.on('cmd',m=>doCmd(m.data));
  R.on('ricarica',()=>aggiorna(false));
- R.on('stato',m=>{if(PH){if(m.data&&typeof m.data.ph==='boolean'){ASTQUI=m.data.ph;$('pcmd').innerHTML=pcmdHtml()}takeTool(m.data)}});
+ R.on('stato',m=>{if(PH){if(m.data&&typeof m.data.ph==='boolean'){ASTQUI=m.data.ph;astMode()}takeTool(m.data)}});
  R.on('posa',m=>{if(PH||S.open<0)return;const t=m.data&&String(m.data.t||'').slice(0,80);if(!t)return;place=t;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere il risultato';$('hint').classList.add('on')});
  R.on('leggi',async m=>{if(PH)return;const q=String((m.data&&m.data.q)||'').slice(0,500);const t=await askClaude(q);R.emit('risposta',{t:t.slice(0,3500)})});
  R.on('grafo',async m=>{if(PH)return;const t=await askClaude('',null,'grafo');R.emit('risposta',{t:t.slice(0,3500)})});
