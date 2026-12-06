@@ -441,7 +441,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.34 · 06/12/2026';
+const VERSIONE='1.35 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -1223,6 +1223,9 @@ $('pcmd').onclick=e=>{const b=e.target.closest('[data-cmd]');if(!b)return;const 
 $('pcarta').onclick=e=>{const s=e.target.closest('[data-sc]');if(s){PCS=s.dataset.sc;$('pcarta').innerHTML=pcartaHtml();return}const b=e.target.closest('[data-p]');if(!b)return;if(sendCmd({x:'carta',p:b.dataset.p,sc:PCS})){$('pcarta').querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));toast('Carta cambiata sull\'iPad')}};
 $('plink').onclick=()=>{if(!remoteOn)return;const k=ASTQUI?'torna':'prendi';if(sendCmd({x:k}))ASTQUI=!ASTQUI;astMode()};
 $('remb').onclick=()=>{PREFTEL=false;setPhone(false);if(R&&remoteOn)R.emit('stato',{...toolState(),ph:false})};
+/* aggiornamento automatico: se è uscita una versione nuova, salva e ricarica da sola */
+async function chkVer(){if(!BOOTED)return;try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const VERSIONE='([^']+)'/);if(!m||m[1]===VERSIONE)return;const nv=m[1].split(' ')[0];let tent='';try{tent=sessionStorage.getItem('qv')||''}catch(e){}if(tent===nv)return;try{sessionStorage.setItem('qv',nv)}catch(e){}toast('Esce la versione '+nv+': salvo e aggiorno…');try{await saveNow();let t=0;while(syncing&&t<40){await sleep(250);t++}}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(nv)+location.hash)}catch(e){}}
+setTimeout(chkVer,8000);setInterval(chkVer,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chkVer,1500)});
 async function aggiorna(tutti){toast('Salvo e aggiorno…');try{await saveNow();let t=0;while(syncing&&t<40){await sleep(250);t++}}catch(e){}if(tutti&&R&&remoteOn){try{R.emit('ricarica',{})}catch(e){}await sleep(500)}location.reload()}
 $('aggBtn').onclick=()=>aggiorna(true);
 function fsRemoto(){const f=document.fullscreenElement||document.webkitFullscreenElement;if(f||$('open').classList.contains('fs')){fsSet(false);$('fsAsk').classList.remove('on');return}$('open').classList.add('fs');setTimeout(()=>{layout();size()},120);$('fsAsk').classList.add('on')}
