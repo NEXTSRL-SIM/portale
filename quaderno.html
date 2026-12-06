@@ -254,9 +254,10 @@ body.solo-phone #pop{position:static;display:block;transform:none;width:auto;max
 [hidden]{display:none!important}
 .astoff{background:#22201d;border-radius:18px;padding:26px 18px;text-align:center;margin-bottom:10px}.astoff .aoI{font-size:34px;opacity:.6}.astoff b{display:block;font:600 18px Newsreader,serif;margin:8px 0 6px}.astoff p{font-size:13px;opacity:.75;margin:0 0 16px;line-height:1.4}.astoff button{min-height:50px;width:100%;border:0;border-radius:14px;background:#efe7da;color:#171513;font:600 14px Inter,sans-serif}
 body.solo-phone.astvia #pcmd,body.solo-phone.astvia #pcarta,body.solo-phone.astvia #ptools,body.solo-phone.astvia #pop{display:none!important}
-.latta.big{height:178px;max-width:none;margin-top:44px}.latta.big .lfila{height:210px;justify-content:flex-start;overflow-x:auto;touch-action:pan-x;scroll-behavior:smooth;padding:0 4px}.latta.big .lfila button{flex:0 0 22px;width:22px;height:150px;margin:0 1px;transform:translateY(26px)}.latta.big .lfila button svg{width:22px;height:150px}.latta.big .lfila button[aria-pressed=true]{transform:translateY(-14px)}.latta.big .llabbro{height:58px}.lnome{text-align:center;font:500 13px Inter,sans-serif;color:#5d5348;margin:2px 0 6px}
+.latta.big{height:178px;max-width:none;margin-top:44px}.latta.big .lfila{height:210px;justify-content:flex-start;overflow-x:auto;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-behavior:smooth;padding:0 4px}.latta.big .lfila button{flex:0 0 22px;width:22px;height:150px;margin:0 1px;transform:translateY(26px)}.latta.big .lfila button svg{width:22px;height:150px}.latta.big .lfila button[aria-pressed=true]{transform:translateY(-14px)}.latta.big .llabbro{height:58px}.lnome{text-align:center;font:500 13px Inter,sans-serif;color:#5d5348;margin:2px 0 6px}
 .pmenu .mit{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:0;border-bottom:1px solid #e6ddd0;background:none;text-align:left;font:500 14px Inter,sans-serif;color:#2d2620;padding:6px 2px}.pmenu .mit small{display:block;font-size:11.5px;color:#8a7c68;font-weight:400}.pmenu .mit .ico{width:28px;text-align:center;font-size:18px}.pmenu .mit>span:nth-child(2){flex:1}.pmenu .sw{width:44px;height:26px;border-radius:13px;background:#d8cfc0;position:relative;transition:.2s}.pmenu .sw::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:.2s}.pmenu [aria-pressed=true] .sw{background:#34c759}.pmenu [aria-pressed=true] .sw::after{left:21px}
 .latta.k-hl .lfila button{flex:0 0 26px;width:26px}.latta.k-hl .lfila button svg{width:26px}
+.latta .lfila button{touch-action:pan-x pan-y}.pop,.pane{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -396,7 +397,7 @@ S.books.forEach(b=>{b.tabs=b.tabs||[]});if(!T(S.tool))S.tool='roller';
 const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),ms||3500)};
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
-const VERSIONE='1.11 · 06/12/2026';
+const VERSIONE='1.12 · 06/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
@@ -481,7 +482,7 @@ function collegaTempoReale(){if(!CANALE||RT)return;const H={},P=[];let ws=null,r
  RT={emit:(t,d)=>send('broadcast',{type:'broadcast',event:t,payload:d||{}}),on:(t,f)=>{(H[t]=H[t]||[]).push(f)},presence:d=>{mia={tab:TAB,...(d||{})};if(joined)send('presence',{type:'presence',event:'track',payload:mia})},onPeers:f=>{P.push(f)}};
  mia={tab:TAB,ruolo:PH?'iphone':'ipad'};apri()}
 addEventListener('pagehide',()=>{diario();saveNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden){diario();saveNow()}});
-const B=()=>S.books[S.open];const pkey=n=>B().id+'#'+n;const pn=()=>S.pg[B().id]||1;
+const B=()=>S.books[S.open];const pkey=n=>B().id+'#'+n;const pn=()=>B()?(S.pg[B().id]||1):1;
 const page=(n=pn())=>ST[pkey(n)]||(ST[pkey(n)]=[]);let redo=[];
 const GRAFC=['#1f1b16','#3d3d3b','#55534f','#6b6a66','#8a8884','#a3a19b','#ffffff'];const tc=t=>{const c=S.col[t]||(T(t)&&T(t).c)||'#1f1b16';return t==='matita'&&!GRAFC.includes(c)?'#3d3d3b':c};
 const tsz=t=>{const o=T(t);if(!o||!o.s)return 1;const i=S.sz[t]??o.d;return o.s[Math.min(i,o.s.length-1)]};
@@ -501,11 +502,11 @@ function shelf(){const z=S.shelfZ||210;$('shelf').style.setProperty('--cw',z+'px
  document.querySelectorAll('#shelf .lab').forEach((l,i)=>l.textContent=S.books[i].n)}
 $('shz').onclick=e=>{const b=e.target.closest('[data-z]');if(b){S.shelfZ=+b.dataset.z;save();shelf()}};
 $('shelf').onclick=async e=>{const b=e.target.closest('.cover');if(!b)return;if(b.id==='newB')return openNew();const i=+b.dataset.i;try{await loadPages(S.books[i].id)}catch(x){if(String(x.message)!=='sessione')toast('Non riesco ad aprire il quaderno: '+x.message);return}S.open=i;S.pg[B().id]=S.pg[B().id]||1;view(true)};
-let nb={c:0,pc:1,p:'puntini'};
+let nb={c:0,pc:1,p:'puntini',fmt:'tablet'};
 const swC=(el,arr,cur)=>{el.innerHTML=arr.map((c,i)=>`<button data-v="${i}" aria-label="${c[0]}" aria-pressed="${i===cur}" style="background:${c[1]}"></button>`).join('')};
 let nbDummy=0;const ppB=(el,o,cur)=>{cur=cur||o.p;el.innerHTML=PAPERS.map(p=>`<button class="pp" data-p="${p[0]}" aria-pressed="${p[0]===cur}"><i style="background:url(${paperThumb(p[0],o.pc)}) center/cover"></i>${p[1]}</button>`).join('')};
 const fmtB=()=>{$('fmts').innerHTML=FMT.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===nb.fmt}">${f[1]}</button>`).join('')};
-function openNew(){if(!BOOTED){toast('Aspetta che i quaderni siano caricati.');return}$('nbName').value='';nb={c:0,pc:1,p:'puntini',fmt:'large'};fmtB();swC($('cols'),COVERS,0);swC($('pcols'),PCOL,1);ppB($('papers'),nb);$('dlg').classList.add('on')}
+function openNew(){if(!BOOTED){toast('Aspetta che i quaderni siano caricati.');return}$('nbName').value='';nb={c:0,pc:1,p:'puntini',fmt:'tablet'};fmtB();swC($('cols'),COVERS,0);swC($('pcols'),PCOL,1);ppB($('papers'),nb);$('dlg').classList.add('on')}
 $('fmts').onclick=e=>{const b=e.target.closest('[data-f]');if(b){nb.fmt=b.dataset.f;fmtB()}};
 $('cols').onclick=e=>{const b=e.target.closest('[data-v]');if(b){nb.c=+b.dataset.v;swC($('cols'),COVERS,nb.c)}};
 $('pcols').onclick=e=>{const b=e.target.closest('[data-v]');if(b){nb.pc=+b.dataset.v;swC($('pcols'),PCOL,nb.pc);ppB($('papers'),nb)}};
