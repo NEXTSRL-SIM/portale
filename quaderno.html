@@ -65,7 +65,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 /* --- quaderno aperto --- */
 .open{display:none;flex-direction:column;height:100%;position:relative;background:radial-gradient(120% 90% at 50% 40%,#5a4636,#2f241c);color:#efe7da}
 .open.on{display:flex}
-.hd{display:flex;align-items:center;gap:6px;padding:10px 12px 4px;flex-wrap:wrap;position:relative;z-index:8}
+.hd{display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 12px 4px;flex-wrap:wrap;position:relative;z-index:8}
 .hd .t{font:600 19px Newsreader,serif;margin:0 8px;color:#f3ead9}
 .hd .sp{flex:1}
 .ic{border:0;background:#ffffff1f;border-radius:12px;min-width:44px;min-height:42px;padding:0 12px;color:#f3ead9;font-size:14px;display:inline-flex;align-items:center;gap:6px}
@@ -485,7 +485,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.49 · 09/12/2026';
+const VERSIONE='1.50 · 09/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
