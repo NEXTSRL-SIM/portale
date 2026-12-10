@@ -7,7 +7,7 @@
 <title>Quaderno Next</title>
 <meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#2f241c"><meta name="apple-mobile-web-app-title" content="Quaderno">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calmo, artigianale; un quaderno vero sulla scrivania
    IDEA: taccuini in tela su una mensola; aperto, la carta prende la grafite e l'inchiostro come quella vera
@@ -130,6 +130,20 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 .cli .cbad{display:inline-block;font:600 .62em Inter,sans-serif;border-radius:6px;padding:.15em .5em;margin:0 0 .3em}.cli .cbad.r{background:#ecd8cf;color:#7a3d2a}.cli .cbad.g{background:#d8e4d3;color:#35573a}
 .cli .cims{display:flex;gap:.4em;margin-top:.35em;flex-wrap:wrap}.cli .ci{pointer-events:auto;border:1px solid #e0d5c2;border-radius:6px;padding:0;background:#fff;cursor:zoom-in;overflow:hidden;height:6.5em;max-width:48%}
 .cli .ci img{height:100%;width:auto;display:block}
+.cliBtn{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:60;display:none;border:0;border-radius:20px;padding:8px 16px;background:#2d2620;color:#f3ede2;font:600 13px Inter,sans-serif;box-shadow:0 2px 8px #0005;cursor:pointer}.cliBtn.on{display:block}
+.cliDlg{position:fixed;inset:0;z-index:70;display:none;background:#0004;align-items:flex-start;justify-content:center;padding-top:max(60px,env(safe-area-inset-top))}.cliDlg.on{display:flex}
+.cliDlg .cdb{background:#f6f1e6;border-radius:14px;box-shadow:0 10px 30px #0006;width:min(520px,92vw);max-height:70vh;display:flex;flex-direction:column;padding:14px;gap:10px;position:relative}
+.cliDlg input{font:500 16px Inter,sans-serif;padding:10px 12px;border:1px solid #cdbfa8;border-radius:10px;background:#fffdf8;color:#2d2620;margin-right:40px}
+.cliDlg .cdx{position:absolute;right:12px;top:14px;width:34px;height:34px;border-radius:50%;border:0;background:#e8e1d3;color:#5d5348;font:600 18px Inter,sans-serif;cursor:pointer}
+.cliDlg .cdl{overflow:auto;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
+.cliDlg .co{text-align:left;border:1px solid #e0d5c2;border-radius:10px;background:#fffdf8;padding:9px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:#2d2620}
+.cliDlg .co b{font:600 14px Inter,sans-serif}.cliDlg .co small{font:500 12px Inter,sans-serif;color:#8a7c68}.cliDlg .cn{font:500 13px Inter,sans-serif;color:#8a7c68;margin:4px}
+/* v1.59: la scheda cliente scritta a mano, carattere Kalam (Sante 10/12) */
+.cli .sh b,.cli .sh small,.cli .cs h4,.cli .cr,.cli .cn,.cli .cbad,.cli .cr b,.cli .cr span{font-family:Kalam,Caveat,cursive!important}
+.cli .cr{font-size:.8em!important;line-height:1.5!important;font-weight:400!important}.cli .cr b{font-weight:700!important}.cli .cr.sm{font-size:.7em!important}
+.cli .cs h4{font-size:.85em!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#5d5348!important}
+.cli .sh b{font-size:1.45em!important;font-weight:700!important;padding-right:.15em}.cli .sh small{font-size:.78em!important;color:#6b5f50!important}
+.cli .cn{font-size:.74em!important}.cli .cbad{font-size:.78em!important;font-weight:700!important}.cli .cr span,.cli .cr b{padding-right:.2em}.cli .cr span{flex-shrink:0;max-width:62%}.cli .cr b{white-space:normal;text-align:right}
 /* righello */
 .ruler{position:absolute;left:10%;top:40%;width:80%;height:46px;transform-origin:50% 50%;z-index:6;display:none;touch-action:none;background:linear-gradient(#ffffffd8,#f1f3f4d0);border:1px solid #9aa3a8;border-radius:6px;box-shadow:0 4px 10px #0003;cursor:grab}
 .ruler.on{display:block}
@@ -542,7 +556,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.58 · 10/12/2026';
+const VERSIONE='1.59 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -1149,7 +1163,7 @@ function flipSpread(dir,m){const n=pn(),L=n%2===0?n:n-1,L2=m%2===0?m:m-1;if(L2<0
  const D=820,kf=dir>0?[{transform:'rotateY(0deg)'},{transform:'rotateY(-90deg) translateZ(18px)',offset:.5},{transform:'rotateY(-180deg)'}]:[{transform:'rotateY(-180deg)'},{transform:'rotateY(-90deg) translateZ(18px)',offset:.5},{transform:'rotateY(0deg)'}];
  sh.animate(kf,{duration:D,easing:'cubic-bezier(.45,.05,.3,1)',fill:'both'});[sf,sb].forEach(x=>x.animate([{opacity:0},{opacity:1,offset:.5},{opacity:0}],{duration:D,fill:'both'}));
  setTimeout(()=>{ov.remove();busy=false;save()},D+40)}
-function flip(dir,to){if(busy||S.open<0)return;if(!to&&!closed){const t=scrProssima(dir);if(t)to=t}if(closed){if(dir>0)openCover();return}
+function flip(dir,to){if(busy||S.open<0)return;if(!to&&!closed){const t=scrProssima(dir)||cliProssima(dir);if(t)to=t}if(closed){if(dir>0)openCover();return}
  if(S.two){const n=pn(),par=k=>k%2===0?k:k-1,L=par(n);const m=to||(dir>0?L+2:L-2);if(to&&par(to)===L){S.pg[B().id]=to;draw();return}flipSpread(to?(par(to)>L?1:-1):dir,m);return}
  const n=pn();let m=to||(dir>0?n+1:n-1);if(S.two&&!to){const L=n%2?n:n-1;m=dir>0?L+2:L-2}if(m===n)return;if(m<1){busy=true;closeCover();setTimeout(()=>busy=false,1100);return}
  busy=true;redo=[];const W=book.clientWidth,H=book.clientHeight,off=document.createElement('canvas');const dpr=devicePixelRatio||1;off.width=W*dpr;off.height=H*dpr;const oc=off.getContext('2d');oc.setTransform(dpr,0,0,dpr,0,0);flipSound();
@@ -1177,7 +1191,7 @@ const TABC=['#b8452f','#e8762b','#f2d64b','#4f9a5b','#2f6fd1','#8a6fd1'];
 function tabIdx(pg){try{if(S.open>=0&&B()&&B().id===scrTrova()&&SCV.abil!==false){if(pg<SCR_S0)return 0;if(pg<SCR_G0)return 1+Math.floor((pg-SCR_S0)/SCR_BL);return 1+SCR_SEZ.length+Math.floor((pg-SCR_G0)/2)}}catch(_){}return S.two&&!closed?Math.floor(pg/2):pg}
 function tabProf(b,pg){const n=tabIdx(pn()),q=tabIdx(pg);if(q===n){b.style.zIndex='40';return}const dopo=q>n,d=Math.min(6,Math.abs(q-n));
  b.style.zIndex=String((dopo?32:20)-d);b.style.transform='translateX(-'+((dopo?2:7)+d*(dopo?1.6:1.2)).toFixed(1)+'px)';b.style.filter='brightness('+(1-(dopo?.035:.07)*d).toFixed(3)+')';b.classList.add('sotto')}
-function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk'+(tb.auto?' auto':'')+(tabIdx(tb.pg)===tabIdx(pn())?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;if(tb.auto&&typeof SCR_TF!=='undefined'&&SCR_TF[tb.auto])b.style.color=SCR_TF[tb.auto];tabProf(b,tb.pg);b.style.top=`calc(${tb.y*100}% - 20px)`;b.textContent=tb.l||'p.'+tb.pg;b.title=(tb.auto&&SCR_TIT[tb.auto]?SCR_TIT[tb.auto]:(tb.l||'Segnapagina'))+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
+function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk'+(tb.auto?' auto':'')+(tabIdx(tb.pg)===tabIdx(pn())?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;if(tb.auto&&typeof SCR_TF!=='undefined'&&SCR_TF[tb.auto])b.style.color=SCR_TF[tb.auto];else if(tb.auto&&String(tb.auto).startsWith('L-'))b.style.color='#4a443c';tabProf(b,tb.pg);b.style.top=`calc(${tb.y*100}% - 20px)`;b.textContent=tb.l||'p.'+tb.pg;b.title=(tb.auto&&SCR_TIT[tb.auto]?SCR_TIT[tb.auto]:(tb.l||'Segnapagina'))+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
  let lp=null,dg=null;b.style.touchAction='none';b.onpointermove=e=>{if(!dg||tb.auto)return;const dy=e.clientY-dg.y0;if(Math.abs(dy)>6){dg.moved=true;clearTimeout(lp);lp=null;const r=$('wrap').getBoundingClientRect();tb.y=Math.max(.04,Math.min(.96,dg.ty+dy/r.height));b.style.top=`calc(${tb.y*100}% - 20px)`}};
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';if(tb.auto){toast('Segnalibro della Scrivania: si aggiorna da solo, non si rinomina né si toglie');return}editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
  b.onpointerup=()=>{const m=dg&&dg.moved;dg=null;if(m){save();return}if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;if(tabIdx(tb.pg)!==tabIdx(pn()))flip(tb.pg>pn()?1:-1,tb.pg)};el.append(b)});el.style.display=closed?'none':'block';
@@ -1579,7 +1593,7 @@ function cliTrova(){const id=S.clientiId;if(id&&S.books.some(b=>b.id===id))retur
  if(S.clientiId!==b.id){S.clientiId=b.id;if(BOOTED)save()}return b.id}
 function creaClienti(){if(!BOOTED){toast('Aspetta che i quaderni siano caricati.');return}if(SCV.abil!==true){toast('Il Quaderno Clienti non è abilitato.');return}if(cliTrova()){toast('Il Quaderno Clienti c\'è già.');return}
  const nid=rid();NEW.add(nid);LOADED[nid]=true;S.books.push({id:nid,n:'Clienti',c:3,pc:1,p:'righe',fmt:'tablet',tabs:[],start:new Date().toISOString().slice(0,10)});
- S.clientiId=nid;S.open=S.books.length-1;S.pg[nid]=1;saveNow();view(true);toast('Ecco il Quaderno Clienti: scrivi il nome del cliente in alto, oppure cercalo nella casella.',6000)}
+ S.clientiId=nid;S.open=S.books.length-1;S.pg[nid]=1;saveNow();view(true);toast('Ecco il Quaderno Clienti: una pagina per cliente in ordine alfabetico; «Cerca cliente» in alto ti porta alla sua pagina.',6000)}
 function cliPagina(n){if(!S.cliPag||typeof S.cliPag!=='object'||Array.isArray(S.cliPag))S.cliPag={};return S.cliPag[B().id+'#'+n]||null}
 function cliLega(n,r){if(!S.cliPag||typeof S.cliPag!=='object'||Array.isArray(S.cliPag))S.cliPag={};const k=B().id+'#'+n;
  if(r)S.cliPag[k]={id:String(r.id),nome:String(r.nome||'').slice(0,80)};else delete S.cliPag[k];save();cliStrato()}
@@ -1616,27 +1630,13 @@ function cliRiga(p,a,b,cls){const r=scrMk('div','cr'+(cls?' '+cls:''),'');r.appe
 function cliImg(p,u,alt){const h=cliHttps(u);if(!h)return;const a=scrMk('button','ci','');a.title=alt||'Apri';const im=document.createElement('img');im.src=h;im.alt=alt||'';im.loading='lazy';im.referrerPolicy='no-referrer';a.append(im);a.onclick=e=>{e.stopPropagation();window.open(h,'_blank','noopener')};p.append(a)}
 function cliDisegna(el,n){const tq=B()&&B().id===cliTrova();el.classList.toggle('on',!!tq&&!closed);if(!tq||closed){el.textContent='';return}
  el.textContent='';const lg=cliPagina(n);const h=scrMk('div','sh','');el.append(h);
- if(!lg){h.append(scrMk('b','','Cliente'),scrMk('small','','pagina '+n+' · scrivi il nome in alto oppure cercalo'));
-  const box=scrMk('div','cq','');const inp=document.createElement('input');inp.type='search';inp.placeholder='Cognome e nome';inp.setAttribute('aria-label','Cerca il cliente');
-  const k=B().id+'#'+n,st=CLI.cerca[k]||{};inp.value=st.q||'';
-  inp.oninput=()=>{clearTimeout(CLI.tm);const v=inp.value;CLI.tm=setTimeout(()=>cliCerca(n,v),380)};
-  inp.onkeydown=e=>{if(e.key==='Enter'){clearTimeout(CLI.tm);cliCerca(n,inp.value)}e.stopPropagation()};
-  const lb=scrMk('button','cb','✎ Leggi il nome scritto');lb.onclick=e=>{e.stopPropagation();cliLeggiNome(n)};
-  box.append(inp,lb);el.append(box);
-  const L=scrMk('div','cl','');el.append(L);
-  if(st.corso)L.append(scrMk('p','cn','Cerco…'));
-  else if(st.errore)L.append(scrMk('p','cn er',st.errore));
-  else if(Array.isArray(st.ris)){if(!st.ris.length)L.append(scrMk('p','cn','Nessun cliente con questo nome.'));
-   for(const r of st.ris){const b=scrMk('button','co'+(r.stato==='eliminata'||r.vuota?' sp':''),'');b.append(scrMk('b','',r.nome||'(senza nome)'));
-    b.append(scrMk('small','',[r.comune,r.tipo,'pratica del '+r.creata,r.stato==='eliminata'?'eliminata':r.stato==='lavori_conclusi'?'lavori conclusi':'',r.vuota?'vuota':''].filter(Boolean).join(' · ')));
-    b.onclick=e=>{e.stopPropagation();cliLega(n,r);cliCarica(r.id)};L.append(b)}}
-  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#'+el.id))setTimeout(()=>{try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}},0);
+ if(!lg){const bl=Math.floor((n-1)/CLI_BL);h.append(scrMk('b','',bl<26?CLI_LET[bl]:bl===26?'#':'Clienti'),scrMk('small','',Array.isArray(CLI.el)?'nessun cliente su questa pagina · usa «Cerca cliente» in alto':'carico la rubrica…'));
   return}
  const c=CLI.cache[lg.id],d=c&&c.v,bs=(d&&d.base)||{};
  h.append(scrMk('b','',bs.cliente||lg.nome));
  const sub=[bs.impianto||'',bs.indirizzo||''].filter(Boolean).join(' · ');if(sub)h.append(scrMk('small','',sub));
  const rl=scrMk('button','rl','↻');rl.title='Rileggi';rl.onclick=e=>{e.stopPropagation();cliCarica(lg.id,true)};
- const ch=scrMk('button','rl cx','×');ch.title='Togli il cliente da questa pagina';ch.onclick=e=>{e.stopPropagation();cliLega(n,null)};h.append(rl,ch);
+ const ch=scrMk('button','rl cx','×');ch.title='Togli il cliente da questa pagina';ch.onclick=e=>{e.stopPropagation();cliLega(n,null)};h.append(rl);
  if(!d){el.append(scrMk('p','cn cpad',CLI.corso[lg.id]?'Carico la scheda…':'…'));if(!CLI.corso[lg.id])setTimeout(()=>cliCarica(lg.id),0);return}
  if(d.ok!==true){el.append(scrMk('p','cn er cpad',d.errore||'Scheda non disponibile'));return}
  const G=scrMk('div','cg','');el.append(G);
@@ -1655,7 +1655,7 @@ function cliDisegna(el,n){const tq=B()&&B().id===cliTrova();el.classList.toggle(
  if(d.totale)cliRiga(K,'Totale',cliEur(d.totale));
  for(const v of (d.voci||[]))cliRiga(K,'✓ '+v,'','ck');
  if(Array.isArray(d.prodotti)&&d.prodotti.length){const im=scrMk('div','cims','');let ni=0;
-  for(const p of d.prodotti){cliRiga(K,(p.qta&&p.qta!==1?p.qta+' × ':'')+p.nome,'','pr');if(p.scheda&&ni<2){cliImg(im,p.scheda,'Scheda tecnica · '+p.nome);ni++}}
+  for(const p of d.prodotti){cliRiga(K,(p.qta&&p.qta!==1?p.qta+' × ':'')+p.nome,'','pr');/* v1.59: niente foto dei prodotti (Sante 10/12) */}
   if(ni)K.append(im)}
  else if(d.nota_prodotti)K.append(scrMk('p','cn',d.nota_prodotti));
  if(bs.commerciale)cliRiga(K,'Commerciale',bs.commerciale);
@@ -1676,11 +1676,71 @@ function cliDisegna(el,n){const tq=B()&&B().id===cliTrova();el.classList.toggle(
  const altri=(d.caricati||[]).filter(x=>!/^(carta_identita|tessera_sanitaria|visura_catastale|bolletta_luce)$/.test(x.tipo)).slice(0,7);
  for(const x of altri)cliRiga(A,(CLI_DOC[x.tipo]||String(x.tipo).replace(/_/g,' '))+(x.n>1?' ('+x.n+')':''),x.ultimo,'sm');
  G.append(A)}
-function cliStrato(){const el=$('cli');if(!el)return;if(S.open<0||!B()){el.classList.remove('on');el.textContent='';const e2=$('cli2');if(e2){e2.classList.remove('on');e2.textContent=''}return}
+function cliStrato(){try{cliTasto()}catch(_){}const el=$('cli');if(!el)return;if(S.open>=0&&B()&&B().id===cliTrova()&&!closed&&!CLI.elCorso&&(!CLI.el||Date.now()-CLI.elT>300000))setTimeout(()=>cliElenco(),0);if(S.open<0||!B()){el.classList.remove('on');el.textContent='';const e2=$('cli2');if(e2){e2.classList.remove('on');e2.textContent=''}return}
  const att=document.activeElement,foc=att&&att.closest&&att.closest('.cli')?att.closest('.cli').id:null;
  cliDisegna(el,pn());const e2=$('cli2');if(!e2)return;const m=+($('otherW')&&$('otherW').dataset.n);
  if(S.two&&!closed&&m>=1)cliDisegna(e2,m);else{e2.classList.remove('on');e2.textContent=''}
  if(foc){const i=$(foc)&&$(foc).querySelector('input');if(i)try{i.focus()}catch(_){}}}
+
+/* ===== v1.59 · Rubrica del Quaderno Clienti (Sante 10/12: «le pagine che sfogli per i clienti, e un tasto cerca fuori dal quaderno») =====
+   Ogni lettera ha un blocco fisso di pagine (CLI_BL): un cliente nuovo entra nella sua lettera senza spostare gli altri,
+   così gli appunti scritti a mano restano sempre sulla pagina del loro cliente. Oltre la Z c'è un blocco per i nomi senza lettera,
+   poi le pagine di riserva se una lettera si riempie. Il legame pagina → cliente resta in S.cliPag. */
+const CLI_BL=15,CLI_LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function cliLettera(c){const x=String(c||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().charAt(0).toUpperCase();const i=CLI_LET.indexOf(x);return i<0?26:i}
+const cliBlocco=i=>1+i*CLI_BL;
+function cliInchiostro(k){return !!(ST[k]&&ST[k].some(s=>s&&!s.clr))}
+async function cliElenco(forza){if(CLI.elCorso)return;if(!forza&&CLI.el&&Date.now()-CLI.elT<300000)return;CLI.elCorso=true;
+ try{const r=await api('clienti_elenco',{},40000);CLI.el=Array.isArray(r.clienti)?r.clienti.filter(c=>c&&/^[0-9a-f-]{36}$/i.test(String(c.id))):[];CLI.elT=Date.now();CLI.abil=true;cliAssegna()}
+ catch(e){if(e&&e.status===403)CLI.abil=false;else CLI.elT=Date.now()-240000}
+ finally{CLI.elCorso=false;cliStrato()}}
+function cliAssegna(){const b=B();if(!b||b.id!==cliTrova()||!Array.isArray(CLI.el))return;if(!S.cliPag||typeof S.cliPag!=='object'||Array.isArray(S.cliPag))S.cliPag={};
+ const pre=b.id+'#',usate=new Set(),perId=new Map();let cambio=false;
+ for(const k of Object.keys(S.cliPag)){if(!k.startsWith(pre))continue;const n=+k.slice(pre.length),v=S.cliPag[k];if(!(n>=1)||!v){delete S.cliPag[k];cambio=true;continue}
+  /* un legame fatto a mano nella 1.58 su una pagina della lettera sbagliata e senza scrittura si rifà al posto giusto */
+  const c=CLI.el.find(x=>x.id===v.id),giusto=c?cliLettera(c.cognome):null,blocco=Math.floor((n-1)/CLI_BL);
+  if(c&&giusto!==blocco&&blocco<=26&&!cliInchiostro(k)){delete S.cliPag[k];cambio=true;continue}
+  usate.add(n);perId.set(v.id,n)}
+ for(const c of CLI.el){if(perId.has(c.id))continue;const L=cliLettera(c.cognome),a=cliBlocco(L);let p=0;
+  for(let n=a;n<a+CLI_BL;n++)if(!usate.has(n)){p=n;break}
+  if(!p)for(let n=cliBlocco(27);n<cliBlocco(27)+2000;n++)if(!usate.has(n)){p=n;break}
+  if(!p)continue;S.cliPag[pre+p]={id:String(c.id),nome:String(c.nome||'').slice(0,80)};usate.add(p);perId.set(c.id,p);cambio=true}
+ if(cliSegnalibri())cambio=true;
+ if(cambio){save();try{tabs()}catch(_){}}}
+function cliPagine(){const b=B();if(!b||!S.cliPag)return [];const pre=b.id+'#';return Object.keys(S.cliPag).filter(k=>k.startsWith(pre)).map(k=>+k.slice(pre.length)).filter(n=>n>=1).sort((a,b)=>a-b)}
+/* linguette: una per lettera che ha clienti, sul bordo destro */
+function cliSegnalibri(){const b=B();if(!b||b.id!==cliTrova())return false;if(!Array.isArray(b.tabs))b.tabs=[];
+ const P=cliPagine(),let_=[];for(let i=0;i<=26;i++){const a=cliBlocco(i),q=P.find(n=>n>=a&&n<a+CLI_BL);if(q)let_.push([i===26?'#':CLI_LET[i],q])}
+ const ris=P.find(n=>n>=cliBlocco(27));if(ris)let_.push(['+',ris]);
+ let cambio=false;const vuole=new Set(let_.map(x=>'L-'+x[0]));
+ const prima=b.tabs.length;b.tabs=b.tabs.filter(t=>!(t&&typeof t.auto==='string'&&t.auto.startsWith('L-')&&!vuole.has(t.auto)));if(b.tabs.length!==prima)cambio=true;
+ let_.forEach(([l,pg],i)=>{const y=Math.round((.03+i*(.94/Math.max(1,let_.length-1)))*1000)/1000,k='L-'+l,c='#e8e1d3';const t=b.tabs.find(x=>x&&x.auto===k);
+  if(!t){b.tabs.push({pg,y,c,l,auto:k});cambio=true}else{if(t.pg!==pg){t.pg=pg;cambio=true}if(t.y!==y){t.y=y;cambio=true}if(t.l!==l){t.l=l;cambio=true}if(t.c!==c){t.c=c;cambio=true}}});
+ return cambio}
+/* sfogliando si salta alle pagine dei clienti */
+function cliProssima(dir){try{if(!B()||B().id!==cliTrova()||closed)return null}catch(_){return null}const P=cliPagine();if(!P.length)return null;
+ const n=pn(),fine=S.two?(n%2===0?n+1:n):n,inizio=S.two?(n%2===0?n:n-1):n;
+ if(dir>0){const q=P.find(x=>x>fine);return q||null}const q=[...P].reverse().find(x=>x<inizio);return q||null}
+/* tasto «Cerca cliente», fuori dalla pagina */
+function cliVai(id){const k=Object.keys(S.cliPag||{}).find(k=>k.startsWith(B().id+'#')&&S.cliPag[k].id===id);if(!k){toast('Cliente non ancora nella rubrica: aggiorno.');cliElenco(true);return}
+ const n=+k.split('#')[1];$('cliDlg').classList.remove('on');if(n===pn())return;
+ if(S.two){const par=x=>x%2===0?x:x-1;if(par(n)===par(pn())){S.pg[B().id]=n;draw();return}}
+ flip(n>pn()?1:-1,n)}
+function cliCercaApri(){let d=$('cliDlg');if(!d){d=document.createElement('div');d.id='cliDlg';d.className='cliDlg';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cerca cliente');
+  const bx=document.createElement('div');bx.className='cdb';const inp=document.createElement('input');inp.type='search';inp.placeholder='Cognome o nome del cliente';inp.setAttribute('aria-label','Cognome o nome del cliente');
+  const x=document.createElement('button');x.className='cdx';x.textContent='×';x.setAttribute('aria-label','Chiudi');x.onclick=()=>d.classList.remove('on');
+  const L=document.createElement('div');L.className='cdl';bx.append(inp,x,L);d.append(bx);document.body.append(d);
+  d.addEventListener('pointerdown',e=>{if(e.target===d)d.classList.remove('on');e.stopPropagation()});
+  const mostra=()=>{const w=inp.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/\s+/).filter(Boolean);L.textContent='';
+   if(!Array.isArray(CLI.el)){L.append(scrMk('p','cn',CLI.abil===false?'Il Quaderno Clienti non è abilitato per questo utente.':'Carico la rubrica…'));return}
+   const r=(w.length?CLI.el.filter(c=>{const s=String(c.nome||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');return w.every(p=>s.includes(p))}):CLI.el).slice(0,40);
+   if(!r.length)L.append(scrMk('p','cn','Nessun cliente con questo nome.'));
+   for(const c of r){const b=scrMk('button','co','');b.append(scrMk('b','',c.nome||'(senza nome)'),scrMk('small','',[c.comune,c.tipo,c.stato==='lavori_conclusi'?'lavori conclusi':''].filter(Boolean).join(' · ')));b.onclick=()=>cliVai(c.id);L.append(b)}};
+  inp.oninput=mostra;inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){const f=L.querySelector('.co');if(f)f.click()}if(e.key==='Escape')d.classList.remove('on')};d._mostra=mostra;d._inp=inp}
+ d.classList.add('on');d._inp.value='';d._mostra();setTimeout(()=>{try{d._inp.focus()}catch(_){}},30);if(!CLI.el)cliElenco(true).then(()=>{if(d.classList.contains('on'))d._mostra()})}
+function cliTasto(){let t=$('cliBtn');const qui=S.open>=0&&B()&&B().id===cliTrova()&&!closed;
+ if(!t){if(!qui)return;t=document.createElement('button');t.id='cliBtn';t.className='cliBtn';t.textContent='⌕ Cerca cliente';t.setAttribute('aria-label','Cerca cliente');t.onclick=e=>{e.stopPropagation();cliCercaApri()};document.body.append(t)}
+ t.classList.toggle('on',!!qui);if(!qui){const d=$('cliDlg');if(d)d.classList.remove('on')}}
 
 function scrTrova(){const id=S.scrivaniaId;if(id&&S.books.some(b=>b.id===id))return id;
  const b=S.books.find(b=>String(b.n||'').replace(/\s+/g,'').toLowerCase()==='scrivania');if(!b)return null;
