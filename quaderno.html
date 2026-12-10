@@ -144,6 +144,12 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 .cli .cs h4{font-size:.85em!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#5d5348!important}
 .cli .sh b{font-size:1.45em!important;font-weight:700!important;padding-right:.15em}.cli .sh small{font-size:.78em!important;color:#6b5f50!important}
 .cli .cn{font-size:.74em!important}.cli .cbad{font-size:.78em!important;font-weight:700!important}.cli .cr span,.cli .cr b{padding-right:.2em}.cli .cr span{flex-shrink:0;max-width:62%}.cli .cr b{white-space:normal;text-align:right}
+.scr .r.bn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2em 1.2em;align-items:start;padding:.15em 0}
+.scr .r.bn .bc{min-width:0;display:flex;flex-direction:column;gap:.05em}.scr .r.bn .bt{display:flex;justify-content:space-between;gap:.6em}
+.scr .r.bn .bt b{font:600 .82em Inter,sans-serif}.scr .r.bn .bt small{font:500 .62em Inter,sans-serif;color:#8a7c68}
+.scr .r.bn .bd{font:500 .62em/1.3 Inter,sans-serif;color:#5d5348;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.scr .r.bn .be .bt b{color:#35573a}.scr .r.bn .bu .bt b{color:#7a3d2a}
+.scr .r.bn.bh span{font:600 .62em Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}.scr .r.bn.bh .be{color:#35573a}.scr .r.bn.bh .bu{color:#7a3d2a}
 /* righello */
 .ruler{position:absolute;left:10%;top:40%;width:80%;height:46px;transform-origin:50% 50%;z-index:6;display:none;touch-action:none;background:linear-gradient(#ffffffd8,#f1f3f4d0);border:1px solid #9aa3a8;border-radius:6px;box-shadow:0 4px 10px #0003;cursor:grab}
 .ruler.on{display:block}
@@ -329,7 +335,7 @@ body.solo-phone.astvia #pquick{display:none!important}
 .pcmd .tg[aria-pressed=false] svg{opacity:.4}.pcmd .tg[aria-pressed=false]::before{content:'';position:absolute;top:13px;left:50%;width:30px;height:2px;margin-left:-15px;background:#cfc9bf;transform:rotate(-35deg);opacity:.7}
 .pcmd .tg small{font-size:9.5px;opacity:.75}.pcmd .tg[aria-pressed=true] small{color:#7fd6a0;opacity:1}
 /* Elimina il quaderno: in fondo, largo e distinto */
-.tabk.auto{width:42px;height:30px;padding:0 3px 0 6px;white-space:nowrap;overflow:hidden;font-size:8px;font-weight:600;letter-spacing:-.1px;border-radius:0 6px 6px 0}.tabk.auto.cur{width:47px}
+.tabk.auto{width:48px;height:30px;padding:0 3px 0 8px;white-space:nowrap;overflow:hidden;font-size:8px;font-weight:600;letter-spacing:-.1px;border-radius:0 6px 6px 0}.tabk.auto.cur{width:48px;box-shadow:2px 2px 6px #0007,inset 3px 0 0 #fff8}
 .pcmd .tg{grid-column:1 / span 2}.pcmd .tg+.tg{grid-column:3 / span 2}
 .pcmd .del{grid-column:span 4;flex-direction:row;min-height:46px;background:#4a201b;color:#ffd9d2}.pcmd .del small{font-size:10.5px;opacity:.8;margin-left:6px}.pcmd .del[data-c="1"]{background:#8e2a20;color:#fff}
 #menu .mpie{line-height:1.9}#menu .chip{background:#efe7da;color:#5d5348}#menu .chip.ok{background:#2e6b4f;color:#fff}
@@ -556,7 +562,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.59 · 10/12/2026';
+const VERSIONE='1.60 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -1190,13 +1196,13 @@ const TABC=['#b8452f','#e8762b','#f2d64b','#4f9a5b','#2f6fd1','#8a6fd1'];
 /* v1.54: nella Scrivania conta la sezione, negli altri quaderni la coppia di pagine (con due pagine) o la pagina */
 function tabIdx(pg){try{if(S.open>=0&&B()&&B().id===scrTrova()&&SCV.abil!==false){if(pg<SCR_S0)return 0;if(pg<SCR_G0)return 1+Math.floor((pg-SCR_S0)/SCR_BL);return 1+SCR_SEZ.length+Math.floor((pg-SCR_G0)/2)}}catch(_){}return S.two&&!closed?Math.floor(pg/2):pg}
 function tabProf(b,pg){const n=tabIdx(pn()),q=tabIdx(pg);if(q===n){b.style.zIndex='40';return}const dopo=q>n,d=Math.min(6,Math.abs(q-n));
- b.style.zIndex=String((dopo?32:20)-d);b.style.transform='translateX(-'+((dopo?2:7)+d*(dopo?1.6:1.2)).toFixed(1)+'px)';b.style.filter='brightness('+(1-(dopo?.035:.07)*d).toFixed(3)+')';b.classList.add('sotto')}
+ b.style.zIndex=String((dopo?32:20)-d);/* v1.60 (Sante 10/12): bordo dritto, la profondità si vede solo dall'ombra */b.style.filter='brightness('+(1-(dopo?.035:.07)*d).toFixed(3)+')';b.classList.add('sotto')}
 function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk'+(tb.auto?' auto':'')+(tabIdx(tb.pg)===tabIdx(pn())?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;if(tb.auto&&typeof SCR_TF!=='undefined'&&SCR_TF[tb.auto])b.style.color=SCR_TF[tb.auto];else if(tb.auto&&String(tb.auto).startsWith('L-'))b.style.color='#4a443c';tabProf(b,tb.pg);b.style.top=`calc(${tb.y*100}% - 20px)`;b.textContent=tb.l||'p.'+tb.pg;b.title=(tb.auto&&SCR_TIT[tb.auto]?SCR_TIT[tb.auto]:(tb.l||'Segnapagina'))+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
  let lp=null,dg=null;b.style.touchAction='none';b.onpointermove=e=>{if(!dg||tb.auto)return;const dy=e.clientY-dg.y0;if(Math.abs(dy)>6){dg.moved=true;clearTimeout(lp);lp=null;const r=$('wrap').getBoundingClientRect();tb.y=Math.max(.04,Math.min(.96,dg.ty+dy/r.height));b.style.top=`calc(${tb.y*100}% - 20px)`}};
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';if(tb.auto){toast('Segnalibro della Scrivania: si aggiorna da solo, non si rinomina né si toglie');return}editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
  b.onpointerup=()=>{const m=dg&&dg.moved;dg=null;if(m){save();return}if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;if(tabIdx(tb.pg)!==tabIdx(pn()))flip(tb.pg>pn()?1:-1,tb.pg)};el.append(b)});el.style.display=closed?'none':'block';
  /* v1.53: con due pagine affiancate i segnalibri restano sul bordo destro della pagina di destra, mai sul dorso in mezzo */
- let off=0;try{if(S.two&&!closed&&$('wrap').classList.contains('left'))off=Math.max(0,$('otherW').offsetLeft+$('otherW').offsetWidth-($('wrap').offsetLeft+$('wrap').offsetWidth))}catch(_){}el.style.right=(-36-off)+'px'}
+ let off=0;try{if(S.two&&!closed&&$('wrap').classList.contains('left'))off=Math.max(0,$('otherW').offsetLeft+$('otherW').offsetWidth-($('wrap').offsetLeft+$('wrap').offsetWidth))}catch(_){}el.style.right=(-44-off)+'px'}
 function addTab(c,y){const t=B().tabs;if(y==null){y=.12;const used=t.map(x=>x.y);while(used.some(u=>Math.abs(u-y)<.09)&&y<.9)y+=.1}const tb={pg:pn(),y:Math.max(.05,Math.min(.95,y)),c,l:''};t.push(tb);tabs();save();editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value='';$('tdlg').classList.add('on');setTimeout(()=>$('tTxt').focus(),50)}
 
 /* --- oggetti: post-it, segnapagina, timbri, immagini --- */
@@ -1826,15 +1832,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SCV.vis)s
    sezione ha una coppia di pagine; se non basta, multipli di coppie. Per non spostare mai la scrittura a mano, ogni
    sezione ha un blocco fisso di 20 pagine (10 coppie): si usano solo le coppie che servono, le altre si saltano sfogliando.
    Dopo le sezioni, lo storico: una coppia per ogni giorno passato. Lo strato non si salva mai nella pagina. */
-const SCR_W=[['bon','Bonif.'],['sdi','SDI'],['rim','Rimb.'],['ofo','Offerte'],['ord','Ordini'],['avi','Analisi'],['vin','Relaz.'],['stu','Studio'],['mer','Merce'],['rcn','Riconc.'],['fot','Foto']];
-const SCR_TIT={bon:'Bonifici da fare',rim:'Rimborsi spese',rcn:'Riconciliazioni da fare',ofo:'Offerte dei fornitori',sdi:'Fatture allo SDI',ord:'Ordini dei clienti da generare',avi:'Analisi vincoli da inviare',vin:'Relazione vincoli da mandare',stu:'Pratiche da assegnare allo studio',mer:'Avviso merce pronta',fot:'Foto e documenti richiesti'};
+const SCR_W=[['ban','Banca'],['bon','Bonif.'],['sdi','SDI'],['rim','Rimb.'],['ofo','Offerte'],['ord','Ordini'],['avi','Analisi'],['vin','Relaz.'],['stu','Studio'],['mer','Merce'],['rcn','Riconc.'],['fot','Foto']];
+const SCR_TIT={ban:'Banca · saldo e movimenti',bon:'Bonifici da fare',rim:'Rimborsi spese',rcn:'Riconciliazioni da fare',ofo:'Offerte dei fornitori',sdi:'Fatture allo SDI',ord:'Ordini dei clienti da generare',avi:'Analisi vincoli da inviare',vin:'Relazione vincoli da mandare',stu:'Pratiche da assegnare allo studio',mer:'Avviso merce pronta',fot:'Foto e documenti richiesti'};
 const SCR_U={r:'#b8452f',g:'#d97706',v:'#2e6b4f',b:'#6a3d8f'};
 const SCR_MX={righe:52,'righe-s':44,'righe-l':56};/* dove la carta disegna la riga rossa */
-const SCR_TC={att:'#2d2620',oggi:'#f6f1e6',bon:'#e8cfc4',sdi:'#ecd8cf',rim:'#efdccb',ofo:'#d9e2ec',ord:'#d8e4d3',avi:'#d6e5e2',vin:'#e2dbcd',stu:'#e8d8de',mer:'#dfe3cc',rcn:'#e2dcea',fot:'#dcd8d2'};const SCR_TF={att:'#f3ede2',oggi:'#2d2620',bon:'#7a3d2a',sdi:'#7a3d2a',rim:'#7a4a24',ofo:'#2f4a66',ord:'#35573a',avi:'#285a52',vin:'#5a4a30',stu:'#6a3a4c',mer:'#4c5a24',rcn:'#4a3d6a',fot:'#4a443c'};/* v1.57: tinte tenui A1 (Sante 10/12) */
+const SCR_TC={att:'#2d2620',oggi:'#f6f1e6',ban:'#dde3e6',bon:'#e8cfc4',sdi:'#ecd8cf',rim:'#efdccb',ofo:'#d9e2ec',ord:'#d8e4d3',avi:'#d6e5e2',vin:'#e2dbcd',stu:'#e8d8de',mer:'#dfe3cc',rcn:'#e2dcea',fot:'#dcd8d2'};const SCR_TF={att:'#f3ede2',oggi:'#2d2620',ban:'#34474f',bon:'#7a3d2a',sdi:'#7a3d2a',rim:'#7a4a24',ofo:'#2f4a66',ord:'#35573a',avi:'#285a52',vin:'#5a4a30',stu:'#6a3a4c',mer:'#4c5a24',rcn:'#4a3d6a',fot:'#4a443c'};/* v1.57: tinte tenui A1 (Sante 10/12) */
 const SCR_BL=20;/* pagine per sezione */
 const SCR_SEZ=[['att','Da fare'],...SCR_W];/* sezioni dopo «Oggi» */
 const SCR_S0=2+SCR_BL;/* prima pagina di «Da fare» (le 2-21 sono il seguito di «Oggi») */
-const SCR_G0=SCR_S0+SCR_SEZ.length*SCR_BL;/* prima pagina dello storico dei giorni */
+const SCR_G0=Math.max(402,SCR_S0+SCR_SEZ.length*SCR_BL);/* v1.60: lo storico dei giorni parte da una pagina fissa, così aggiungere una sezione non lo sposta *//* prima pagina dello storico dei giorni */
 var WD={},GD={},SEZ={};/* SEZ[k] = {np: pagine che servono} dopo l'ultima impaginazione */
 const scrMk=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
 const scrOggi=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
@@ -1909,6 +1915,12 @@ function scrParti(tq){
  if(tq.t==='w'){const d=WD[tq.w]||{},r=d.r,rows=[];let nu=null;
   if(r){if(Array.isArray(r.numeri)&&r.numeri.length){nu=scrMk('div','nu');for(const x of r.numeri.slice(0,4)){const sp=scrMk('span','',String(x.et||'')+' ');const b=scrMk('b','',String(x.val||''));if(SCR_U[x.u])b.style.color=SCR_U[x.u];sp.append(b);nu.append(sp)}}
    const R=Array.isArray(r.righe)?r.righe:[];
+   /* v1.60 (Sante 10/12): la Banca su due colonne, entrate a sinistra e uscite a destra, con la descrizione */
+   if(r.banca){if(R.length){const hd=scrMk('div','r bn bh');hd.append(scrMk('span','be','Entrate'),scrMk('span','bu','Uscite'));rows.push(hd)}
+    const cel=(m,cl)=>{const c=scrMk('div','bc '+cl);if(!m)return c;const t=scrMk('div','bt');t.append(scrMk('b','',String(m.val||'')),scrMk('small','',String(m.data||'')));c.append(t,scrMk('span','bd',String(m.desc||'')));return c};
+    for(const x of R){const row=scrMk('div','r bn');row.append(cel(x.e,'be'),cel(x.u,'bu'));rows.push(row)}
+    if(!R.length)rows.push(scrMk('div','vu','Nessun movimento negli ultimi 60 giorni.'));if(r.piede)rows.push(scrMk('div','vu',String(r.piede)));
+    return{titolo:SCR_TIT[tq.w]||'Banca',stato:d.t?'aggiornata alle '+scrOra(d.t):'la leggo…',err:d.err,nu,rows,dove:'in banca'}}
    for(const x of R){const row=scrMk('div','r w'+(x.fatta===true?' fatta':''));
     /* v1.54 (Sante): il cerchio, col bordo del colore della riga, si spunta e vale come «Fatto» nell'Area di lavoro */
     /* Analisi vincoli e SDI si chiudono solo inviando dal portale: lì resta il pallino */
