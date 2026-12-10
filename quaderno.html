@@ -100,7 +100,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 .hint{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:#2d2620;color:#f3ead9;padding:8px 14px;border-radius:20px;font-size:13px;z-index:20;display:none;white-space:nowrap}
 .hint.on{display:block}
 .fsx{display:none;position:absolute;top:12px;right:12px;z-index:30;width:44px;height:44px;border-radius:50%;border:0;background:#161514cc;color:#f3ead9;font-size:18px}
-.open.fs .hd{display:none}.open.fs .fsx{display:block}.libx{display:none;position:absolute;top:12px;right:12px;z-index:30;height:40px;padding:0 14px 0 10px;border-radius:20px;border:0;background:#161514cc;color:#f3ead9;font:600 14px Inter,sans-serif;align-items:center;gap:4px}.open.fs .libx,.open.rem .libx{display:flex}.open.fs .libx{right:64px}.open.fs .desk{padding:10px 50px 104px}
+.open.fs .hd{display:none}.open.fs .fsx{display:block}.libx{display:none;position:absolute;top:12px;right:12px;z-index:30;height:40px;padding:0 14px 0 10px;border-radius:20px;border:0;background:#161514cc;color:#f3ead9;font:600 14px Inter,sans-serif;align-items:center;gap:4px}.open.fs .libx,.open.rem .libx{display:flex}
+/* v1.52: a quaderno chiuso emerge il tasto per tornare alla libreria */
+.open.chiuso .libx{display:flex;animation:libEm .5s ease .8s both}@keyframes libEm{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}.open.fs .libx{right:64px}.open.fs .desk{padding:10px 50px 104px}
 .navp{position:absolute;top:50%;width:48px;height:90px;margin-top:-45px;border:0;background:#0000;font-size:32px;color:#c9b9a3;z-index:6}
 .navp:hover{color:#fff}#prev{left:4px}#next{right:4px}
 
@@ -334,13 +336,13 @@ html,body{overscroll-behavior:none}
 /* v1.48: Scrivania come pagina viva (strato HTML sopra il foglio, fuori dal contenuto della pagina) */
 .scr{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;color:#2d2620;font-size:calc(var(--u,8px)*2.3)}
 .scr.on{display:block}
-.scr .sh{position:absolute;left:8%;right:7%;top:3.6%;display:flex;align-items:baseline;gap:.55em}
+.scr .sh{position:absolute;left:calc(var(--mx,52px) + .5em);right:6%;top:3.6%;display:flex;align-items:baseline;gap:.55em}
 .scr .sh b{font:600 1.45em Newsreader,serif;color:#2d2620}
 .scr .sh small{font:500 .6em Inter,sans-serif;color:#8a7c68}
 .scr .sh small.er{color:#8e2a20}
 .scr .rl{pointer-events:auto;align-self:center;border:0;background:#efe7dacc;color:#5d5348;border-radius:50%;width:1.7em;height:1.7em;min-width:30px;min-height:30px;font:600 .8em Inter,sans-serif;padding:0;cursor:pointer}
-.scr .sl{position:absolute;left:6.5%;right:7%;top:9.5%}
-.scr .r{display:flex;align-items:flex-start;gap:.5em;margin:0 0 .3em}
+.scr .sl{position:absolute;left:0;right:6%;top:9.5%}
+.scr .r{display:flex;align-items:flex-start;gap:.5em;margin:0 0 .3em;position:relative;padding-left:calc(var(--mx,52px) + .5em)}
 .scr .c{pointer-events:auto;flex:0 0 auto;position:relative;width:1.25em;height:1.25em;margin-top:.22em;border-radius:50%;border:2px solid #5d5348;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}
 .scr .c::before{content:"";position:absolute;inset:-9px}
 .scr .r.fatta .c{background:#5d5348}
@@ -351,10 +353,33 @@ html,body{overscroll-behavior:none}
 .scr .lk{flex:0 0 auto;width:1.25em;height:1.25em;margin-top:.22em;color:#a89a84;display:flex;align-items:center;justify-content:center}.scr .lk svg{width:75%;height:75%}.scr .r.oggi .nt{color:#2e6b4f}.scr .c:disabled{opacity:.5;cursor:progress}
 .scr .r.alta .tx{color:#8e2a20}.scr .r.alta .nt b{color:#8e2a20;font-weight:600}
 .scr .r.fatta{opacity:.45}.scr .r.fatta .tx{text-decoration:line-through}
-.scr .vu,.scr .altre{font:400 .62em Inter,sans-serif;color:#8a7c68;margin:.2em 0 .3em 1.75em}
-.scr .add{pointer-events:auto;margin:.55em 0 0 1.75em;border:1px dashed #b9ab93;background:#fbf8f2b3;border-radius:999px;padding:.4em .95em;min-height:30px;font:500 .62em Inter,sans-serif;color:#5d5348;cursor:pointer}
+.scr .vu,.scr .altre{font:400 .62em Inter,sans-serif;color:#8a7c68;margin:.2em 0 .3em calc(var(--mx,52px) + .8em)}
+.scr .add{pointer-events:auto;margin:.55em 0 0 calc(var(--mx,52px) + .8em);border:1px dashed #b9ab93;background:#fbf8f2b3;border-radius:999px;padding:.4em .95em;min-height:30px;font:500 .62em Inter,sans-serif;color:#5d5348;cursor:pointer}
 .scr .add:disabled{opacity:.55}
 .scr.scuro,.scr.scuro .sh b,.scr.scuro .tx{color:#efe7da}.scr.scuro .c{border-color:#cfc3ab}.scr.scuro .r.fatta .c{background:#cfc3ab}.scr.scuro .add{background:#2a2622b3;color:#efe7da}
+
+/* v1.52: il cerchio sta nel margine, prima della riga rossa (--mx = dove la carta disegna la riga rossa) */
+.scr .r>.c,.scr .r>.lk,.scr .r>.dt{position:absolute;top:0;left:calc(var(--mx,52px) - 1.25em - .45em)}
+.scr .c.st{pointer-events:none;cursor:default}
+.scr .r.fatta .dt{background:#b9ab93!important}
+.scr .dt{width:.7em;height:.7em;border-radius:50%;margin:.5em 0 0 .28em}
+.scr .val{flex:none;font:600 1.25em/1.05 Caveat,cursive;color:#1f1b16;margin-left:.3em;white-space:nowrap}
+.scr .ln{pointer-events:auto;flex:none;border:0;background:#efe7dacc;color:#5d5348;border-radius:50%;width:1.6em;height:1.6em;min-width:28px;min-height:28px;font:600 .72em Inter,sans-serif;padding:0;cursor:pointer;margin-top:.1em}
+.scr .nu{display:flex;flex-wrap:wrap;gap:.2em 1em;font:500 .62em Inter,sans-serif;color:#5d5348;margin:0 0 .6em calc(var(--mx,52px) + .8em)}.scr .nu b{font-weight:700}
+.scr.scuro .val{color:#efe7da}
+/* v1.52: linguetta sotto altri fogli: ombra dei fogli che la coprono alla radice */
+.tabk.sotto{box-shadow:1px 2px 3px #0005,inset 5px 0 5px -3px #000a}
+.tabk{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:normal;line-height:1.05}.scr.scuro .nu{color:#cfc3ab}
+/* v1.52: ricerca nella scrittura */
+.cerdl .card{max-width:560px;width:calc(100% - 32px)}.cerq{display:flex;gap:8px}.cerq input{flex:1;min-width:0;font:16px Inter,sans-serif;padding:9px 12px;border:1px solid #d9cfba;border-radius:10px}
+#cerL{max-height:52vh;overflow:auto;margin:4px 0 6px}.cerr{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee4d3;background:none;padding:10px 4px;cursor:pointer}
+.cerr b{display:block;font:600 13px Inter,sans-serif;color:#2d2620}.cerr span{display:block;font:21px/1.15 Caveat,cursive;color:#5d5348;margin-top:2px}
+/* v1.52: toccando la versione la barra sotto si chiude in un cerchio (versione e display) e si riapre */
+.bar.compatta{padding:6px;gap:0;border-radius:50%;overflow:visible}
+.bar.compatta>*:not(.bst){display:none!important}
+.bar.compatta .bst{width:60px;height:60px;min-width:0;border-radius:50%;margin:0;padding:0}
+/* v1.52: colori del quaderno dal ⋯ della libreria */
+.libdlg .lsw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}.libdlg .lsw button{width:34px;height:34px;border-radius:50%;border:2px solid #0002;box-shadow:inset 0 0 0 1px #fff3;cursor:pointer}.libdlg .lsw button[aria-pressed=true]{outline:3px solid #2d2620;outline-offset:2px}
 .scrdl .rr{display:flex;gap:10px;align-items:center;margin:8px 0}.scrdl .rr input[type=checkbox]{flex:0 0 22px;width:22px;height:22px;accent-color:#2d2620}.scrdl .rr input[type=text]{flex:1;min-width:0;font:22px/1.2 Caveat,cursive;padding:6px 10px}.scrdl .rr.no input[type=text]{opacity:.45;text-decoration:line-through}
 /* v1.48: Claude sull'iPhone come conversazione vera */
 .pch{display:flex;gap:6px;align-items:center;margin-bottom:8px}.pch button{border:0;border-radius:10px;background:#2a2622;color:#efe7da;font:600 12px Inter,sans-serif;padding:7px 10px;min-height:34px}.pch span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:#a99c8c}
@@ -387,7 +412,7 @@ html,body{overscroll-behavior:none}
     <div class="tabs" id="tabs"></div>
     <div class="book" id="book">
      <canvas id="bgc" aria-hidden="true"></canvas><canvas id="cv" aria-label="Pagina del quaderno"></canvas><canvas id="lv" aria-hidden="true" style="pointer-events:none"></canvas><div class="scr" id="scr" aria-label="Scrivania: le attività"></div>
-     <div class="hov" id="hov"></div><div class="selL" id="selL"></div><div class="selP" id="selP"></div><div class="selT" id="selT" role="toolbar" aria-label="Testo selezionato"><button data-a="l" aria-label="Allinea a sinistra">⇤ Sinistra</button><button data-a="c" aria-label="Allinea al centro">↔ Centro</button><button data-a="r" aria-label="Allinea a destra">Destra ⇥</button><button data-a="col" aria-label="Metti in colonna">☰ In colonna</button><button data-a="col2" aria-label="Colore">● Colore</button><button data-a="fmt" aria-label="Formato">€ Formato</button><button data-a="ed" aria-label="Modifica">Modifica</button><button data-a="del" aria-label="Elimina">Elimina</button><button data-a="x" aria-label="Fine">✕</button></div><div class="pgno" id="pg"></div><button class="ipn" id="ipPrev" aria-label="Pagina precedente">‹</button><button class="ipn r" id="ipNext" aria-label="Pagina successiva">›</button>
+     <div class="hov" id="hov"></div><div class="selL" id="selL"></div><div class="selP" id="selP"></div><div class="selT" id="selT" role="toolbar" aria-label="Testo selezionato"><button data-a="l" aria-label="Allinea a sinistra">⇤ Sinistra</button><button data-a="c" aria-label="Allinea al centro">↔ Centro</button><button data-a="r" aria-label="Allinea a destra">Destra ⇥</button><button data-a="col" aria-label="Metti in colonna">☰ In colonna</button><button data-a="col2" aria-label="Colore">● Colore</button><button data-a="fmt" aria-label="Formato">€ Formato</button><button data-a="ed" aria-label="Modifica">Modifica</button><button data-a="cvt" aria-label="Converti la scrittura in testo">Aa In testo</button><button data-a="ink" aria-label="Torna alla scrittura a mano">✎ Scrittura</button><button data-a="del" aria-label="Elimina">Elimina</button><button data-a="x" aria-label="Fine">✕</button></div><div class="pgno" id="pg"></div><button class="ipn" id="ipPrev" aria-label="Pagina precedente">‹</button><button class="ipn r" id="ipNext" aria-label="Pagina successiva">›</button>
      <div class="ruler" id="ruler"><div class="tk"></div><div class="deg" id="deg">0°</div><button class="rot" id="rot" aria-label="Ruota il righello">⟳</button></div>
     </div>
    </div></div></div>
@@ -436,6 +461,7 @@ html,body{overscroll-behavior:none}
  <div class="dlg" id="tdlg" role="dialog" aria-modal="true" aria-labelledby="tT"><div class="card"><h3 id="tT">Scrivi</h3>
   <textarea id="tTxt" aria-label="Testo"></textarea><p class="note">Puoi scrivere con la tastiera oppure a mano con la Pencil: l'iPad trasforma la grafia in testo.</p>
   <div class="row"><button class="btn dg" id="tDel">Elimina</button><span class="sp"></span><button class="btn" id="tCancel">Annulla</button><button class="btn pr" id="tOk">Fatto</button></div></div></div>
+ <div class="dlg cerdl" id="cerDlg" role="dialog" aria-modal="true" aria-labelledby="cerT"><div class="card"><h3 id="cerT">Cerca nei quaderni</h3><div class="cerq"><input id="cerQ" type="search" placeholder="Una parola scritta a mano" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pr" id="cerGo">Cerca</button></div><p class="note" id="cerN">Cerco in tutto quello che hai scritto nei tuoi quaderni. Una pagina appena scritta entra nella ricerca dopo qualche secondo.</p><div id="cerL"></div><div class="row"><span class="sp"></span><button class="btn" id="cerNo">Chiudi</button></div></div></div>
  <div class="dlg scrdl" id="scrDlg" role="dialog" aria-modal="true" aria-labelledby="scrT"><div class="card"><h3 id="scrT">Aggiungi alla Scrivania</h3>
   <p class="note" style="margin:0 0 6px">Ho letto queste righe sulla pagina. Togli la spunta a quelle che non vuoi e correggi il testo se serve. Le scritte a mano restano sulla pagina.</p>
   <div id="scrL"></div>
@@ -460,7 +486,7 @@ html,body{overscroll-behavior:none}
  <button class="btn pr" id="aGo" type="submit">Entra</button><p class="err" id="aErr" role="alert"></p></form></div>
 
 <div class="trayxl" id="trayxl" role="dialog" aria-label="Scegli il colore"><div class="tt"><span id="trayT">Scegli il colore</span><button id="trayOk">Fatto</button></div><div id="trayB"></div></div>
-<div class="dlg libdlg" id="libdlg" role="dialog" aria-modal="true" aria-labelledby="libT"><div class="card"><h3 id="libT">Quaderno</h3><label for="libN">Nome</label><input type="text" id="libN" maxlength="80"><div class="row" style="margin-top:12px"><button class="btn pr" id="libSave">Salva il nome</button><button class="btn" id="libOpen">Apri</button></div><div class="row" style="margin-top:10px"><button class="btn dg" id="libDel" style="width:100%">Elimina il quaderno</button></div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn" id="libClose">Chiudi</button></div></div></div>
+<div class="dlg libdlg" id="libdlg" role="dialog" aria-modal="true" aria-labelledby="libT"><div class="card"><h3 id="libT">Quaderno</h3><label for="libN">Nome</label><input type="text" id="libN" maxlength="80"><span class="lb">Copertina</span><div class="lsw" id="libC"></div><span class="lb">Colore della carta</span><div class="lsw" id="libP"></div><div class="row" style="margin-top:12px"><button class="btn pr" id="libSave">Salva il nome</button><button class="btn" id="libOpen">Apri</button></div><div class="row" style="margin-top:10px"><button class="btn dg" id="libDel" style="width:100%">Elimina il quaderno</button></div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn" id="libClose">Chiudi</button></div></div></div>
 <button class="fsask" id="fsAsk">⤢ Tocca qui per lo schermo intero<small>l'iPad vuole un tocco sullo schermo</small></button>
 <script>
 {
@@ -495,10 +521,13 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.51 · 09/12/2026';
+const VERSIONE='1.52 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
-async function api(azione,extra){const r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})})});const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
+/* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
+const API_MAX={scrivania_widget:60000,scrivania_giorno:30000,cerca_quaderni:30000};
+async function api(azione,extra,ms){const lim=ms||API_MAX[azione]||0,ac=lim&&typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),lim):0;let r;
+ try{r=await fetch(SBURL+'/functions/v1/quaderno',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:TOKEN,azione,...(extra||{})}),signal:ac?ac.signal:undefined})}catch(e){if(ac&&ac.signal.aborted)throw new Error('il server non risponde, riprova');throw e}finally{clearTimeout(tm)}const j=await r.json().catch(()=>({ok:false,errore:'risposta non valida'}));if(r.status===401){mostraAccesso();throw new Error('sessione')}if(!j.ok){const e=new Error(j.errore||'errore');e.codice=j.codice||'';e.status=r.status;throw e}return j}
 const rid=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ensureIds=a=>{for(const x of a)if(x&&!x.id)x.id=rid().slice(0,13)};
@@ -515,12 +544,12 @@ function diario(){for(const k of dirtyKeys()){ensureIds(ST[k]);jOp('put',{c:ST[k
 const SYN={},VER={},BSYN={},LOADED={},BIG={},NEW=new Set();let PSYN={},syncing=false,again=false,BOOTED=false,JOUR={};
 const bookRow=(b,i)=>({id:b.id,nome:b.n,copertina:b.c,carta_colore:b.pc,carta:b.p,formato:b.fmt||'large',inizio:b.start||new Date().toISOString().slice(0,10),segnapagina:b.tabs||[],carte_pagina:b.pp||{},ordine:i});
 const bookSig=(b,i)=>JSON.stringify({...bookRow(b,i),id:undefined});
-const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcFmt','scrivaniaId'];
+const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcFmt','scrivaniaId','barC'];
 let SYNCST='',SYNCWHY='';
 function stato(t,perche){const el=$('sync');if(el){el.textContent=t;el.dataset.s=t}
  /* v1.51: gli stessi testi di #sync vanno nel display della barra sotto; l'iPad li passa anche all'iPhone (per il suo Menu) */
  SYNCST=t;SYNCWHY=t==='non salvato'&&perche==='sessione'?'accesso scaduto: rientra per salvare':'';bstato();try{if(!PH)pushTool()}catch(e){}}
-function bstato(){const b=$('bst');if(!b)return;b.dataset.s=SYNCST;b.querySelector('span').textContent=SYNCST||'—';b.title=SYNCWHY||(SYNCST==='non salvato'?'il salvataggio non è riuscito: riprovo da solo, tocca per riprovare subito':'')}
+function bstato(){const b=$('bst');if(!b)return;b.dataset.s=SYNCST;b.querySelector('span').textContent=SYNCST||'—';b.title=SYNCWHY||(SYNCST==='non salvato'?'il salvataggio non è riuscito: riprovo da solo, tocca per riprovare subito':S.barC?'tocca per riaprire la barra':'tocca per chiudere la barra nel cerchio')}
 function togliQuaderno(id,msg){const i=S.books.findIndex(b=>b.id===id);if(i<0)return;const aperto=S.open===i;S.books.splice(i,1);for(const k of Object.keys(ST))if(k.startsWith(id+'#')){delete ST[k];jOp('delete',k)}delete S.pg[id];
  if(aperto)S.open=-1;else if(S.open>i)S.open--;view();if(msg)toast(msg,5000)}
 async function saveNow(){clearTimeout(saveNow.h);if(!TOKEN||!BOOTED)return;if(cur&&!document.hidden){saveNow.h=setTimeout(saveNow,900);return}if(syncing){again=true;return}syncing=true;stato('salvo…');diario();let fail='';
@@ -603,14 +632,14 @@ const slot=(id,name,pressed,color,attr)=>`<button class="slot" ${attr||''} aria-
 /* icone dei tasti nuovi, nello stesso tratto delle altre */
 Object.assign(PICO,{leggi:`<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M17.7 6.3l-2.5 2.5M8.8 15.2l-2.5 2.5"/>`,grafo:`<path d="M3 17c2-3 3.5-3 4.5-1s2.5 2 4-1 3-3.5 4.5-1 2.5 1.5 5-1"/><path d="m14 4 4 4-7 7H7v-4Z"/>`,
  cond:`<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5v10h14V11h-1"/>`,salva:`<path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/>`,rin:`<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="M13 20h7"/>`,
- suoni:`<path d="M4 9.5h4l5-4.5v14l-5-4.5H4Z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>`,pencil:`<path d="M5 19 6 15 16 5l3 3L9 18Z"/><path d="m14 7 3 3"/>`,elim:`<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>`});
+ suoni:`<path d="M4 9.5h4l5-4.5v14l-5-4.5H4Z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>`,pencil:`<path d="M5 19 6 15 16 5l3 3L9 18Z"/><path d="m14 7 3 3"/>`,testo:`<path d="M4 18 8.5 6h1L14 18M5.6 14h6.8"/><path d="M16 11.5c.6-.9 1.6-1.4 2.6-1.2 1 .2 1.4 1 1.4 2V18M20 14.5c-1.6-.4-4 .1-4 1.9 0 1.6 2.6 2 4 .1"/>`,scrittura:`<path d="M3 16c2.4-5 4.2-5.6 5.2-2.4s2.6 3.4 4.8-.4 3.6-4.2 5-1.2 1.6 3 3 1"/><path d="M4 20h16"/>`,cerca:`<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5.2-5.2"/>`,elim:`<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>`});
 /* UNA sola griglia: [comando, etichetta, icona, tipo]. tipo: 'cmd' comando; 'id' = tasto che sull'iPad ha già il suo gestore ($('mRead').onclick ecc.) e dall'iPhone va come mclick; 'tg' = interruttore; 'del' = Elimina, in fondo, con doppia conferma */
 const MENU_TASTI=[['undo','Annulla','undo'],['redo','Ripeti','redo'],['prev','Indietro','prev'],['next','Avanti','next'],['carta','Carta','carta'],['obj','Oggetti','oggetti'],['two','2 pagine','two'],['web','Web','web'],['all','Pagine','pagine'],['claude','Claude','claude'],['agg','Aggiorna','agg'],['fs','Schermo intero','fs'],['lib','Quaderni','lib'],
- ['mRead','Leggi la pagina','leggi','id'],['mGrafo','Analisi della scrittura','grafo','id'],['mShare','Condividi','cond','id'],['mSave','Salva come immagine','salva','id'],['mRen','Rinomina il quaderno','rin','id'],
+ ['mRead','Leggi la pagina','leggi','id'],['mGrafo','Analisi della scrittura','grafo','id'],['mCvt','Scrittura in testo','testo','id'],['mInk','Torna alla scrittura','scrittura','id'],['mFind','Cerca nei quaderni','cerca','id'],['mShare','Condividi','cond','id'],['mSave','Salva come immagine','salva','id'],['mRen','Rinomina il quaderno','rin','id'],
  ['snd','Suoni','suoni','tg'],['palm','Scrive solo la Pencil','pencil','tg'],['mDel','Elimina il quaderno','elim','del']];
 /* UNICHE differenze ammesse fra le due griglie: «Claude» c'è solo sull'iPad (sull'iPhone c'è la linguetta Claude in alto);
    il tasto largo dell'astuccio («Riporta/Riprendi l'astuccio») c'è solo sull'iPhone (lo aggiunge pcmdHtml). */
-const SOLO_IPAD=['claude'];
+const SOLO_IPAD=['claude','mFind'];
 const sino=v=>v?'sì':'no';
 function cmdHtml(tel,pressed){return MENU_TASTI.filter(c=>!(tel&&SOLO_IPAD.includes(c[0]))).map(([k,t,ic,tipo])=>{
  if(tipo==='tg')return `<button class="tg" ${tel?`data-set="${k}"`:`id="${k==='snd'?'mSnd':'mPalm'}"`} aria-pressed="${!!S[k]}" aria-label="${t}">${pico(ic)}<span>${t}</span><small>${sino(S[k])}</small></button>`;
@@ -643,12 +672,12 @@ const cv=$('cv'),ctx=cv.getContext('2d',{desynchronized:true}),bgc=$('bgc'),bctx
 let closed=false;
 function view(anim){const o=S.open>=0;$('lib').style.display=o?'none':'block';$('open').classList.toggle('on',o);if(!o){shelf();return}
  $('ttl').textContent=B().n;$('backc').style.backgroundColor=COVERS[B().c][1];$('pg').style.color=B().pc===5?'#ddd':'#5d5348';bar();ruler();tabs();requestAnimationFrame(()=>{size();if(anim)openCover()})}
-$('back').onclick=()=>{saveNow();S.open=-1;closed=false;removeCover();view()};$('libX').onclick=()=>$('back').click();
+$('back').onclick=()=>{saveNow();S.open=-1;closed=false;$('open').classList.remove('chiuso');removeCover();view()};$('libX').onclick=()=>$('back').click();
 function coverEl(){const c=COVERS[B().c],d=document.createElement('div');d.className='coverC'+(B().c===1||B().c===3?' light':'');d.style.backgroundColor=c[1];d.innerHTML=`<div class="lab"></div><div class="band"></div><div class="tap">Tocca per aprire</div>`;d.querySelector('.lab').textContent=B().n;return d}
 function removeCover(){document.querySelectorAll('.coverC').forEach(x=>x.remove())}
-function openCover(){removeCover();closed=false;layout();requestAnimationFrame(size);const d=coverEl();d.querySelector('.tap').remove();$('wrap').append(d);flipSound(1.3);
+function openCover(){removeCover();closed=false;$('open').classList.remove('chiuso');layout();requestAnimationFrame(size);const d=coverEl();d.querySelector('.tap').remove();$('wrap').append(d);flipSound(1.3);
  if(S.two&&$('otherW'))$('otherW').animate([{opacity:0},{opacity:0,offset:.62},{opacity:1}],{duration:1400});d.animate([{transform:'perspective(2400px) rotateY(0)'},{transform:'perspective(2400px) rotateY(0)',offset:.25},{transform:'perspective(2400px) rotateY(-165deg)',opacity:1},{transform:'perspective(2400px) rotateY(-180deg)',opacity:0}],{duration:1400,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>d.remove()}
-function closeCover(){closed=true;layout();requestAnimationFrame(size);removeCover();const d=coverEl();d.onclick=()=>openCover();$('wrap').append(d);flipSound(1.3);
+function closeCover(){closed=true;$('open').classList.add('chiuso');layout();requestAnimationFrame(size);removeCover();const d=coverEl();d.onclick=()=>openCover();$('wrap').append(d);flipSound(1.3);
  d.animate([{transform:'perspective(2400px) rotateY(-180deg)',opacity:0},{transform:'perspective(2400px) rotateY(-150deg)',opacity:1,offset:.15},{transform:'perspective(2400px) rotateY(0)'}],{duration:1100,easing:'cubic-bezier(.4,0,.2,1)'})}
 function layout(){const b=B();if(!b)return;const a=fmtOf(b);const two=!!S.two&&!closed;const dk=document.querySelector('.desk'),cs=getComputedStyle(dk);const aw=dk.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=dk.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  let pw=Math.min(S.two?aw/2:aw,ah*a);if(!(pw>50))pw=Math.max(200,Math.min(window.innerWidth-140,(window.innerHeight-190)*a));const ph=pw/a;for(const el of [$('wrap'),$('otherW')]){el.style.width=pw+'px';el.style.height=ph+'px';el.style.aspectRatio='auto'}$('spread').style.height=ph+'px';$('spread').classList.toggle('two',two);$('spreadBtn').setAttribute('aria-pressed',two);
@@ -917,7 +946,11 @@ function compose(c,s,W,H,b){
  if(s.k==='gomma'&&b){c.save();c.beginPath();for(const q of s.p){c.moveTo(q[0]*W+s.w/2,q[1]*H);c.arc(q[0]*W,q[1]*H,s.w/2,0,7)}c.clip();bg(c,W,H,b);c.restore();return}
  if(WET(s.k)){const bx=sBox(s,W,H);if(bx[2]<=bx[0]||bx[3]<=bx[1])return;const x=scratch(c,W,H,bx);wet(x,s,W,H);const r=SCRB;c.save();c.globalAlpha=WALPHA(s);c.globalCompositeOperation='multiply';c.setTransform(1,0,0,1,0,0);if(r&&r[2]>0&&r[3]>0)c.drawImage(SCR,r[0],r[1],r[2],r[3],r[0],r[1],r[2],r[3]);else c.drawImage(SCR,0,0);c.restore();return}
  dabs(c,s,W,H,0,newSt(s))}
-function visible(n){return page(n).filter(s=>!s.clr)}
+/* v1.52: un tratto convertito (cv) resta nascosto SOLO finché sulla pagina c'è il testo con lo stesso cvi: se il testo sparisce
+   (eliminato qui o su un altro dispositivo) l'inchiostro torna visibile da solo e non si perde mai */
+function cviSet(a){const V=new Set();for(const x of a||[])if(x&&x.cvi)V.add(x.cvi);return V}
+function nascosto(s,V){return !!(s&&s.cv&&V.has(s.cv))}
+function visible(n){const pg=page(n),V=cviSet(pg);return pg.filter(s=>!s.clr&&!nascosto(s,V))}
 function render(c,W,H,n){const b=B();bg(c,W,H,b,n||pn());for(const s of visible(n))compose(c,s,W,H,b)}
 let EPOCH=0;const PC=new Map();
 /* il carattere dei testi (Caveat) arriva dopo: quando è pronto rifaccio le pagine tenute in memoria, così i testi non restano col carattere di riserva */
@@ -926,7 +959,7 @@ try{document.fonts.load('700 28px Caveat').then(fontPronto,()=>{});document.font
 function pcTrim(){while(PC.size>2){const k=PC.keys().next().value,e=PC.get(k);if(e&&e.cv){e.cv.width=0;e.cv.height=0}PC.delete(k)}}const AID=new WeakMap();let AIDN=0;const aid=a=>{if(!AID.has(a))AID.set(a,++AIDN);return AID.get(a)};
 function strokesCached(c,W,H,n){const k=pkey(n),arr=ST[k]||[],cw=c.canvas.width,ch=c.canvas.height,sig=aid(arr)+'|'+arr.length+'|'+EPOCH+'|'+cw+'x'+ch;const e=PC.get(k);c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cw,ch);c.restore();
  if(e&&e.sig===sig){c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(e.cv,0,0);c.restore();return}
- for(const s of arr)if(!s.clr)compose(c,s,W,H);
+ {const V=cviSet(arr);for(const s of arr)if(!s.clr&&!nascosto(s,V))compose(c,s,W,H)}
  const cv2=(e&&e.cv)||document.createElement('canvas');cv2.width=cw;cv2.height=ch;cv2.getContext('2d').drawImage(c.canvas,0,0);PC.set(k,{sig,cv:cv2});pcTrim()}
 function draw(){const W=book.clientWidth,H=book.clientHeight,b=B();if(!b)return;if(SEL.length&&!mdrag)setTimeout(selDraw,0);bg(bctx,W,H,b,pn());strokesCached(ctx,W,H,pn());$('pg').textContent='pagina '+pn();tabs();layout();drawOther();scrStrato()}
 function pageCanvas(){const W=book.clientWidth,H=book.clientHeight,c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);render(x,W,H);return c}
@@ -1025,13 +1058,13 @@ $('selP').onclick=e=>{const c=e.target.closest('[data-pc]'),f=e.target.closest('
 function selDraw(){const L=$('selL'),T=$('selT');if(!L)return;let ok=false;try{ok=S.open>=0&&B()&&SELK===pkey(pn())}catch(_){}
  if(ok){const pg=page();SEL=SEL.filter(o=>pg.includes(o))}if(!ok||!SEL.length){SEL=[];L.innerHTML='';T.classList.remove('on');selP(null);return}
  const W=book.clientWidth,H=book.clientHeight,U=units();let top=1e9,mx=1e9,Mx=-1e9;L.innerHTML=U.map(u=>{const [x0,y0,x1,y1]=u.b;top=Math.min(top,y0);mx=Math.min(mx,x0);Mx=Math.max(Mx,x1);return `<i style="left:${x0-5}px;top:${y0-4}px;width:${x1-x0+10}px;height:${y1-y0+8}px"></i>`}).join('');
- T.querySelector('[data-a="ed"]').hidden=!(SEL.length===1&&(SEL[0].pi||(SEL[0].t!=null&&!SEL[0].p&&!SEL[0].stp)));T.querySelector('[data-a="col"]').hidden=U.length<2;T.querySelector('[data-a="fmt"]').hidden=!SEL.some(o=>o.t!=null&&!o.p&&!o.pi&&!o.stp&&/\d/.test(o.t));T.classList.add('on');const tw=Math.min(T.offsetWidth||420,W-8),th=T.offsetHeight||50;T.style.left=Math.max(4,Math.min(W-tw-4,(mx+Mx)/2-tw/2))+'px';T.style.top=(top>th+10?top-th-6:Math.min(H-th-4,top+60))+'px'}
+ T.querySelector('[data-a="cvt"]').hidden=!SEL.some(cvOk);T.querySelector('[data-a="ink"]').hidden=!SEL.some(o=>o&&o.cvi);T.querySelector('[data-a="ed"]').hidden=!(SEL.length===1&&(SEL[0].pi||(SEL[0].t!=null&&!SEL[0].p&&!SEL[0].stp)));T.querySelector('[data-a="col"]').hidden=U.length<2;T.querySelector('[data-a="fmt"]').hidden=!SEL.some(o=>o.t!=null&&!o.p&&!o.pi&&!o.stp&&/\d/.test(o.t));T.classList.add('on');const tw=Math.min(T.offsetWidth||420,W-8),th=T.offsetHeight||50;T.style.left=Math.max(4,Math.min(W-tw-4,(mx+Mx)/2-tw/2))+'px';T.style.top=(top>th+10?top-th-6:Math.min(H-th-4,top+60))+'px'}
 $('selT').addEventListener('pointerdown',e=>e.stopPropagation());
 $('selT').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,W=book.clientWidth,H=book.clientHeight;
  if(a==='x'){SEL=[];selP(null);selDraw();return}
  if(a==='col2'||a==='fmt'){selP($('selP').dataset.k===a?null:a);return}
  if(a==='ed'){const s0=SEL[0];SEL=[];selDraw();editText(s0);return}
- if(a==='del'){const pg=page();for(const o of SEL){const i=pg.indexOf(o);if(i>=0)pg.splice(i,1)}SEL=[];save();draw();selDraw();return}
+ if(a==='cvt'){cvConverti(SEL.slice());return}if(a==='ink'){cvTorna(SEL.slice());return}if(a==='del'){const pg=page();for(const o of SEL){const i=pg.indexOf(o);if(i>=0)pg.splice(i,1)}SEL=[];save();draw();selDraw();return}
  const U=units(),one=U.length===1,mv=(u,nx0,ny0)=>shiftIt(u.it,nx0-u.b[0],ny0==null?0:ny0-u.b[1]);
  if(a==='l'){const x=one?.07*W:Math.min(...U.map(u=>u.b[0]));U.forEach(u=>mv(u,x))}
  else if(a==='r'){const R=one?.93*W:Math.max(...U.map(u=>u.b[2]));U.forEach(u=>mv(u,R-(u.b[2]-u.b[0])))}
@@ -1115,9 +1148,13 @@ $('zoomBtn').onclick=()=>{Z={s:1,x:0,y:0};zap();size()};
 
 /* --- segnapagina sul bordo --- */
 const TABC=['#b8452f','#e8762b','#f2d64b','#4f9a5b','#2f6fd1','#8a6fd1'];
-function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk'+(tb.pg===pn()?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;b.style.top=`calc(${tb.y*100}% - 20px)`;b.textContent=tb.l||'p.'+tb.pg;b.title=(tb.l||'Segnapagina')+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
+/* v1.52: le linguette stanno a profondità diverse come in un quaderno vero: quella della pagina aperta sta davanti; le altre stanno sotto,
+   tanto più in fondo (più rientrate, più scure, coperte dall'ombra dei fogli sopra) quanto più la pagina è lontana; quelle delle pagine già girate ancora più indietro */
+function tabProf(b,pg){const n=pn();if(pg===n){b.style.zIndex='40';return}const dopo=pg>n,d=Math.min(6,Math.abs(pg-n));
+ b.style.zIndex=String((dopo?32:20)-d);b.style.transform='translateX(-'+((dopo?2:7)+d*(dopo?1.6:1.2)).toFixed(1)+'px)';b.style.filter='brightness('+(1-(dopo?.035:.07)*d).toFixed(3)+')';b.classList.add('sotto')}
+function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk'+(tb.pg===pn()?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;tabProf(b,tb.pg);b.style.top=`calc(${tb.y*100}% - 20px)`;b.textContent=tb.l||'p.'+tb.pg;b.title=(tb.l||'Segnapagina')+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
  let lp=null,dg=null;b.style.touchAction='none';b.onpointermove=e=>{if(!dg)return;const dy=e.clientY-dg.y0;if(Math.abs(dy)>6){dg.moved=true;clearTimeout(lp);lp=null;const r=$('wrap').getBoundingClientRect();tb.y=Math.max(.04,Math.min(.96,dg.ty+dy/r.height));b.style.top=`calc(${tb.y*100}% - 20px)`}};
- b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';if(tb.auto){toast('Segnalibro della Scrivania: si aggiorna da solo, non si rinomina né si toglie');return}editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
  b.onpointerup=()=>{const m=dg&&dg.moved;dg=null;if(m){save();return}if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;if(tb.pg!==pn())flip(tb.pg>pn()?1:-1,tb.pg)};el.append(b)});el.style.display=closed?'none':'block'}
 function addTab(c,y){const t=B().tabs;if(y==null){y=.12;const used=t.map(x=>x.y);while(used.some(u=>Math.abs(u-y)<.09)&&y<.9)y+=.1}const tb={pg:pn(),y:Math.max(.05,Math.min(.95,y)),c,l:''};t.push(tb);tabs();save();editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value='';$('tdlg').classList.add('on');setTimeout(()=>$('tTxt').focus(),50)}
 
@@ -1149,7 +1186,7 @@ book.addEventListener('drop',e=>{e.preventDefault();if(S.open<0)return;const r=b
  const t=(dt.getData('text/plain')||dt.getData('text/uri-list')||'').trim();if(!t)return;const s={pi:1,x:Math.min(x,.6),y:Math.min(y,.7),w:.38,h:.26,c:'#ffffff',t:t.slice(0,400)};page().push(s);save();draw()});
 
 /* --- astuccio --- */
-function bar(){const el=$('bar');el.classList.toggle('away',!!S.phone);$('back2').style.display=S.phone?'block':'none';const t=S.tool;const q=QUICK[t];
+function bar(){const el=$('bar');el.classList.toggle('away',!!S.phone);el.classList.toggle('compatta',!!S.barC);$('back2').style.display=S.phone?'block':'none';const t=S.tool;const q=QUICK[t];
  el.innerHTML='<i class="zip" aria-hidden="true"></i>'+slotsHtml()
   +(q?`<div class="vsep"></div><div class="qc">${q.map(c=>`<button data-c="${c}" aria-label="Colore" aria-pressed="${c===tc(t)}" style="background:${c}"></button>`).join('')}<button class="more" data-more="1" aria-label="Altri colori"></button></div>`:'')
   +`<div class="vsep"></div>`+slot('annulla','Annulla',false,'','data-x="undo"')+slot('ripeti','Ripeti',false,'','data-x="redo"')
@@ -1161,7 +1198,7 @@ $('bar').onclick=e=>{const gb=e.target.closest('[data-g]');if(gb&&gb.classList.c
  const p=e.target.closest('[data-t]'),c=e.target.closest('[data-c]'),x=e.target.closest('[data-x]');
  if(p){const t=p.dataset.t;if(t===S.tool){if(T(t).s){toggle('pop')&&openPop()}return}S.tool=t;closePops();save();bar();if(T(t).s&&(VARS[t]||t==='stilo'||t==='gomma')){$('pop').classList.add('on');openPop()}return}
  if(e.target.closest('[data-more]')){toggle('pop')&&openPop();return}
- if(e.target.closest('#bst')){if(SYNCST==='non salvato')saveNow();return}
+ if(e.target.closest('#bst')){if(SYNCST==='non salvato'){saveNow();return}S.barC=!S.barC;save();bar();return}
  if(c){S.col[S.tool]=c.dataset.c;save();bar();return}
  if(x){const k=x.dataset.x;if(k==='undo'||k==='redo'){$(k).click();return}if(k==='rul'){S.ruler.on=!S.ruler.on;rulSpan();save();ruler();bar()}else if(k==='obj')toggle('objp');else if(k==='paper'){closePops();paperDlg()}else if(k==='calc')toggle('calcpop');else if(k==='menu'){toggle('menu');mSync()}}};
 function openPop(){const t=S.tool,o=T(t);$('popT').textContent=o.full||o.n;
@@ -1198,8 +1235,8 @@ $('op').oninput=()=>{S.op[S.tool]=+$('op').value;save();preview()};
 $('clearAll').onclick=()=>{$('clearAll').hidden=true;$('clrOk').hidden=false;$('clrSi').textContent='Sì, cancella la pagina '+pn()};
 $('clrNo').onclick=()=>{$('clearAll').hidden=false;$('clrOk').hidden=true};
 $('clrSi').onclick=()=>{$('clearAll').hidden=false;$('clrOk').hidden=true;if(PH){if(sendCmd({x:'clr'}))toast('Pagina cancellata sull\'iPad');return}clearPage()};
-$('undo').onclick=()=>{const p=page(),s=p.pop();if(!s)return;if(s.clr){if(Array.isArray(s.clr)){ST[pkey(pn())]=s.clr;redo.push({clr:s.clr,_c:1})}else{p.push(s);toast('Questa pagina è stata cancellata in una sessione precedente: non si può più riportare indietro');return}}else redo.push(s);save();draw()};
-$('redo').onclick=()=>{const s=redo.pop();if(!s)return;if(s._c){ST[pkey(pn())]=[{clr:s.clr}]}else page().push(s);save();draw()};
+$('undo').onclick=()=>{const p=page(),s=p.pop();if(!s)return;if(s.cvi){for(const o of p)if(o.cv===s.cvi)delete o.cv;EPOCH++}if(s.clr){if(Array.isArray(s.clr)){ST[pkey(pn())]=s.clr;redo.push({clr:s.clr,_c:1})}else{p.push(s);toast('Questa pagina è stata cancellata in una sessione precedente: non si può più riportare indietro');return}}else redo.push(s);save();draw()};
+$('redo').onclick=()=>{const s=redo.pop();if(!s)return;if(s._c){ST[pkey(pn())]=[{clr:s.clr}]}else{const pg=page();pg.push(s);if(s.cvi){for(const o of pg)if(o.p&&(s.cvn||[]).includes(o.id))o.cv=s.cvi;EPOCH++}}save();draw()};
 
 /* --- pagine, carta, menu --- */
 function lastPg(){let m=1;for(const k in ST)if(k.startsWith(B().id+'#')&&ST[k].some(s=>!s.clr))m=Math.max(m,+k.split('#')[1]);return Math.max(m,pn())}
@@ -1207,7 +1244,7 @@ $('allBtn').onclick=()=>{closePops();const L=lastPg(),W=book.clientWidth,H=book.
  for(let n=1;n<=L+1;n++){const b=document.createElement('button');b.className='th';b.dataset.n=n;if(n===pn())b.setAttribute('aria-current','true');const c=document.createElement('canvas');c.width=W/2;c.height=H/2;const x=c.getContext('2d');x.scale(.5,.5);render(x,W,H,n);b.append(c,document.createTextNode(n>L?'+ Nuova pagina':'Pagina '+n));
   const tb=(B().tabs||[]).find(z=>z.pg===n);if(tb){const s=document.createElement('span');s.className='tg';s.style.background=tb.c;s.textContent=tb.l||'segnapagina';b.append(s)}t.append(b)}
  $('all').classList.add('on')};
-$('thumbs').onclick=e=>{const b=e.target.closest('.th');if(!b)return;if(closed){closed=false;removeCover()}S.pg[B().id]=+b.dataset.n;redo=[];save();draw();$('all').classList.remove('on')};
+$('thumbs').onclick=e=>{const b=e.target.closest('.th');if(!b)return;if(closed){closed=false;removeCover();$('open').classList.remove('chiuso')}S.pg[B().id]=+b.dataset.n;redo=[];save();draw();$('all').classList.remove('on')};
 $('allClose').onclick=()=>$('all').classList.remove('on');
 let scope='all';const scopeSync=()=>document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===scope));
 const fmt2=()=>{$('fmts2').innerHTML=FMT.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===(B().fmt||'large')}">${f[1]}</button>`).join('')};
@@ -1306,7 +1343,7 @@ let PH=/iPhone|iPod/.test(navigator.userAgent);
 const say=(t,me)=>{const m=document.createElement('div');m.className='msg'+(me?' me':'');m.textContent=t;$('chat').append(m);$('chat').scrollTop=1e9;return m};
 let R=null,SAMPLE=null,remoteOn=false,lastTool='';
 function applyRole(){if(RT)RT.presence({ruolo:PH?'iphone':'ipad'});document.body.classList.toggle('solo-phone',PH);if(PH){$('phTitle').textContent='Astuccio';$('ast').append($('pop'));setTimeout(()=>bar(),0);$('plink').style.display='inline-block';$('plink').textContent='Cerco l\'iPad…';document.querySelector('[data-p=ast]').click()}}
-function metriche(){const st=page().filter(s=>s.p&&s.k!=='gomma'&&s.p.length>2);if(!st.length)return null;const W=book.clientWidth,H=book.clientHeight;let pr=[],v=[],h=[],dur=0,pause=[],prevEnd=null,penN=0;
+function metriche(){const st=visible().filter(s=>s.p&&s.k!=='gomma'&&s.p.length>2);if(!st.length)return null;const W=book.clientWidth,H=book.clientHeight;let pr=[],v=[],h=[],dur=0,pause=[],prevEnd=null,penN=0;
  for(const s of st){if(s.pen)penN++;const xs=s.p.map(q=>q[0]*W),ys=s.p.map(q=>q[1]*H);h.push(Math.max(...ys)-Math.min(...ys));for(let i=1;i<s.p.length;i++){const a=s.p[i-1],b=s.p[i];pr.push(b[2]);if(b[3]!=null&&a[3]!=null&&b[3]>a[3])v.push(Math.hypot((b[0]-a[0])*W,(b[1]-a[1])*H)/(b[3]-a[3])*1000)}
   const last=s.p[s.p.length-1];if(last[3]!=null){dur+=last[3];if(prevEnd!=null&&s.t0)pause.push(s.t0-prevEnd);prevEnd=(s.t0||0)+last[3]}}
  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,sd=a=>{const m=avg(a);return Math.sqrt(avg(a.map(x=>(x-m)**2)))},med=a=>{const b=[...a].sort((x,y)=>x-y);return b[b.length>>1]||0};
@@ -1328,8 +1365,11 @@ function takeTool(d){if(!d||!T(d.tool))return;lastTool=JSON.stringify(d);S.tool=
 
 /* --- opzioni del quaderno dalla libreria --- */
 let LIBI=-1;
-function libOpts(i){LIBI=i;const b=S.books[i];if(!b)return;$('libN').value=b.n;$('libDel').dataset.c='';$('libDel').textContent='Elimina il quaderno';$('libdlg').classList.add('on')}
+function libOpts(i){LIBI=i;const b=S.books[i];if(!b)return;$('libN').value=b.n;swC($('libC'),COVERS,b.c|0);swC($('libP'),PCOL,b.pc??1);$('libDel').dataset.c='';$('libDel').textContent='Elimina il quaderno';$('libdlg').classList.add('on')}
 $('libClose').onclick=()=>$('libdlg').classList.remove('on');
+/* v1.52: colore di copertina e della carta dopo la creazione (stessi valori del dialogo Nuovo quaderno) */
+$('libC').onclick=e=>{const x=e.target.closest('[data-v]'),b=S.books[LIBI];if(!x||!b)return;const v=+x.dataset.v;if(!COVERS[v])return;b.c=v;swC($('libC'),COVERS,v);save();shelf();if(S.open===LIBI)try{draw()}catch(_){}toast('Copertina: '+COVERS[v][0])};
+$('libP').onclick=e=>{const x=e.target.closest('[data-v]'),b=S.books[LIBI];if(!x||!b)return;const v=+x.dataset.v;if(!PCOL[v])return;b.pc=v;swC($('libP'),PCOL,v);EPOCH++;save();shelf();if(S.open===LIBI)try{draw()}catch(_){}toast('Carta: '+PCOL[v][0])};
 $('libOpen').onclick=()=>{$('libdlg').classList.remove('on');const c=document.querySelector(`.cover[data-i="${LIBI}"]`);if(c)c.click()};
 $('libSave').onclick=()=>{const b=S.books[LIBI];if(!b)return;const n=$('libN').value.trim().slice(0,80);if(n){b.n=n;save();shelf();toast('Nome cambiato')}$('libdlg').classList.remove('on')};
 $('libDel').onclick=async()=>{const el=$('libDel'),b=S.books[LIBI];if(!b)return;if(!el.dataset.c){el.dataset.c='1';el.textContent='Sì, elimina «'+b.n+'» per sempre';return}if(syncing){toast('Sto salvando: riprova tra un attimo.');return}try{if(!NEW.has(b.id))await api('elimina_quaderno',{id:b.id})}catch(e){if(e.codice!=='sparito'){toast('Non riesco a eliminarlo: '+e.message);return}}NEW.delete(b.id);togliQuaderno(b.id);save();shelf();$('libdlg').classList.remove('on');toast('Quaderno eliminato')};
@@ -1427,7 +1467,7 @@ $('plink').onclick=()=>{if(!remoteOn)return;const k=ASTQUI?'torna':'prendi';if(s
 $('remb').onclick=()=>{PREFTEL=false;setPhone(false);if(R&&remoteOn)R.emit('stato',{...toolState(),ph:false})};
 /* lettura automatica: le pagine scritte vengono trascritte da Claude e collegate allo storico di Next (appunti, mai ordini) */
 const LQ={};
-function trImg(k){const arr=(ST[k]||[]).filter(s=>s&&!s.clr);if(!arr.some(s=>s.p||s.t!=null||s.stp||s.pi))return null;
+function trImg(k){const a0=(ST[k]||[]).filter(s=>s&&!s.clr),V0=cviSet(a0),arr=a0.filter(s=>!nascosto(s,V0));if(!arr.some(s=>s.p||s.t!=null||s.stp||s.pi))return null;
  let W=800,H=1067;try{if(S.open>=0&&B()&&k.startsWith(B().id+'#')&&book.clientWidth>100){W=book.clientWidth;H=book.clientHeight}}catch(e){}
  const sc=Math.min(1.6,1300/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.setTransform(sc,0,0,sc,0,0);
  for(const s of arr){try{compose(x,s,W,H)}catch(e){}}const u=c.toDataURL('image/jpeg',.82);c.width=c.height=0;return u}
@@ -1503,7 +1543,7 @@ var TRC={};/* ultima trascrizione nota per pagina («quaderno#numero» → {t,v}
 function scrTrova(){const id=S.scrivaniaId;if(id&&S.books.some(b=>b.id===id))return id;
  const b=S.books.find(b=>String(b.n||'').replace(/\s+/g,'').toLowerCase()==='scrivania');if(!b)return null;
  if(S.scrivaniaId!==b.id){S.scrivaniaId=b.id;if(BOOTED)save()}return b.id}
-function scrQui(){try{return SCV.abil!==false&&S.open>=0&&!!B()&&pn()===1&&B().id===scrTrova()}catch(e){return false}}
+function scrQui(){return !!scrTipo()}
 /* 403 dalle azioni scrivania*: la Scrivania non è abilitata, lo strato sparisce e il tasto Crea non compare */
 function scrNegata(e){if(!e||e.status!==403)return false;SCV.abil=false;SCV.righe=[];SCV.vis=false;const el=$('scr');if(el){el.classList.remove('on');el.textContent=''}if(S.open<0)shelf();return true}
 /* in libreria si chiede una volta sola se la Scrivania è abilitata (serve al tasto «Crea il quaderno Scrivania») */
@@ -1514,9 +1554,11 @@ function creaScrivania(){if(!BOOTED){toast('Aspetta che i quaderni siano caricat
  const nid=rid();NEW.add(nid);LOADED[nid]=true;S.books.push({id:nid,n:'Scrivania',c:0,pc:1,p:'righe',fmt:'tablet',tabs:[],start:new Date().toISOString().slice(0,10)});
  S.scrivaniaId=nid;S.open=S.books.length-1;S.pg[nid]=1;saveNow();view(true);toast('Ecco la Scrivania: sulla prima pagina trovi le attività del portale.',5000)}
 /* chiamata da draw(): mostra o nasconde lo strato e ne adegua la scala alla larghezza del foglio */
-function scrStrato(){const el=$('scr');if(!el)return;const on=scrQui()&&!closed;el.classList.toggle('on',on);if(!on){SCV.vis=false;return}
- const W=book.clientWidth;el.style.setProperty('--u',(W/100)+'px');el.classList.toggle('scuro',B().pc===5);
- if(!SCV.vis){SCV.vis=true;SCV.w=W;scrRender();scrCarica();return}if(Math.abs(SCV.w-W)>1){SCV.w=W;scrRender()}}
+/* chiamata da draw(): segnalibri, poi mostra o nasconde lo strato della pagina (attività, widget o giorno) */
+function scrStrato(){const el=$('scr');if(!el)return;let tb=false;try{tb=scrSegnalibri()}catch(e){}if(tb)try{tabs()}catch(e){}
+ const tq=scrTipo(),on=!!tq&&!closed;el.classList.toggle('on',on);if(!on){SCV.vis=false;SCV.qui='';return}
+ const b=B(),W=book.clientWidth;el.style.setProperty('--u',(W/100)+'px');el.style.setProperty('--mx',(SCR_MX[paperOf(b,pn())]||52)+'px');el.classList.toggle('scuro',b.pc===5);
+ if(!SCV.vis||SCV.qui!==tq.k){SCV.vis=true;SCV.qui=tq.k;SCV.w=W;scrRender();scrCaricaQui(true);return}if(Math.abs(SCV.w-W)>1){SCV.w=W;scrRender()}}
 async function scrCarica(){if(SCV.carica)return;SCV.carica=true;
  try{const r=await api('scrivania');SCV.abil=true;SCV.righe=Array.isArray(r.righe)?r.righe.filter(a=>a&&a.id):[];SCV.err='';
   for(const id of Object.keys(SCV.busy)){const a=SCV.righe.find(x=>x.id===id);if(a)a.stato=SCV.busy[id]}}
@@ -1525,7 +1567,8 @@ async function scrCarica(){if(SCV.carica)return;SCV.carica=true;
 const LUCCHETTO='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';/* disegno fisso, nessun dato dentro */
 const scrOra=t=>new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
 /* disegna lo strato: tutto il testo delle attività entra SOLO come textContent (può venire da mail esterne) */
-function scrRender(){const el=$('scr');if(!el)return;el.textContent='';const mk=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
+function scrRender(){const tq=scrTipo();if(!tq)return;if(tq.t==='w')return wRender(tq.w);if(tq.t==='g')return gRender(tq);return scrRenderAtt()}
+function scrRenderAtt(){const el=$('scr');if(!el)return;el.textContent='';const mk=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
  const sh=mk('div','sh');sh.append(mk('b','','Scrivania'));
  if(SCV.err)sh.append(mk('small','er','non aggiornata: '+SCV.err));else sh.append(mk('small','',SCV.t?'aggiornata alle '+scrOra(SCV.t):'la leggo…'));
  const rl=mk('button','rl','↻');rl.type='button';rl.setAttribute('aria-label','Rileggi la Scrivania');sh.append(rl);el.append(sh);
@@ -1546,21 +1589,21 @@ function scrRender(){const el=$('scr');if(!el)return;el.textContent='';const mk=
  if(el.classList.contains('on')&&el.clientHeight>0){const lim=el.clientHeight*.94;let nasc=0;
   while(rows.length-nasc>1&&sl.offsetTop+sl.offsetHeight>lim){rows[rows.length-1-nasc].style.display='none';nasc++}
   if(nasc){const al=mk('div','altre','… e altre '+nasc+' nella Scrivania del portale');sl.insertBefore(al,add);while(rows.length-nasc>1&&sl.offsetTop+sl.offsetHeight>lim){rows[rows.length-1-nasc].style.display='none';nasc++;al.textContent='… e altre '+nasc+' nella Scrivania del portale'}}}}
-async function scrSpunta(id){const a=SCV.righe.find(x=>x.id===id);if(!a||a.bloccata===true||SCV.busy[id]!==undefined)return;const prima=a.stato,fatta=prima!=='fatta';
- a.stato=fatta?'fatta':'aperta';SCV.busy[id]=a.stato;scrRender();
+async function scrSpunta(id){const a=scrTrovaRiga(id);if(!a||a.bloccata===true||SCV.busy[id]!==undefined)return;const prima=a.stato,fatta=prima!=='fatta';
+ scrStatoOvunque(id,fatta?'fatta':'aperta');SCV.busy[id]=fatta?'fatta':'aperta';scrRender();
  try{await api('scrivania_fatta',{id,fatta})}
- catch(e){const b=SCV.righe.find(x=>x.id===id);if(b)b.stato=prima;if(scrNegata(e)){delete SCV.busy[id];return}if(e.message!=='sessione')toast(e.codice==='invariata'||e.codice==='automatica'?'Non cambiata: '+e.message:'Non sono riuscito a '+(fatta?'spuntarla':'togliere la spunta')+': '+e.message,5000);if(e.codice==='invariata')setTimeout(scrCarica,300)}
+ catch(e){scrStatoOvunque(id,prima);if(scrNegata(e)){delete SCV.busy[id];return}if(e.message!=='sessione')toast(e.codice==='invariata'||e.codice==='automatica'?'Non cambiata: '+e.message:'Non sono riuscito a '+(fatta?'spuntarla':'togliere la spunta')+': '+e.message,5000);if(e.codice==='invariata')setTimeout(()=>{scrCarica();if(GD[scrOggi()])gCarica(scrOggi())},300)}
  finally{delete SCV.busy[id];if(SCV.vis)scrRender()}}
 const scrNorm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
 /* righe proposte dalla trascrizione: niente vuote, niente [schizzi], niente doppioni né attività già in lista */
 function scrRighe(testo){const gia=new Set(SCV.righe.map(a=>scrNorm(a.testo))),visti=new Set(),out=[];
  for(const l of String(testo||'').split(/\r?\n/)){const t=l.trim().replace(/^(?:[-–—•*·]\s+|[□☐○◻▢❑]\s*|\d{1,2}[.)]\s+)/,'').trim();if(!t||/^\[.*\]$/.test(t))continue;
   const n=scrNorm(t);if(!n||gia.has(n)||visti.has(n))continue;visti.add(n);out.push(t.slice(0,300))}return out}
-async function scrAggiungi(){if(SCV.agg||!scrQui())return;const id=B().id,k=id+'#1';
+async function scrAggiungi(){const tq=scrTipo();if(SCV.agg||!tq||!(tq.t==='att'||(tq.t==='g'&&tq.oggi)))return;const id=B().id,np=pn(),k=id+'#'+np;
  if(!trImg(k)){toast('Sulla pagina non c\'è niente di scritto da aggiungere.');return}
  SCV.agg=true;scrRender();
  try{try{await saveNow()}catch(_){}const im=trImg(k);if(!im){toast('Sulla pagina non c\'è niente di scritto da aggiungere.');return}
-  const r=await api('trascrivi',{quaderno_id:id,numero:1,versione:VER[k]||0,immagine:im,forza:true});const testo=typeof r.testo==='string'?r.testo:'';
+  const r=await api('trascrivi',{quaderno_id:id,numero:np,versione:VER[k]||0,immagine:im,forza:true});const testo=typeof r.testo==='string'?r.testo:'';
   if(testo)TRC[k]={t:testo,v:VER[k]||0};const righe=scrRighe(testo);
   if(!righe.length){toast('Non trovo righe nuove da aggiungere alla Scrivania.');return}scrDialogo(righe)}
  catch(e){if(e.message!=='sessione')toast('Non sono riuscito a leggere la pagina: '+e.message,5000)}
@@ -1575,12 +1618,165 @@ $('scrL').addEventListener('input',scrConta);$('scrL').addEventListener('change'
 $('scrNo').onclick=()=>$('scrDlg').classList.remove('on');
 $('scrSi').onclick=async()=>{if(SCV.invio)return;const testi=scrScelte();if(!testi.length)return;const bt=$('scrSi');SCV.invio=true;bt.disabled=true;bt.textContent='Aggiungo…';$('scrL').querySelectorAll('input').forEach(x=>x.disabled=true);let cr=0,gp=0;
  try{for(let i=0;i<testi.length;i+=10){const r=await api('scrivania_nuove',{testi:testi.slice(i,i+10)});cr+=r.create||0;gp+=r.gia_presenti||0}
-  SCV.invio=false;$('scrDlg').classList.remove('on');toast((cr===1?'1 attività aggiunta':cr+' attività aggiunte')+' alla Scrivania'+(gp?' · '+gp+' già presenti':''),5000);scrCarica()}
+  SCV.invio=false;$('scrDlg').classList.remove('on');toast((cr===1?'1 attività aggiunta':cr+' attività aggiunte')+' alla Scrivania'+(gp?' · '+gp+' già presenti':''),5000);scrCarica();if(GD[scrOggi()])gCarica(scrOggi())}
  catch(e){SCV.invio=false;$('scrL').querySelectorAll('input').forEach(x=>x.disabled=false);if(scrNegata(e)){$('scrDlg').classList.remove('on')}else if(e.message!=='sessione')toast('Non sono riuscito ad aggiungerle: '+e.message,5000);scrConta()}};
 $('scr').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.stopPropagation()});
-$('scr').addEventListener('click',e=>{const c=e.target.closest('.c');if(c){scrSpunta(c.dataset.id);return}if(e.target.closest('.rl')){scrCarica();return}if(e.target.closest('.add'))scrAggiungi()});
-setInterval(()=>{if(SCV.vis&&!document.hidden&&Date.now()-SCV.t>=120000)scrCarica()},15000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SCV.vis)scrCarica()});
+$('scr').addEventListener('click',e=>{const ln=e.target.closest('.ln');if(ln){const u=String(ln.dataset.u||'');if(/^https:\/\//.test(u))window.open(u,'_blank','noopener');return}const c=e.target.closest('button.c');if(c){scrSpunta(c.dataset.id);return}if(e.target.closest('.rl')){scrCaricaQui(false);return}if(e.target.closest('.add'))scrAggiungi()});
+setInterval(()=>{if(SCV.vis&&!document.hidden&&Date.now()-scrUltima()>=120000)scrCaricaQui(false)},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SCV.vis)scrCaricaQui(false)});
+/* ===== v1.52 · Scrivania: pagine dei widget, pagina del giorno, segnalibri ===== */
+/* Pagina 1: attività. Pagine 2-12: un widget dell'Area di lavoro ciascuna (sola lettura, azione 'scrivania_widget').
+   Dalla pagina 13: una pagina per ogni giorno dalla nascita della Scrivania (azione 'scrivania_giorno'); oggi si spunta,
+   i giorni passati restano come storico. Lo strato non è mai salvato nella pagina: sotto si scrive a mano come sempre. */
+/* etichette dei segnalibri con il trattino morbido (\u00ad): sul segnapagina stretto vanno a capo per sillabe */
+const SCR_W=[['bon','Boni\u00adfici'],['rim','Rim\u00adborsi'],['rcn','Ricon\u00adcilia\u00adzioni'],['ofo','Offer\u00adte'],['sdi','SDI'],['ord','Ordi\u00adni'],['avi','Ana\u00adlisi'],['vin','Rela\u00adzio\u00adni'],['stu','Stu\u00addio'],['mer','Mer\u00adce'],['fot','Foto']];
+const SCR_TIT={bon:'Bonifici da fare',rim:'Rimborsi spese',rcn:'Riconciliazioni da fare',ofo:'Offerte dei fornitori',sdi:'Fatture allo SDI',ord:'Ordini dei clienti da generare',avi:'Analisi vincoli da inviare',vin:'Relazione vincoli da mandare',stu:'Pratiche da assegnare allo studio',mer:'Avviso merce pronta',fot:'Foto e documenti richiesti'};
+const SCR_U={r:'#b8452f',g:'#d97706',v:'#2e6b4f',b:'#6a3d8f'};
+const SCR_MX={righe:52,'righe-s':44,'righe-l':56};/* dove la carta disegna la riga rossa */
+const SCR_G0=13;
+const SCR_TC=['#2d2620','#b8452f','#e8762b','#8a6fd1','#2f6fd1','#c0392b','#4f9a5b','#1d7a7a','#7a5c3a','#b0527a','#6b8e23','#5d5348','#f2d64b'];
+var WD={},GD={};
+const scrMk=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
+const scrOggi=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
+function scrInizio(){const b=S.books.find(x=>x.id===scrTrova());const g=b&&String(b.start||'');return /^\d{4}-\d{2}-\d{2}$/.test(g)?g:'2026-12-09'}
+const scrGiorniDa=(a,b)=>Math.round((new Date(b+'T12:00:00Z')-new Date(a+'T12:00:00Z'))/864e5);
+function scrPagGiorno(g){return SCR_G0+Math.max(0,scrGiorniDa(scrInizio(),g))}
+function scrGiornoDi(n){const d=new Date(scrInizio()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+(n-SCR_G0));return d.toISOString().slice(0,10)}
+function scrTipo(){try{if(SCV.abil===false||S.open<0||!B()||B().id!==scrTrova())return null;const n=pn();
+ if(n===1)return{t:'att',k:'att'};
+ if(n>=2&&n<2+SCR_W.length){const w=SCR_W[n-2][0];return{t:'w',w,k:'w:'+w}}
+ if(n>=SCR_G0){const g=scrGiornoDi(n),o=scrOggi();if(g>o)return null;return{t:'g',g,oggi:g===o,k:'g:'+g}}
+ return null}catch(e){return null}}
+/* un segnapagina per pagina (marcati auto): si creano da soli, «Oggi» segue il giorno; quelli messi a mano non si toccano */
+function scrSegnalibri(){const b=B();if(!b||SCV.abil!==true||b.id!==scrTrova())return false;/* solo quando la edge ha confermato che la Scrivania è abilitata */if(!Array.isArray(b.tabs))b.tabs=[];
+ const want=[['att',1,'Da fare'],...SCR_W.map(([w,l],i)=>[w,2+i,l]),['oggi',scrPagGiorno(scrOggi()),'Oggi']];let cambio=false;
+ want.forEach(([k,pg,l],i)=>{const y=Math.round((.04+i*(.92/(want.length-1)))*1000)/1000;const t=b.tabs.find(x=>x&&x.auto===k);
+  if(!t){b.tabs.push({pg,y,c:SCR_TC[i%SCR_TC.length],l,auto:k});cambio=true}else{if(t.pg!==pg){t.pg=pg;cambio=true}if(t.l!==l){t.l=l;cambio=true}}});
+ if(cambio)save();return cambio}
+function scrTrovaRiga(id){return SCV.righe.find(x=>x.id===id)||((GD[scrOggi()]||{}).righe||[]).find(x=>x.id===id)}
+function scrStatoOvunque(id,st){for(const l of [SCV.righe,...Object.values(GD).map(d=>d.righe||[])])for(const a of l)if(a&&a.id===id)a.stato=st}
+function scrUltima(){const tq=scrTipo();if(!tq)return Date.now();if(tq.t==='att')return SCV.t;if(tq.t==='w')return (WD[tq.w]||{}).t||0;const d=GD[tq.g]||{};return tq.oggi||d.daOggi?(d.t||0):Date.now()}/* un giorno letto quando era «oggi» si rilegge una volta passata la mezzanotte */
+function scrCaricaQui(primo){const tq=scrTipo();if(!tq)return;if(tq.t==='att')return scrCarica();
+ if(tq.t==='w'){const d=WD[tq.w];if(primo&&d&&d.r&&!d.err&&Date.now()-d.t<60000)return;return wCarica(tq.w)}
+ const d=GD[tq.g];if(primo&&d&&d.t&&!d.err&&!(d.daOggi&&!tq.oggi)&&(!tq.oggi||Date.now()-d.t<60000))return;return gCarica(tq.g)}
+async function wCarica(w){const d=WD[w]||(WD[w]={r:null,t:0,err:'',carica:false});if(d.carica)return;d.carica=true;
+ try{const r=await api('scrivania_widget',{w});d.r=r;d.err='';SCV.abil=true}
+ catch(e){if(scrNegata(e)){d.carica=false;return}d.err=e.message==='sessione'?'rientra con mail e password':String(e.message||'errore')}
+ finally{d.t=Date.now();d.carica=false;const tq=scrTipo();if(SCV.vis&&tq&&tq.k==='w:'+w)scrRender()}}
+async function gCarica(g){const d=GD[g]||(GD[g]={righe:[],t:0,err:'',carica:false});if(d.carica)return;d.carica=true;
+ try{const r=await api('scrivania_giorno',{giorno:g});d.righe=Array.isArray(r.righe)?r.righe.filter(a=>a&&a.id):[];d.err='';d.daOggi=r.oggi===true;SCV.abil=true;
+  for(const id of Object.keys(SCV.busy)){const a=d.righe.find(x=>x.id===id);if(a)a.stato=SCV.busy[id]}}
+ catch(e){if(scrNegata(e)){d.carica=false;return}d.err=e.message==='sessione'?'rientra con mail e password':String(e.message||'errore')}
+ finally{d.t=Date.now();d.carica=false;const tq=scrTipo();if(SCV.vis&&tq&&tq.k==='g:'+g)scrRender()}}
+/* se la lista è più lunga del foglio, le ultime righe si riassumono in una riga */
+function scrTaglia(el,sl,rows,prima,dove){if(!(el.classList.contains('on')&&el.clientHeight>0))return;const lim=el.clientHeight*.94;let nasc=0;const fuori=()=>sl.offsetTop+sl.offsetHeight>lim;
+ while(rows.length-nasc>1&&fuori()){rows[rows.length-1-nasc].style.display='none';nasc++}
+ if(!nasc)return;const al=scrMk('div','altre','');const msg=()=>{al.textContent='… e altre '+nasc+' '+dove};msg();if(prima&&prima.parentNode===sl)sl.insertBefore(al,prima);else sl.append(al);
+ while(rows.length-nasc>1&&fuori()){rows[rows.length-1-nasc].style.display='none';nasc++;msg()}}
+function scrTesta(el,titolo,stato,err,rileggi){const sh=scrMk('div','sh');sh.append(scrMk('b','',titolo));sh.append(err?scrMk('small','er','non aggiornata: '+err):scrMk('small','',stato));
+ if(rileggi){const rl=scrMk('button','rl','↻');rl.type='button';rl.setAttribute('aria-label','Rileggi');sh.append(rl)}el.append(sh)}
+/* pagina di un widget: tutto il testo entra SOLO come textContent; i link solo https, aperti in una finestra nuova */
+function wRender(w){const el=$('scr');if(!el)return;el.textContent='';const d=WD[w]||{},r=d.r;
+ scrTesta(el,SCR_TIT[w]||'Scrivania',d.t?'aggiornata alle '+scrOra(d.t):'la leggo…',d.err,true);
+ const sl=scrMk('div','sl');el.append(sl);if(!r)return;
+ if(Array.isArray(r.numeri)&&r.numeri.length){const nu=scrMk('div','nu');for(const x of r.numeri.slice(0,4)){const sp=scrMk('span','',String(x.et||'')+' ');const b=scrMk('b','',String(x.val||''));if(SCR_U[x.u])b.style.color=SCR_U[x.u];sp.append(b);nu.append(sp)}sl.append(nu)}
+ const rows=[],R=Array.isArray(r.righe)?r.righe:[];
+ for(const x of R){const row=scrMk('div','r w'+(x.fatta===true?' fatta':''));const dt=scrMk('span','dt');dt.style.background=SCR_U[x.u]||SCR_U.g;row.append(dt);
+  const t=scrMk('div','t');t.append(scrMk('span','tx',String(x.testo||'').trim()||'—'));if(x.sub)t.append(scrMk('small','nt',String(x.sub)));row.append(t);
+  if(x.val)row.append(scrMk('span','val',String(x.val)));
+  if(typeof x.url==='string'&&/^https:\/\//.test(x.url)){const ln=scrMk('button','ln','↗');ln.type='button';ln.dataset.u=x.url;ln.setAttribute('aria-label','Apri: '+String(x.testo||'').slice(0,80));row.append(ln)}
+  sl.append(row);rows.push(row)}
+ if(!R.length)sl.append(scrMk('div','vu','Niente in sospeso.'));
+ const pie=r.piede?scrMk('div','vu',String(r.piede)):null;if(pie)sl.append(pie);
+ scrTaglia(el,sl,rows,pie,'nell’Area di lavoro del portale')}
+const SCR_GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],SCR_MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function gTitolo(g){const d=new Date(g+'T12:00:00Z'),t=SCR_GG[d.getUTCDay()]+' '+d.getUTCDate()+' '+SCR_MM[d.getUTCMonth()];return t.charAt(0).toUpperCase()+t.slice(1)}
+/* pagina del giorno: oggi le attività si spuntano come a pagina 1; i giorni passati mostrano com'è andata */
+function gRender(tq){const el=$('scr');if(!el)return;el.textContent='';const d=GD[tq.g]||{righe:[]},R=d.righe||[];
+ const fatte=R.filter(a=>tq.oggi?a.stato==='fatta':a.fatta_quel_giorno).length;
+ scrTesta(el,gTitolo(tq.g),!d.t?'la leggo…':tq.oggi?'le cose da fare di oggi · aggiornata alle '+scrOra(d.t):(R.length?fatte+(fatte===1?' fatta su ':' fatte su ')+R.length:'storico'),d.err,tq.oggi);
+ const sl=scrMk('div','sl');el.append(sl);const rows=[];
+ for(const a of R){const fatta=tq.oggi?a.stato==='fatta':!!a.fatta_quel_giorno,alta=a.priorita==='alta',testo=String(a.testo||'').trim()||'(senza testo)';
+  const r=scrMk('div','r'+(fatta?' fatta':'')+(alta?' alta':''));
+  if(tq.oggi&&a.bloccata!==true){const c=scrMk('button','c');c.type='button';c.dataset.id=String(a.id);c.setAttribute('aria-pressed',fatta?'true':'false');if(SCV.busy[a.id]!==undefined){c.disabled=true;c.setAttribute('aria-busy','true')}c.setAttribute('aria-label',(fatta?'Riapri: ':'Segna fatta: ')+testo.slice(0,120));r.append(c)}
+  else if(a.bloccata===true&&!fatta){const lk=scrMk('span','lk');lk.innerHTML=LUCCHETTO;lk.setAttribute('role','img');lk.setAttribute('aria-label','Automatica: si chiude da sola');r.append(lk)}
+  else r.append(scrMk('span','c st'));
+  const t=scrMk('div','t');t.append(scrMk('span','tx',testo));const bits=[];if(a.nuova_quel_giorno)bits.push(tq.oggi?'nuova di oggi':'aggiunta quel giorno');
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(a.scadenza||''));if(m)bits.push('entro il '+m[3]+'/'+m[2]);
+  if(bits.length||alta){const nt=scrMk('small','nt');if(alta)nt.append(scrMk('b','','priorità alta'),document.createTextNode(bits.length?' · ':''));nt.append(document.createTextNode(bits.join(' · ')));t.append(nt)}
+  r.append(t);sl.append(r);rows.push(r)}
+ if(!R.length&&d.t&&!d.err)sl.append(scrMk('div','vu',tq.oggi?'Niente in sospeso oggi.':'Quel giorno non c’era niente in sospeso.'));
+ let add=null;if(tq.oggi){add=scrMk('button','add',SCV.agg?'Leggo le righe scritte…':'Aggiungi alla Scrivania le righe scritte');add.type='button';add.disabled=SCV.agg;sl.append(add)}
+ scrTaglia(el,sl,rows,add,'nella Scrivania del portale')}
+
+/* ===== v1.52 · Scrittura in testo, in tutti i quaderni ===== */
+/* Le righe scritte a mano (selezione col lazo o pagina intera) vanno a Claude come strisce d'immagine (azione 'converti')
+   e tornano testo nel carattere del quaderno, nello stesso punto. L'inchiostro NON si cancella: resta nella pagina con
+   cv = id della riga di testo, nascosto (visible/compose lo saltano). «Torna alla scrittura» toglie il testo e lo rimostra. */
+const CVX={busy:false};
+const cvOk=o=>!!(o&&o.p&&!o.clr&&!['gomma','sfum','hl'].includes(o.k));
+/* raggruppa i tratti per riga; un tratto molto più alto della scrittura (freccia, schizzo) resta fuori e non si nasconde */
+function cvRighe(items){const st=items.filter(cvOk).map(o=>({o,b:sBoxN(o)}));if(!st.length)return [];
+ const hs=st.map(x=>x.b[3]-x.b[1]).sort((a,b)=>a-b),med=Math.max(12,hs[Math.floor(hs.length/2)]);
+ const U=[];for(const x of st.filter(x=>x.b[3]-x.b[1]<=med*3).sort((a,b)=>a.b[1]-b.b[1])){const h=x.b[3]-x.b[1];const u=U.find(u=>Math.min(u.b[3],x.b[3])-Math.max(u.b[1],x.b[1])>Math.min(h,u.b[3]-u.b[1])*.35);
+  if(u){u.it.push(x.o);u.b=[Math.min(u.b[0],x.b[0]),Math.min(u.b[1],x.b[1]),Math.max(u.b[2],x.b[2]),Math.max(u.b[3],x.b[3])]}else U.push({it:[x.o],b:x.b.slice()})}
+ return U.filter(u=>u.b[3]-u.b[1]>=4&&u.b[2]-u.b[0]>=4).sort((a,b)=>a.b[1]-b.b[1]||a.b[0]-b.b[0])}
+/* la riga si disegna su un foglio bianco grande come la pagina (gli strumenti bagnati lavorano a pagina intera) e si ritaglia */
+function cvImg(u,F,fx,W,H){const pad=6,x0=Math.max(0,u.b[0]-pad),y0=Math.max(0,u.b[1]-pad),x1=Math.min(W,u.b[2]+pad),y1=Math.min(H,u.b[3]+pad);
+ fx.setTransform(1,0,0,1,0,0);fx.globalAlpha=1;fx.globalCompositeOperation='source-over';fx.fillStyle='#fff';fx.fillRect(0,0,F.width,F.height);fx.setTransform(2,0,0,2,0,0);
+ for(const o of u.it){try{compose(fx,o,W,H)}catch(e){}}
+ const k=Math.min(1,180/Math.max(1,(y1-y0)*2)),c=document.createElement('canvas');c.width=Math.max(1,Math.round((x1-x0)*2*k));c.height=Math.max(1,Math.round((y1-y0)*2*k));
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(F,x0*2,y0*2,(x1-x0)*2,(y1-y0)*2,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
+async function cvConverti(items){if(CVX.busy){toast('Sto già leggendo la scrittura…');return}if(S.open<0||!B()){toast('Apri un quaderno.');return}
+ const U=cvRighe(items||[]);if(!U.length){toast('Non trovo scrittura a mano da convertire qui.');return}
+ if(U.length>60){toast('Troppe righe insieme: selezionane una parte col lazo.',5000);return}
+ CVX.busy=true;const k0=pkey(pn()),W=book.clientWidth,H=book.clientHeight;toast('Leggo la scrittura… ('+U.length+(U.length===1?' riga)':' righe)'),60000);
+ try{ensureIds(page());const ids=U.map(u=>u.it.map(o=>o.id));
+  const F=document.createElement('canvas');F.width=Math.round(W*2);F.height=Math.round(H*2);const fx=F.getContext('2d');
+  const imm=U.map(u=>cvImg(u,F,fx,W,H));F.width=0;F.height=0;const testi=[];
+  for(let i=0;i<imm.length;i+=20){const r=await api('converti',{righe:imm.slice(i,i+20)},150000);const t=Array.isArray(r.testi)?r.testi:[];for(let j=0;j<Math.min(20,imm.length-i);j++)testi.push(String(t[j]??''))}
+  /* la pagina può essere stata sostituita dalla sincronizzazione o non essere più aperta: i tratti si ritrovano per id */
+  const pg=ST[k0]||[],V=cviSet(pg);let n=0,salt=0;
+  U.forEach((u,i)=>{const t=String(testi[i]||'').replace(/\s+/g,' ').trim().slice(0,500);if(!t)return;
+   const it=ids[i].map(id=>pg.find(o=>o&&o.id===id&&o.p&&!o.clr));if(it.some(o=>!o||nascosto(o,V))){salt++;return}
+   const id=rid().slice(0,13),h=u.b[3]-u.b[1],f=Math.max(14,Math.min(90,Math.round(h*.9))),col=(it.find(o=>typeof o.c==='string'&&/^#[0-9a-f]{3,8}$/i.test(o.c))||{}).c||'#1f1b16';
+   for(const o of it)o.cv=id;
+   pg.push({t,x:u.b[0]/W,y:Math.min(.99,(u.b[3]-h*.2)/H),c:col,f,rw:Math.round(W),cvi:id,cvn:ids[i]});n++});
+  if(n){if(!ST[k0])ST[k0]=pg;try{DIRTY.add(k0)}catch(_){}}
+  if(S.open>=0&&B()&&pkey(pn())===k0){redo=[];SEL=[];selDraw()}EPOCH++;save();if(S.open>=0)draw();
+  toast(n?(n===1?'1 riga convertita':n+' righe convertite')+(salt?' · '+salt+' saltate perché cambiate nel frattempo':'')+' · «Torna alla scrittura» la riporta com’era':salt?'La scrittura è cambiata nel frattempo: riprova.':'Non sono riuscito a leggere la scrittura.',5000)}
+ catch(e){if(e.message!=='sessione')toast('Conversione non riuscita: '+e.message,5000)}
+ finally{CVX.busy=false}}
+/* toglie il testo convertito e rimostra l'inchiostro; libera anche i tratti rimasti con cv senza più il loro testo */
+function cvTorna(items){if(S.open<0||!B())return;const pg=page(),T=(items||[]).filter(o=>o&&o.cvi&&pg.includes(o));
+ for(const t of T){const i=pg.indexOf(t);if(i>=0)pg.splice(i,1);for(const o of pg)if(o.cv&&(o.cv===t.cvi||(t.cvn||[]).includes(o.id)))delete o.cv}
+ const V=cviSet(pg);let orf=0;for(const o of pg)if(o&&o.cv&&!V.has(o.cv)){delete o.cv;orf++}
+ if(!T.length&&!orf){toast('Qui non c’è testo convertito dalla scrittura.');return}
+ redo=[];SEL=[];selDraw();EPOCH++;save();draw();toast(T.length===1?'Riga riportata alla scrittura':T.length?T.length+' righe riportate alla scrittura':'Scrittura ripristinata')}
+$('mCvt').onclick=()=>{closePops();if(S.open<0||!B()){toast('Apri un quaderno.');return}cvConverti(visible())};
+$('mInk').onclick=()=>{closePops();if(S.open<0||!B()){toast('Apri un quaderno.');return}cvTorna(page().slice())};
+
+/* ===== v1.52 · Ricerca nella scrittura ===== */
+/* cerca nelle trascrizioni delle pagine (quaderni_letture) dei propri quaderni; il risultato apre quaderno e pagina */
+let CERB=false;
+$('mFind').onclick=()=>{closePops();$('cerDlg').classList.add('on');setTimeout(()=>{try{$('cerQ').focus()}catch(_){}},60)};
+$('cerNo').onclick=()=>$('cerDlg').classList.remove('on');
+async function cerca(){if(CERB)return;const q=$('cerQ').value.replace(/\s+/g,' ').trim();if(q.length<2){$('cerN').textContent='Scrivi almeno due lettere.';return}
+ CERB=true;const L=$('cerL');L.textContent='';$('cerN').textContent='Cerco «'+q+'»…';
+ try{const r=await api('cerca_quaderni',{q});const R=Array.isArray(r.risultati)?r.risultati:[];
+  $('cerN').textContent=R.length?(R.length===1?'1 pagina':R.length+' pagine')+' con «'+q+'»':'Nessuna pagina con «'+q+'». Le pagine appena scritte entrano nella ricerca dopo qualche secondo.';
+  for(const x of R){if(!x||!x.quaderno_id)continue;const b=document.createElement('button');b.className='cerr';b.type='button';b.dataset.q=String(x.quaderno_id);b.dataset.n=String(parseInt(x.numero)||1);
+   b.append(scrMk('b','',(x.quaderno||'Quaderno')+' · pagina '+(parseInt(x.numero)||1)),scrMk('span','',String(x.estratto||'')));L.append(b)}}
+ catch(e){if(e.message!=='sessione')$('cerN').textContent='Ricerca non riuscita: '+e.message}
+ finally{CERB=false}}
+$('cerGo').onclick=cerca;$('cerQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cerca()}});
+$('cerL').addEventListener('click',async e=>{const b=e.target.closest('.cerr');if(!b)return;const id=b.dataset.q,n=Math.max(1,parseInt(b.dataset.n)||1);const i=S.books.findIndex(x=>x.id===id);
+ if(i<0){toast('Quaderno non trovato: premi Aggiorna');return}$('cerDlg').classList.remove('on');
+ if(S.open===i&&!closed){if(pn()!==n)flip(n>pn()?1:-1,n);return}
+ toast('Apro «'+S.books[i].n+'», pagina '+n+'…');
+ try{await Promise.race([loadPages(id),sleep(20000).then(()=>{throw new Error('il server non risponde, riprova')})])}catch(x){if(String(x.message)!=='sessione')toast('Non riesco ad aprire il quaderno: '+x.message);return}
+ S.open=i;S.pg[id]=n;view(true)});
+
 
 /* ===== v1.48 · Claude sull'iPhone (e nel pannello dell'iPad) come conversazione vera ===== */
 /* chat_invia con la memoria di Next; pagina_testo = trascrizione della pagina aperta sull'iPad, chiesta in tempo reale */
