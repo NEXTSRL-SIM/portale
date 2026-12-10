@@ -570,7 +570,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.66 · 10/12/2026';
+const VERSIONE='1.67 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -2119,29 +2119,29 @@ boot();
 }
 </script>
 <style id="kbCss">
-#kbN{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#1c1c1e;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation;--kh:clamp(38px,6.4vh,58px);font-family:-apple-system,system-ui,sans-serif;box-shadow:0 -1px 0 #000}
+#kbN{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#1c1c1e;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation;--kh:clamp(44px,7.6vh,68px);font-family:-apple-system,system-ui,sans-serif;box-shadow:0 -1px 0 #000}
 #kbN.on{display:flex}
 #kbN .pv{display:none;background:#2c2c2e;color:#f2f2f2;border-radius:8px;padding:8px 12px;font-size:16px;min-height:22px;white-space:pre-wrap;word-break:break-word;max-height:4.6em;overflow:hidden}
 #kbN .pv.on{display:block}#kbN .pv i{font-style:normal;color:#9a9aa0;font-size:12px;display:block;margin-bottom:2px}
 #kbN .pv b{display:inline-block;width:2px;height:1.1em;background:#378ADD;vertical-align:-3px;font-weight:400}
 #kbN .bl{display:flex;gap:12px}
-#kbN .kl{flex:10;display:flex;flex-direction:column;gap:6px;min-width:0}
-#kbN .ka{flex:3;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:var(--kh);gap:6px;align-content:start}
-#kbN .kn{flex:4;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--kh);gap:6px;align-content:start}
+#kbN .kl{flex:10 1 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+#kbN .ka{flex:3 1 0;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--kh);gap:6px;align-content:start}
+#kbN .kn{flex:4 1 0;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:var(--kh);gap:6px;align-content:start}
 #kbN .r{display:flex;gap:5px}
-#kbN .k{flex:1;height:var(--kh);border:none;border-radius:6px;background:#5a5a5e;color:#f2f2f2;font-size:clamp(15px,2.4vh,22px);display:flex;align-items:center;justify-content:center;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+#kbN .k{flex:1;width:auto;max-width:none;margin:0;aspect-ratio:auto;min-height:0;height:var(--kh);border:none;border-radius:6px;background:#5a5a5e;color:#f2f2f2;font-size:clamp(15px,2.4vh,22px);display:flex;align-items:center;justify-content:center;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
 #kbN .k.g{background:#3a3a3c;font-size:clamp(12px,1.8vh,16px)}#kbN .k.p{background:#46464a}#kbN .k.dn{background:#8a8a8e}#kbN .k.on{background:#f2f2f2;color:#111}
 </style>
-<div id="kbN" role="group" aria-label="Tastiera del quaderno"><div class="pv" id="kbPv"></div><div class="bl"><div class="kl" id="kbL"></div><div class="ka" id="kbA"></div><div class="kn" id="kbNum"></div></div></div>
+<div id="kbN" role="group" aria-label="Tastiera del quaderno"><div class="bl"><div class="kl" id="kbL"></div><div class="ka" id="kbA"></div><div class="kn" id="kbNum"></div></div></div>
 <script>
 /* v1.66: tastiera grande del quaderno (solo iPad). Lettere a sinistra, accenti e punteggiatura al centro, numeri a destra.
    Mail e password del login usano la tastiera dell'iPad. Si spegne dal Menu: «Tastiera grande». */
 (()=>{const IPAD=(navigator.maxTouchPoints||0)>1&&!/iPhone|Android/i.test(navigator.userAgent);if(!IPAD)return;
-const box=document.getElementById('kbN'),pv=document.getElementById('kbPv');let el=null,sh=false,lock=false,sym=false,rep=null,rep2=null;const KEYS=[];
-const LET=[['q','w','e','r','t','y','u','i','o','p','⌫'],['a','s','d','f','g','h','j','k','l','↵'],['⇧','z','x','c','v','b','n','m',',','.','⇧'],['#+=','@','←','spazio','→','chiudi']];
-const SYM=[['-','/',':',';','(',')','&','"','#','*','⌫'],['[',']','{','}','=','_','\\','|','$','↵'],['⇧','<','>','~','£','°','§','…',',','.','⇧'],['abc','@','←','spazio','→','chiudi']];
+const box=document.getElementById('kbN');let el=null,sh=false,lock=false,sym=false,rep=null,rep2=null;const KEYS=[];
+const LET=[['q','w','e','r','t','y','u','i','o','p','⌫'],['a','s','d','f','g','h','j','k','l','↵'],['⇧','z','x','c','v','b','n','m',',','.','⇪'],['#+=','@','←','spazio','→','chiudi']];
+const SYM=[['-','/',':',';','(',')','&','"','#','*','⌫'],['[',']','{','}','=','_','\\','|','$','↵'],['⇧','<','>','~','£','°','§','…',',','.','⇪'],['abc','@','←','spazio','→','chiudi']];
 const ACC=['à','è','é','ì','ò','ù','?','!','\''],NUM=['7','8','9','×','4','5','6','−','1','2','3','÷','0',',','.:','⏎'];
-const G=['⌫','↵','⇧','#+=','abc','chiudi','←','→'],W={'spazio':5,'⌫':1.5,'↵':1.6,'⇧':1.4,'#+=':1.4,'abc':1.4,'chiudi':1.6},LT=/^[a-zàèéìòù]$/;
+const G=['⌫','↵','⇧','⇪','#+=','abc','chiudi','←','→'],W={'spazio':5,'⌫':1.5,'↵':1.6,'⇧':1.4,'⇪':1.4,'#+=':1.4,'abc':1.4,'chiudi':1.6},LT=/^[a-zàèéìòù]$/;
 const ESCL=['aEm','aPw'];
 const attivo=()=>{try{return window.__kbS().kbg!==false}catch(e){return true}};
 const adatto=t=>t&&!ESCL.includes(t.id)&&!t.readOnly&&!t.disabled&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&['text','search',''].includes((t.getAttribute('type')||'').toLowerCase())));
@@ -2167,19 +2167,19 @@ let lungo=false;function premi(k){if(!el)return;const[a,b]=sel();
  case '⌫':if(a!==b)el.setRangeText('',a,b,'end');else if(a>0)el.setRangeText('',a-1,a,'end');else return;evIn('deleteContentBackward');maiusc();return aggiorna();
  case '↵':{const ev=new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true,cancelable:true});const ok=el.dispatchEvent(ev);el.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',code:'Enter',keyCode:13,bubbles:true}));if(ok&&el&&el.tagName==='TEXTAREA'){ins('\n');maiusc();aggiorna()}return}
  case 'spazio':ins(' ');maiusc();return aggiorna();
- case '⇧':if(lock){lock=false;sh=false}else if(sh){lock=true}else sh=true;return aggiorna();
+ case '⇧':if(lock){lock=false;sh=true}else sh=!sh;return aggiorna();
+ case '⇪':lock=!lock;sh=lock;return aggiorna();
  case '#+=':sym=true;return aggiorna();case 'abc':sym=false;return aggiorna();
  case 'chiudi':el.blur();return nascondi();
  case '←':{const p=a!==b?a:Math.max(0,a-1);el.setSelectionRange(p,p);return aggiorna()}
  case '→':{const p=a!==b?b:Math.min(el.value.length,a+1);el.setSelectionRange(p,p);return aggiorna()}
  case '−':return ins('-');case '×':return ins('*');case '÷':return ins('/');case '⏎':return premi('↵');case '.:':return ins(lungo?':':'.')}
- ins(sh&&LT.test(k)?k.toUpperCase():k)}
+ ins((sh||lock)&&LT.test(k)?k.toUpperCase():k)}
 function aggiorna(){box.querySelectorAll('[data-kbset]').forEach(d=>d.style.display=(d.dataset.kbset==='sym')===sym?'flex':'none');
- KEYS.forEach(o=>{if(LT.test(o.k))o.b.textContent=sh?o.k.toUpperCase():o.k;if(o.k==='⇧')o.b.classList.toggle('on',sh)});
- if(!el)return;const r=el.getBoundingClientRect(),top=innerHeight-box.offsetHeight;const coperto=r.bottom>top-4||r.top<0;pv.classList.toggle('on',coperto);
- if(coperto){const[a]=sel();pv.textContent='';const i=document.createElement('i');i.textContent=el.getAttribute('aria-label')||el.placeholder||'Testo';pv.append(i,document.createTextNode(el.value.slice(0,a)),document.createElement('b'),document.createTextNode(el.value.slice(a)))}}
+ KEYS.forEach(o=>{if(LT.test(o.k))o.b.textContent=(sh||lock)?o.k.toUpperCase():o.k;if(o.k==='⇧')o.b.classList.toggle('on',sh&&!lock);if(o.k==='⇪')o.b.classList.toggle('on',lock)});
+ if(!el)return;const r=el.getBoundingClientRect(),top=innerHeight-box.offsetHeight;if(r.bottom>top-4&&el.scrollIntoView)try{el.scrollIntoView({block:'center'})}catch(e){}}
 function mostra(t){el=t;sym=false;lock=false;maiusc();box.classList.add('on');aggiorna();requestAnimationFrame(aggiorna)}
-function nascondi(){box.classList.remove('on');pv.classList.remove('on');el=null;clearTimeout(rep);clearInterval(rep2)}
+function nascondi(){box.classList.remove('on');el=null;clearTimeout(rep);clearInterval(rep2)}
 document.addEventListener('focusin',e=>{const t=e.target;if(attivo()&&adatto(t)){marca(t);mostra(t)}else if(el)nascondi()});
 document.addEventListener('focusout',()=>setTimeout(()=>{const t=document.activeElement;if(!(attivo()&&adatto(t)))nascondi();else if(t!==el)mostra(t)},60));
 document.addEventListener('selectionchange',()=>{if(el&&document.activeElement===el)aggiorna()});
