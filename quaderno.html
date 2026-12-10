@@ -563,14 +563,14 @@ const TOOLS=[
 const COLS=['#1f1b16','#3d3d3b','#6b6a66','#a3a19b','#16181d','#1d2f5a','#1d3f8f','#2f6fd1','#5aa0e6','#0f7c86','#2e6b4f','#4f9a5b','#8cbf4a','#c9b33a','#f2d64b','#f5a623','#e8762b','#c9512b','#b8452f','#8e2a20','#d23c5a','#e58fa5','#b04f9a','#6a3d8f','#8a6fd1','#7a4b2a','#a87b4f','#c8a27a','#ffffff','#efe3c8','#d8c3a0','#3a2c22'];
 const QUICK={colore:['#c9512b','#1d3f8f','#4f9a5b','#f2d64b'],matita:['#1f1b16','#3d3d3b','#6b6a66','#ffffff'],carbone:['#1b1a19','#5a4636','#8e2a20','#ffffff'],pastello:['#c9512b','#2f6fd1','#4f9a5b','#f2d64b'],sfera:['#22306e','#16181d','#b8452f','#2e6b4f'],feltro:['#1f1b16','#1d3f8f','#b8452f','#2e6b4f'],acq:['#2f6fd1','#0f7c86','#c9512b','#c9b33a'],roller:['#16181d','#1d3f8f','#b8452f','#2e6b4f'],stilo:['#1d2f5a','#16181d','#4b2e83','#7a2a2a'],fine:['#1f1b16','#1d3f8f','#b8452f','#2e6b4f'],marker:['#2e6b4f','#1d3f8f','#b8452f','#c9822b'],hl:['#f2d64b','#8cbf4a','#e58fa5','#5aa0e6']};
 const T=id=>TOOLS.find(t=>t.id===id);
-let S={books:[],open:-1,pg:{},tool:'roller',col:{},sz:{},op:{},grade:'HB',snd:true,palm:true,ruler:{on:false,x:.1,y:.42,a:0}};
+window.__kbS=()=>S;let S={books:[],open:-1,pg:{},tool:'roller',col:{},sz:{},op:{},grade:'HB',snd:true,palm:true,kbg:true,ruler:{on:false,x:.1,y:.42,a:0}};
 let ST={};
 S.books.forEach(b=>{b.tabs=b.tabs||[]});if(!T(S.tool))S.tool='roller';
 const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),ms||3500)};
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.65 · 10/12/2026';
+const VERSIONE='1.66 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -593,7 +593,7 @@ function diario(){for(const k of dirtyKeys()){ensureIds(ST[k]);jOp('put',{c:ST[k
 const SYN={},VER={},BSYN={},LOADED={},BIG={},NEW=new Set();let PSYN={},syncing=false,again=false,BOOTED=false,JOUR={};
 const bookRow=(b,i)=>({id:b.id,nome:b.n,copertina:b.c,carta_colore:b.pc,carta:b.p,formato:b.fmt||'large',inizio:b.start||new Date().toISOString().slice(0,10),segnapagina:b.tabs||[],carte_pagina:b.pp||{},ordine:i});
 const bookSig=(b,i)=>JSON.stringify({...bookRow(b,i),id:undefined});
-const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcFmt','scrivaniaId','barC','twoDopo','scrOggiData','clientiId','cliPag'];
+const PREFK=['fav','tool','col','sz','op','grade','snd','palm','kbg','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcFmt','scrivaniaId','barC','twoDopo','scrOggiData','clientiId','cliPag'];
 let SYNCST='',SYNCWHY='';
 function stato(t,perche){const el=$('sync');if(el){el.textContent=t;el.dataset.s=t}
  /* v1.51: gli stessi testi di #sync vanno nel display della barra sotto; l'iPad li passa anche all'iPhone (per il suo Menu) */
@@ -685,13 +685,13 @@ Object.assign(PICO,{leggi:`<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2
 /* UNA sola griglia: [comando, etichetta, icona, tipo]. tipo: 'cmd' comando; 'id' = tasto che sull'iPad ha già il suo gestore ($('mRead').onclick ecc.) e dall'iPhone va come mclick; 'tg' = interruttore; 'del' = Elimina, in fondo, con doppia conferma */
 const MENU_TASTI=[['undo','Annulla','undo'],['redo','Ripeti','redo'],['prev','Indietro','prev'],['next','Avanti','next'],['carta','Carta','carta'],['obj','Oggetti','oggetti'],['two','2 pagine','two'],['web','Web','web'],['all','Pagine','pagine'],['claude','Claude','claude'],['agg','Aggiorna','agg'],['fs','Schermo intero','fs'],['lib','Quaderni','lib'],
  ['mRead','Leggi la pagina','leggi','id'],['mGrafo','Analisi della scrittura','grafo','id'],['mCvt','Scrittura in testo','testo','id'],['mInk','Torna alla scrittura','scrittura','id'],['mFind','Cerca nei quaderni','cerca','id'],['mShare','Condividi','cond','id'],['mSave','Salva come immagine','salva','id'],['mRen','Rinomina il quaderno','rin','id'],
- ['snd','Suoni','suoni','tg'],['palm','Scrive solo la Pencil','pencil','tg'],['mDel','Elimina il quaderno','elim','del']];
+ ['snd','Suoni','suoni','tg'],['palm','Scrive solo la Pencil','pencil','tg'],['kbg','Tastiera grande','testo','tg'],['mDel','Elimina il quaderno','elim','del']];
 /* UNICHE differenze ammesse fra le due griglie: «Claude» c'è solo sull'iPad (sull'iPhone c'è la linguetta Claude in alto);
    il tasto largo dell'astuccio («Riporta/Riprendi l'astuccio») c'è solo sull'iPhone (lo aggiunge pcmdHtml). */
 const SOLO_IPAD=['claude','mFind'];
 const sino=v=>v?'sì':'no';
 function cmdHtml(tel,pressed){return MENU_TASTI.filter(c=>!(tel&&SOLO_IPAD.includes(c[0]))).map(([k,t,ic,tipo])=>{
- if(tipo==='tg')return `<button class="tg" ${tel?`data-set="${k}"`:`id="${k==='snd'?'mSnd':'mPalm'}"`} aria-pressed="${!!S[k]}" aria-label="${t}">${pico(ic)}<span>${t}</span><small>${sino(S[k])}</small></button>`;
+ if(tipo==='tg')return `<button class="tg" ${tel?`data-set="${k}"`:`id="${({snd:'mSnd',palm:'mPalm',kbg:'mKbg'})[k]}"`} aria-pressed="${!!S[k]}" aria-label="${t}">${pico(ic)}<span>${t}</span><small>${sino(S[k])}</small></button>`;
  if(tipo==='del')return `<button class="del" ${tel?'data-mc="mDel"':'id="mDel"'} aria-label="${t}">${pico(ic)}<span>${t}</span><small>tocca due volte per confermare</small></button>`;
  if(tipo==='id')return `<button ${tel?`data-mc="${k}"`:`id="${k}"`} aria-label="${t}">${pico(ic)}<span>${t}</span></button>`;
  return `<button data-cmd="${k}"${pressed&&pressed[k]!=null?` aria-pressed="${pressed[k]}"`:''} aria-label="${t}">${pico(ic)}<span>${t}</span></button>`}).join('')}
@@ -1323,8 +1323,8 @@ $('scope').onclick=e=>{const b=e.target.closest('[data-sc]');if(b){scope=b.datas
 $('pcols2').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;B().pc=+b.dataset.v;swC($('pcols2'),PCOL,B().pc);ppB($('papers2'),B(),paperOf(B(),pn()));save();draw()};
 $('papers2').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const bk=B();if(scope==='one'){bk.pp=bk.pp||{};bk.pp[pn()]=b.dataset.p}else{bk.p=b.dataset.p;if(bk.pp)Object.keys(bk.pp).forEach(k=>{if(!bk.pp[k])delete bk.pp[k]})}ppB($('papers2'),bk,paperOf(bk,pn()));save();draw()};
 $('pdone').onclick=()=>$('pdlg').classList.remove('on');
-const mSync=()=>{for(const [id,k] of [['mSnd','snd'],['mPalm','palm']]){const b=$(id);b.setAttribute('aria-pressed',!!S[k]);b.querySelector('small').textContent=sino(S[k])}};
-$('mSnd').onclick=()=>{S.snd=!S.snd;if(!S.snd){audioOff();setTimeout(()=>{try{if(AC&&!S.snd){AC.close();AC=null;gn=null;flt=null;src=null;for(const k in BUF)delete BUF[k];delete audioOn.prep}}catch(e){}},400)}save();mSync()};/* v1.65: spegnendo i suoni si chiude l'audio, la musica delle altre app non viene più fermata */$('mPalm').onclick=()=>{S.palm=!S.palm;save();mSync()};
+const mSync=()=>{for(const [id,k] of [['mSnd','snd'],['mPalm','palm'],['mKbg','kbg']]){const b=$(id);b.setAttribute('aria-pressed',!!S[k]);b.querySelector('small').textContent=sino(S[k])}};
+$('mSnd').onclick=()=>{S.snd=!S.snd;if(!S.snd){audioOff();setTimeout(()=>{try{if(AC&&!S.snd){AC.close();AC=null;gn=null;flt=null;src=null;for(const k in BUF)delete BUF[k];delete audioOn.prep}}catch(e){}},400)}save();mSync()};/* v1.65: spegnendo i suoni si chiude l'audio, la musica delle altre app non viene più fermata */$('mPalm').onclick=()=>{S.palm=!S.palm;save();mSync()};$('mKbg').onclick=()=>{S.kbg=S.kbg===false;save();mSync();try{kbRimarca()}catch(e){}toast(S.kbg!==false?'Tastiera grande accesa':'Torna la tastiera dell\'iPad')};
 const pageBlob=()=>new Promise(r=>pageCanvas().toBlob(r,'image/png'));
 const fname=()=>`${(B().n||'quaderno').replace(/[^\w\- ]+/g,'')} - pagina ${pn()}.png`;
 $('mShare').onclick=async()=>{closePops();const bl=await pageBlob();const f=new File([bl],fname(),{type:'image/png'});
@@ -2117,6 +2117,75 @@ $('pcLst').onclick=pcElenco;$('pcNew').onclick=pcNuova;$('qGo').onclick=pcInvia;
 
 boot();
 }
+</script>
+<style id="kbCss">
+#kbN{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#1c1c1e;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation;--kh:clamp(38px,6.4vh,58px);font-family:-apple-system,system-ui,sans-serif;box-shadow:0 -1px 0 #000}
+#kbN.on{display:flex}
+#kbN .pv{display:none;background:#2c2c2e;color:#f2f2f2;border-radius:8px;padding:8px 12px;font-size:16px;min-height:22px;white-space:pre-wrap;word-break:break-word;max-height:4.6em;overflow:hidden}
+#kbN .pv.on{display:block}#kbN .pv i{font-style:normal;color:#9a9aa0;font-size:12px;display:block;margin-bottom:2px}
+#kbN .pv b{display:inline-block;width:2px;height:1.1em;background:#378ADD;vertical-align:-3px;font-weight:400}
+#kbN .bl{display:flex;gap:12px}
+#kbN .kl{flex:10;display:flex;flex-direction:column;gap:6px;min-width:0}
+#kbN .ka{flex:3;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:var(--kh);gap:6px;align-content:start}
+#kbN .kn{flex:4;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--kh);gap:6px;align-content:start}
+#kbN .r{display:flex;gap:5px}
+#kbN .k{flex:1;height:var(--kh);border:none;border-radius:6px;background:#5a5a5e;color:#f2f2f2;font-size:clamp(15px,2.4vh,22px);display:flex;align-items:center;justify-content:center;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+#kbN .k.g{background:#3a3a3c;font-size:clamp(12px,1.8vh,16px)}#kbN .k.p{background:#46464a}#kbN .k.dn{background:#8a8a8e}#kbN .k.on{background:#f2f2f2;color:#111}
+</style>
+<div id="kbN" role="group" aria-label="Tastiera del quaderno"><div class="pv" id="kbPv"></div><div class="bl"><div class="kl" id="kbL"></div><div class="ka" id="kbA"></div><div class="kn" id="kbNum"></div></div></div>
+<script>
+/* v1.66: tastiera grande del quaderno (solo iPad). Lettere a sinistra, accenti e punteggiatura al centro, numeri a destra.
+   Mail e password del login usano la tastiera dell'iPad. Si spegne dal Menu: «Tastiera grande». */
+(()=>{const IPAD=(navigator.maxTouchPoints||0)>1&&!/iPhone|Android/i.test(navigator.userAgent);if(!IPAD)return;
+const box=document.getElementById('kbN'),pv=document.getElementById('kbPv');let el=null,sh=false,lock=false,sym=false,rep=null,rep2=null;const KEYS=[];
+const LET=[['q','w','e','r','t','y','u','i','o','p','⌫'],['a','s','d','f','g','h','j','k','l','↵'],['⇧','z','x','c','v','b','n','m',',','.','⇧'],['#+=','@','←','spazio','→','chiudi']];
+const SYM=[['-','/',':',';','(',')','&','"','#','*','⌫'],['[',']','{','}','=','_','\\','|','$','↵'],['⇧','<','>','~','£','°','§','…',',','.','⇧'],['abc','@','←','spazio','→','chiudi']];
+const ACC=['à','è','é','ì','ò','ù','?','!','\''],NUM=['7','8','9','×','4','5','6','−','1','2','3','÷','0',',','.:','⏎'];
+const G=['⌫','↵','⇧','#+=','abc','chiudi','←','→'],W={'spazio':5,'⌫':1.5,'↵':1.6,'⇧':1.4,'#+=':1.4,'abc':1.4,'chiudi':1.6},LT=/^[a-zàèéìòù]$/;
+const ESCL=['aEm','aPw'];
+const attivo=()=>{try{return window.__kbS().kbg!==false}catch(e){return true}};
+const adatto=t=>t&&!ESCL.includes(t.id)&&!t.readOnly&&!t.disabled&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&['text','search',''].includes((t.getAttribute('type')||'').toLowerCase())));
+function marca(t){if(!adatto(t))return;if(attivo()){if(!t.hasAttribute('data-kbim'))t.setAttribute('data-kbim',t.getAttribute('inputmode')||'');t.setAttribute('inputmode','none')}else if(t.hasAttribute('data-kbim')){const o=t.getAttribute('data-kbim');if(o)t.setAttribute('inputmode',o);else t.removeAttribute('inputmode');t.removeAttribute('data-kbim')}}
+function marcaTutto(r){(r||document).querySelectorAll('input,textarea').forEach(marca)}
+window.kbRimarca=()=>{marcaTutto();if(!attivo())nascondi()};
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches&&n.matches('input,textarea'))marca(n);else if(n.querySelectorAll)marcaTutto(n)}}).observe(document.documentElement,{childList:true,subtree:true});
+marcaTutto();
+['touchstart','pointerdown'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest('input,textarea');if(t)marca(t)},{capture:true,passive:true}));
+function mk(k,cls){const b=document.createElement('button');b.type='button';b.className='k';if(G.includes(k))b.classList.add('g');if(cls)b.classList.add(cls);if(W[k])b.style.flex=W[k];b.textContent=k==='chiudi'?'⌨ chiudi':k;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('dn');if(k==='.:'){b._t=Date.now();return}premi(k);if(k==='⌫'||k==='←'||k==='→'){clearTimeout(rep);clearInterval(rep2);rep=setTimeout(()=>{rep2=setInterval(()=>premi(k),70)},420)}});
+ const su=e=>{if(k==='.:'&&b._t&&e&&e.type==='pointerup'){lungo=Date.now()-b._t>450;premi(k);lungo=false}b._t=0;b.classList.remove('dn');clearTimeout(rep);clearInterval(rep2)};['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,su));KEYS.push({k,b});return b}
+const L=document.getElementById('kbL');[['let',LET],['sym',SYM]].forEach(([n,rows])=>{const d0=document.createElement('div');d0.dataset.kbset=n;d0.style.cssText='flex-direction:column;gap:6px;display:'+(n==='sym'?'none':'flex');
+ rows.forEach(r=>{const d=document.createElement('div');d.className='r';r.forEach(k=>d.appendChild(mk(k)));d0.appendChild(d)});L.appendChild(d0)});
+ACC.forEach(k=>document.getElementById('kbA').appendChild(mk(k)));NUM.forEach(k=>{const b=mk(k,['×','−','÷'].includes(k)?'p':(k==='⏎'?'g':''));if(k==='.:'){b.innerHTML='.<small style="font-size:.7em;opacity:.7;margin-left:4px">:</small>'}document.getElementById('kbNum').appendChild(b)});
+box.addEventListener('pointerdown',e=>e.preventDefault());box.addEventListener('touchstart',e=>{if(e.target===box||e.target.classList.contains('bl'))e.preventDefault()},{passive:false});
+const sel=()=>{let a=el.selectionStart,b=el.selectionEnd;if(a==null){a=b=el.value.length}return[a,b]};
+function evIn(tipo,dato){el.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:tipo,data:dato||null}))}
+function ins(x){if(!el)return;const[a,b]=sel();if(el.maxLength>0){const lib=el.maxLength-(el.value.length-(b-a));if(lib<=0)return;x=x.slice(0,lib)}el.setRangeText(x,a,b,'end');evIn('insertText',x);if(!lock)sh=false;aggiorna()}
+function maiusc(){if(!el)return;const ac=(el.getAttribute('autocapitalize')||'').toLowerCase();if(ac==='off'||ac==='none'){sh=false;return}const[a]=sel();const p=el.value.slice(0,a);sh=!p.trim()||/[.!?]\s+$/.test(p)||/\n$/.test(p)}
+let lungo=false;function premi(k){if(!el)return;const[a,b]=sel();
+ switch(k){
+ case '⌫':if(a!==b)el.setRangeText('',a,b,'end');else if(a>0)el.setRangeText('',a-1,a,'end');else return;evIn('deleteContentBackward');maiusc();return aggiorna();
+ case '↵':{const ev=new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true,cancelable:true});const ok=el.dispatchEvent(ev);el.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',code:'Enter',keyCode:13,bubbles:true}));if(ok&&el&&el.tagName==='TEXTAREA'){ins('\n');maiusc();aggiorna()}return}
+ case 'spazio':ins(' ');maiusc();return aggiorna();
+ case '⇧':if(lock){lock=false;sh=false}else if(sh){lock=true}else sh=true;return aggiorna();
+ case '#+=':sym=true;return aggiorna();case 'abc':sym=false;return aggiorna();
+ case 'chiudi':el.blur();return nascondi();
+ case '←':{const p=a!==b?a:Math.max(0,a-1);el.setSelectionRange(p,p);return aggiorna()}
+ case '→':{const p=a!==b?b:Math.min(el.value.length,a+1);el.setSelectionRange(p,p);return aggiorna()}
+ case '−':return ins('-');case '×':return ins('*');case '÷':return ins('/');case '⏎':return premi('↵');case '.:':return ins(lungo?':':'.')}
+ ins(sh&&LT.test(k)?k.toUpperCase():k)}
+function aggiorna(){box.querySelectorAll('[data-kbset]').forEach(d=>d.style.display=(d.dataset.kbset==='sym')===sym?'flex':'none');
+ KEYS.forEach(o=>{if(LT.test(o.k))o.b.textContent=sh?o.k.toUpperCase():o.k;if(o.k==='⇧')o.b.classList.toggle('on',sh)});
+ if(!el)return;const r=el.getBoundingClientRect(),top=innerHeight-box.offsetHeight;const coperto=r.bottom>top-4||r.top<0;pv.classList.toggle('on',coperto);
+ if(coperto){const[a]=sel();pv.textContent='';const i=document.createElement('i');i.textContent=el.getAttribute('aria-label')||el.placeholder||'Testo';pv.append(i,document.createTextNode(el.value.slice(0,a)),document.createElement('b'),document.createTextNode(el.value.slice(a)))}}
+function mostra(t){el=t;sym=false;lock=false;maiusc();box.classList.add('on');aggiorna();requestAnimationFrame(aggiorna)}
+function nascondi(){box.classList.remove('on');pv.classList.remove('on');el=null;clearTimeout(rep);clearInterval(rep2)}
+document.addEventListener('focusin',e=>{const t=e.target;if(attivo()&&adatto(t)){marca(t);mostra(t)}else if(el)nascondi()});
+document.addEventListener('focusout',()=>setTimeout(()=>{const t=document.activeElement;if(!(attivo()&&adatto(t)))nascondi();else if(t!==el)mostra(t)},60));
+document.addEventListener('selectionchange',()=>{if(el&&document.activeElement===el)aggiorna()});
+addEventListener('resize',()=>{if(el)aggiorna()});
+window.kbChiudi=()=>{if(el)el.blur();nascondi()};
+})();
 </script>
 </body>
 </html>
