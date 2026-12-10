@@ -570,7 +570,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.67 · 10/12/2026';
+const VERSIONE='1.68 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -2140,7 +2140,7 @@ boot();
 const box=document.getElementById('kbN');let el=null,sh=false,lock=false,sym=false,rep=null,rep2=null;const KEYS=[];
 const LET=[['q','w','e','r','t','y','u','i','o','p','⌫'],['a','s','d','f','g','h','j','k','l','↵'],['⇧','z','x','c','v','b','n','m',',','.','⇪'],['#+=','@','←','spazio','→','chiudi']];
 const SYM=[['-','/',':',';','(',')','&','"','#','*','⌫'],['[',']','{','}','=','_','\\','|','$','↵'],['⇧','<','>','~','£','°','§','…',',','.','⇪'],['abc','@','←','spazio','→','chiudi']];
-const ACC=['à','è','é','ì','ò','ù','?','!','\''],NUM=['7','8','9','×','4','5','6','−','1','2','3','÷','0',',','.:','⏎'];
+const ACC=['à','è','é','ì','ò','ù','?','!','\'',':',';','"'],NUM=['7','8','9','×','4','5','6','−','1','2','3','÷','0',',.','+','⏎'];
 const G=['⌫','↵','⇧','⇪','#+=','abc','chiudi','←','→'],W={'spazio':5,'⌫':1.5,'↵':1.6,'⇧':1.4,'⇪':1.4,'#+=':1.4,'abc':1.4,'chiudi':1.6},LT=/^[a-zàèéìòù]$/;
 const ESCL=['aEm','aPw'];
 const attivo=()=>{try{return window.__kbS().kbg!==false}catch(e){return true}};
@@ -2152,12 +2152,12 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nod
 marcaTutto();
 ['touchstart','pointerdown'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest('input,textarea');if(t)marca(t)},{capture:true,passive:true}));
 function mk(k,cls){const b=document.createElement('button');b.type='button';b.className='k';if(G.includes(k))b.classList.add('g');if(cls)b.classList.add(cls);if(W[k])b.style.flex=W[k];b.textContent=k==='chiudi'?'⌨ chiudi':k;
- b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('dn');if(k==='.:'){b._t=Date.now();return}premi(k);if(k==='⌫'||k==='←'||k==='→'){clearTimeout(rep);clearInterval(rep2);rep=setTimeout(()=>{rep2=setInterval(()=>premi(k),70)},420)}});
- const su=e=>{if(k==='.:'&&b._t&&e&&e.type==='pointerup'){lungo=Date.now()-b._t>450;premi(k);lungo=false}b._t=0;b.classList.remove('dn');clearTimeout(rep);clearInterval(rep2)};['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,su));KEYS.push({k,b});return b}
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('dn');premi(k);if(k===',.'){clearTimeout(b._lg);b._lg=setTimeout(()=>{if(el&&b.classList.contains('dn')){const[a]=sel();if(a>0&&el.value[a-1]===','){el.setRangeText('.',a-1,a,'end');evIn('insertText','.')}}},450)}if(k==='⌫'||k==='←'||k==='→'){clearTimeout(rep);clearInterval(rep2);rep=setTimeout(()=>{rep2=setInterval(()=>premi(k),70)},420)}});
+ const su=()=>{clearTimeout(b._lg);b.classList.remove('dn');clearTimeout(rep);clearInterval(rep2)};['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,su));KEYS.push({k,b});return b}
 const L=document.getElementById('kbL');[['let',LET],['sym',SYM]].forEach(([n,rows])=>{const d0=document.createElement('div');d0.dataset.kbset=n;d0.style.cssText='flex-direction:column;gap:6px;display:'+(n==='sym'?'none':'flex');
  rows.forEach(r=>{const d=document.createElement('div');d.className='r';r.forEach(k=>d.appendChild(mk(k)));d0.appendChild(d)});L.appendChild(d0)});
-ACC.forEach(k=>document.getElementById('kbA').appendChild(mk(k)));NUM.forEach(k=>{const b=mk(k,['×','−','÷'].includes(k)?'p':(k==='⏎'?'g':''));if(k==='.:'){b.innerHTML='.<small style="font-size:.7em;opacity:.7;margin-left:4px">:</small>'}document.getElementById('kbNum').appendChild(b)});
-box.addEventListener('pointerdown',e=>e.preventDefault());box.addEventListener('touchstart',e=>{if(e.target===box||e.target.classList.contains('bl'))e.preventDefault()},{passive:false});
+ACC.forEach(k=>document.getElementById('kbA').appendChild(mk(k)));NUM.forEach(k=>{const b=mk(k,['×','−','÷','+'].includes(k)?'p':(k==='⏎'?'g':''));if(k===',.'){b.innerHTML=',<small style="font-size:.8em;opacity:.75;margin-left:8px">.</small>'}document.getElementById('kbNum').appendChild(b)});
+box.addEventListener('pointerdown',e=>e.preventDefault());box.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});box.addEventListener('touchend',e=>e.preventDefault(),{passive:false});['pointerup','mousedown','mouseup','click'].forEach(ev=>box.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation()}));
 const sel=()=>{let a=el.selectionStart,b=el.selectionEnd;if(a==null){a=b=el.value.length}return[a,b]};
 function evIn(tipo,dato){el.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:tipo,data:dato||null}))}
 function ins(x){if(!el)return;const[a,b]=sel();if(el.maxLength>0){const lib=el.maxLength-(el.value.length-(b-a));if(lib<=0)return;x=x.slice(0,lib)}el.setRangeText(x,a,b,'end');evIn('insertText',x);if(!lock)sh=false;aggiorna()}
@@ -2173,7 +2173,7 @@ let lungo=false;function premi(k){if(!el)return;const[a,b]=sel();
  case 'chiudi':el.blur();return nascondi();
  case '←':{const p=a!==b?a:Math.max(0,a-1);el.setSelectionRange(p,p);return aggiorna()}
  case '→':{const p=a!==b?b:Math.min(el.value.length,a+1);el.setSelectionRange(p,p);return aggiorna()}
- case '−':return ins('-');case '×':return ins('*');case '÷':return ins('/');case '⏎':return premi('↵');case '.:':return ins(lungo?':':'.')}
+ case '−':return ins('-');case '×':return ins('*');case '÷':return ins('/');case '⏎':return premi('↵');case ',.':return ins(',');case '+':return ins('+')}
  ins((sh||lock)&&LT.test(k)?k.toUpperCase():k)}
 function aggiorna(){box.querySelectorAll('[data-kbset]').forEach(d=>d.style.display=(d.dataset.kbset==='sym')===sym?'flex':'none');
  KEYS.forEach(o=>{if(LT.test(o.k))o.b.textContent=(sh||lock)?o.k.toUpperCase():o.k;if(o.k==='⇧')o.b.classList.toggle('on',sh&&!lock);if(o.k==='⇪')o.b.classList.toggle('on',lock)});
