@@ -151,11 +151,11 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 .scr .r.bn .be .bt b{color:#35573a}.scr .r.bn .bu .bt b{color:#7a3d2a}
 .scr .r.bn.bh span{font:600 .62em Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}.scr .r.bn.bh .be{color:#35573a}.scr .r.bn.bh .bu{color:#7a3d2a}
 .scr .sl:has(.r.bg){top:108px!important;left:16px!important;right:16px!important}
-.scr .r.bg{display:grid;grid-template-columns:var(--gd,44px) var(--gx,1fr) var(--gc,80px) var(--gc,80px) minmax(0,1fr);height:40px;margin:0!important;padding:0!important;gap:0;align-items:end;box-sizing:border-box}
-.scr .r.bg>span{padding:0 8px 5px;font:500 12px/1 Inter,sans-serif;color:#2d2620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.scr .r.bg .gd{color:#8a7c68;padding-left:2px;font-size:11px}.scr .r.bg .gx{font-size:10px;line-height:11.5px;overflow:hidden;white-space:normal;max-width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;padding-bottom:3px;padding-top:2px;align-self:end;word-break:break-word}.scr .r.bg.pd .gx{color:#8a7c68;font-size:10.5px}.scr .r.bg .ge,.scr .r.bg .gu,.scr .r.bg .gs{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.scr .r.bg{display:grid;grid-template-columns:var(--gd,44px) var(--gx,1fr) var(--gc,80px) var(--gc,80px) minmax(0,1fr);height:40px;margin:0!important;padding:0!important;gap:0;align-items:center;box-sizing:border-box}
+.scr .r.bg>span{padding:0 5px;font:500 var(--fn,12px)/1.1 Inter,sans-serif;color:#2d2620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.scr .r.bg .gd{color:#8a7c68;padding-left:2px;font-size:var(--fd,10.5px)}.scr .r.bg .gx{font-size:var(--fd,10px);line-height:1.15;overflow:hidden;white-space:normal;max-width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;align-self:center;word-break:break-word;padding-left:8px}.scr .r.bg.pd .gx{color:#8a7c68}.scr .r.bg .ge,.scr .r.bg .gu,.scr .r.bg .gs{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;text-overflow:clip;letter-spacing:-.01em}
 .scr .r.bg .ge{color:#35573a}.scr .r.bg .gu{color:#7a3d2a}.scr .r.bg .gs{color:#2d2620}.scr .r.bg.neg .gs{color:#8e2a20}
-.scr .r.bg.bs .gx{font-weight:700;color:#5d5348}.scr .r.bg.bs .gs{font-weight:800;font-size:12.5px;overflow:visible;padding-right:6px}
+.scr .r.bg.bs .gx{font-weight:700;color:#5d5348}.scr .r.bg.bs .gs{font-weight:800}
 .scr .r.bg.vu2{display:block;font:500 11px/26px Inter,sans-serif;color:#8a7c68;padding-left:calc(var(--gd,44px) + 8px)!important}
 /* righello */
 .ruler{position:absolute;left:10%;top:40%;width:80%;height:46px;transform-origin:50% 50%;z-index:6;display:none;touch-action:none;background:linear-gradient(#ffffffd8,#f1f3f4d0);border:1px solid #9aa3a8;border-radius:6px;box-shadow:0 4px 10px #0003;cursor:grab}
@@ -342,7 +342,7 @@ body.solo-phone.astvia #pquick{display:none!important}
 .pcmd .tg[aria-pressed=false] svg{opacity:.4}.pcmd .tg[aria-pressed=false]::before{content:'';position:absolute;top:13px;left:50%;width:30px;height:2px;margin-left:-15px;background:#cfc9bf;transform:rotate(-35deg);opacity:.7}
 .pcmd .tg small{font-size:9.5px;opacity:.75}.pcmd .tg[aria-pressed=true] small{color:#7fd6a0;opacity:1}
 /* Elimina il quaderno: in fondo, largo e distinto */
-.tabk.auto{width:48px;height:30px;padding:0 3px 0 8px;white-space:nowrap;overflow:hidden;font-size:8px;font-weight:600;letter-spacing:-.1px;border-radius:0 6px 6px 0}.tabk.auto.cur{width:48px;box-shadow:2px 2px 6px #0007,inset 3px 0 0 #fff8}
+.tabk.auto{width:calc(48px*var(--tk,1));height:calc(30px*var(--tk,1));padding:0 calc(3px*var(--tk,1)) 0 calc(8px*var(--tk,1));white-space:nowrap;overflow:hidden;font-size:max(6.5px,calc(8px*var(--tk,1)));font-weight:600;letter-spacing:-.1px;border-radius:0 6px 6px 0}.tabk.auto.cur{width:calc(48px*var(--tk,1));box-shadow:2px 2px 6px #0007,inset 3px 0 0 #fff8}
 .pcmd .tg{grid-column:1 / span 2}.pcmd .tg+.tg{grid-column:3 / span 2}
 .pcmd .del{grid-column:span 4;flex-direction:row;min-height:46px;background:#4a201b;color:#ffd9d2}.pcmd .del small{font-size:10.5px;opacity:.8;margin-left:6px}.pcmd .del[data-c="1"]{background:#8e2a20;color:#fff}
 #menu .mpie{line-height:1.9}#menu .chip{background:#efe7da;color:#5d5348}#menu .chip.ok{background:#2e6b4f;color:#fff}
@@ -745,7 +745,7 @@ let GR=null;
 function grain(){if(GR)return GR;const g=document.createElement('canvas');g.width=g.height=160;const x=g.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=14}x.putImageData(d,0,0);return GR=g}
 const paperOf=(b,n)=>(b.pp&&b.pp[n])||(typeof scrCartaDi==='function'&&scrCartaDi(b,n))||b.p;
 /* v1.61: colonne del mastro, in px della pagina (le usano la carta e lo strato della Banca) */
-function mastroX(W){const c=Math.round(W*.135),r=W-16;return [16,Math.round(16+Math.max(44,W*.085)),r-3*c,r-2*c,r-c,r]}
+function mastroX(W){const c=Math.round(W*.15),r=W-16;return [16,Math.round(16+Math.max(44,W*.085)),r-3*c,r-2*c,r-c,r]}
 function scrCartaDi(b,n){try{if(!b||b.id!==scrTrova()||SCV.abil===false)return null;if(n<SCR_S0||n>=SCR_G0)return null;const i=Math.floor((n-SCR_S0)/SCR_BL);return SCR_SEZ[i]&&SCR_SEZ[i][0]==='ban'?'mastro':null}catch(_){return null}}
 const startOf=b=>{const s=b.start?new Date(b.start+'T12:00:00'):new Date();return isNaN(s)?new Date():s};
 const addD=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
@@ -770,8 +770,8 @@ function bg(c,W,H,b,n){n=n||pn();const P=PCOL[b.pc],p=paperOf(b,n);let base=P[1]
    case'mastro':{/* v1.61 (Sante 10/12): carta dei mastri, righe e colonne stampate: Data · Descrizione · Entrate · Uscite · Saldo */
     const X=mastroX(W);lines(108,40,16,W-16);hl(82,16,W-16);hl(107,16,W-16,ink);hl(109,16,W-16,ink);
     vl(X[1],82,H-14,red);vl(X[1]+3,82,H-14,red);for(const x of [X[2],X[3],X[4]])vl(x,82,H-14);vl(X[4]-3,82,H-14);
-    const hd=(t,x0,x1,dx)=>{c.save();c.fillStyle=ink;c.font='700 9.5px Inter, sans-serif';const w=c.measureText(t).width;c.fillText(t,dx==='r'?x1-8-w:x0+8,100);c.restore()};
-    hd('DATA',X[0],X[1]);hd('DESCRIZIONE',X[1],X[2]);hd('ENTRATE',X[2],X[3],'r');hd('USCITE',X[3],X[4],'r');hd('SALDO',X[4],X[5],'r');break}
+    const fh=Math.max(6.5,Math.min(9.5,(X[3]-X[2]-12)/6.4)).toFixed(1);const hd=(t,x0,x1,dx)=>{c.save();c.fillStyle=ink;c.font='700 '+fh+'px Inter, sans-serif';const w=c.measureText(t).width;c.fillText(t,dx==='r'?x1-8-w:x0+8,100);c.restore()};
+    hd('DATA',X[0],X[1]);hd('DESCRIZIONE',X[1],X[2]);hd('ENTRATE €',X[2],X[3],'r');hd('USCITE €',X[3],X[4],'r');hd('SALDO €',X[4],X[5],'r');break}
   case'righe-s':lines(46,20);vl(44,8,H-8,red);break;
   case'righe-l':lines(66,34);vl(56,8,H-8,red);break;
   case'quad-s':grid(12,L,.8);break;
@@ -1217,7 +1217,7 @@ function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';if(tb.auto){toast('Segnalibro della Scrivania: si aggiorna da solo, non si rinomina né si toglie');return}editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
  b.onpointerup=()=>{const m=dg&&dg.moved;dg=null;if(m){save();return}if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;if(tabIdx(tb.pg)!==tabIdx(pn()))flip(tb.pg>pn()?1:-1,tb.pg)};el.append(b)});el.style.display=closed?'none':'block';
  /* v1.53: con due pagine affiancate i segnalibri restano sul bordo destro della pagina di destra, mai sul dorso in mezzo */
- let off=0;try{if(S.two&&!closed&&$('wrap').classList.contains('left'))off=Math.max(0,$('otherW').offsetLeft+$('otherW').offsetWidth-($('wrap').offsetLeft+$('wrap').offsetWidth))}catch(_){}el.style.right=(-44-off)+'px'}
+ let off=0;try{if(S.two&&!closed&&$('wrap').classList.contains('left'))off=Math.max(0,$('otherW').offsetLeft+$('otherW').offsetWidth-($('wrap').offsetLeft+$('wrap').offsetWidth))}catch(_){}const tk=Math.max(.6,Math.min(1,(book.clientWidth||700)/700));el.style.setProperty('--tk',tk.toFixed(3));el.style.right=(-44*tk-off)+'px'}/* v1.61 (Sante 10/12): linguette in proporzione al quaderno */
 function addTab(c,y){const t=B().tabs;if(y==null){y=.12;const used=t.map(x=>x.y);while(used.some(u=>Math.abs(u-y)<.09)&&y<.9)y+=.1}const tb={pg:pn(),y:Math.max(.05,Math.min(.95,y)),c,l:''};t.push(tb);tabs();save();editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value='';$('tdlg').classList.add('on');setTimeout(()=>$('tTxt').focus(),50)}
 
 /* --- oggetti: post-it, segnapagina, timbri, immagini --- */
@@ -1932,7 +1932,7 @@ function scrParti(tq){
    const R=Array.isArray(r.righe)?r.righe:[];
    /* v1.60 (Sante 10/12): la Banca su due colonne, entrate a sinistra e uscite a destra, con la descrizione */
    if(r.banca){/* v1.61 (Sante 10/12): mastro — una riga di carta per movimento, saldo nella colonna di destra, il più recente in alto */
-    const riga=(a,b,e,u,sa,cl)=>{const row=scrMk('div','r bg'+(cl?' '+cl:''));row.append(scrMk('span','gd',a),scrMk('span','gx',b),scrMk('span','ge',e),scrMk('span','gu',u),scrMk('span','gs',sa));return row};
+    const ne=v=>String(v||'').replace(/^€\s*/,'');const riga=(a,b,e,u,sa,cl)=>{e=ne(e);u=ne(u);sa=ne(sa);const row=scrMk('div','r bg'+(cl?' '+cl:''));row.append(scrMk('span','gd',a),scrMk('span','gx',b),scrMk('span','ge',e),scrMk('span','gu',u),scrMk('span','gs',sa));return row};
     const top=riga('',r.saldo_al?'Saldo attuale · all’ultimo movimento del '+r.saldo_al:'Saldo attuale','','',String(r.saldo||'—'),'bs'+(r.saldo_neg?' neg':''));rows.push(top);
     for(const x of R){const row=riga(String(x.data||''),String(x.desc||''),String(x.entrata||''),String(x.uscita||''),String(x.saldo||''),x.neg?'neg':'');row.title=String(x.desc||'');rows.push(row)}
     if(!R.length)rows.push(riga('','Nessun movimento negli ultimi 60 giorni.','','','','pd'));if(r.piede){const p=riga('',String(r.piede),'','','','pd');p.title=String(r.piede);rows.push(p)}
@@ -1986,7 +1986,7 @@ async function wSpunta(w,id){const d=WD[w];const x=d&&d.r&&(d.r.righe||[]).find(
 function scrStrato(){const el=$('scr');if(!el)return;scrArchivia();let tb=false;try{tb=scrSegnalibri()}catch(e){}if(tb)try{tabs()}catch(e){}
  const tq=scrTipo(),m=+($('otherW')&&$('otherW').dataset.n),tq2=S.two&&!closed&&m>=1?scrTipoDi(m):null;
  if((!tq&&!tq2)||closed){el.classList.remove('on');const e2=$('scr2');if(e2){e2.classList.remove('on');e2.textContent=''}SCV.vis=false;SCV.qui='';return}
- const b=B(),W=book.clientWidth;for(const x of [el,$('scr2')]){if(!x)continue;x.style.setProperty('--u',(W/100)+'px');x.style.setProperty('--mx',(SCR_MX[paperOf(b,pn())]||52)+'px');{const X=mastroX(W);x.style.setProperty('--gd',(X[1]-X[0])+'px');x.style.setProperty('--gx',(X[2]-X[1])+'px');x.style.setProperty('--gc',(X[3]-X[2])+'px')}x.classList.toggle('scuro',b.pc===5)}
+ const b=B(),W=book.clientWidth;for(const x of [el,$('scr2')]){if(!x)continue;x.style.setProperty('--u',(W/100)+'px');x.style.setProperty('--mx',(SCR_MX[paperOf(b,pn())]||52)+'px');{const X=mastroX(W);x.style.setProperty('--gd',(X[1]-X[0])+'px');x.style.setProperty('--gx',(X[2]-X[1])+'px');x.style.setProperty('--gc',(X[3]-X[2])+'px');const c=X[3]-X[2];x.style.setProperty('--fn',Math.max(7.5,Math.min(12.5,(c-10)/5.2)).toFixed(1)+'px');x.style.setProperty('--fd',Math.max(7.5,Math.min(10.5,(X[2]-X[1])/26)).toFixed(1)+'px')}x.classList.toggle('scuro',b.pc===5)}
  const k=(tq||tq2).k+'|'+pn()+'|'+(S.two?m:0);if(!SCV.vis||SCV.qui!==k||Math.abs(SCV.w-W)>1){const nuovo=!SCV.vis||String(SCV.qui).split('|')[0]!==(tq||tq2).k;SCV.vis=true;SCV.qui=k;SCV.w=W;scrRender();if(nuovo)scrCaricaQui(true)}}
 
 /* ===== v1.52 · Scrittura in testo, in tutti i quaderni ===== */
