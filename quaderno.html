@@ -112,6 +112,24 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 .tabk.cur{width:44px;box-shadow:2px 2px 6px #0007,inset 3px 0 0 #fff6}
 .tabk.dark{color:#2d2620}
 
+.cli{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;color:#2d2620;font-size:calc(var(--u,8px)*2.1)}.cli.on{display:block}
+.cli .sh{position:absolute;left:calc(var(--mx,52px) + .5em);right:5%;top:2.2%;display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap}
+.cli .sh b{font:600 1.35em Newsreader,serif}.cli .sh small{font:500 .62em Inter,sans-serif;color:#8a7c68;flex:1;min-width:8em}
+.cli .rl{pointer-events:auto;border:0;background:#efe7dacc;color:#5d5348;border-radius:50%;width:1.7em;height:1.7em;min-width:30px;min-height:30px;font:600 .8em Inter,sans-serif;padding:0;cursor:pointer}
+.cli .cq{position:absolute;left:calc(var(--mx,52px) + .5em);right:6%;top:17%;display:flex;gap:.5em;flex-wrap:wrap}
+.cli .cq input{pointer-events:auto;flex:1;min-width:10em;font:500 .85em Inter,sans-serif;padding:.5em .7em;border:1px solid #cdbfa8;border-radius:8px;background:#fffdf8;color:#2d2620}
+.cli .cb{pointer-events:auto;font:600 .72em Inter,sans-serif;padding:.55em .8em;border:1px solid #cdbfa8;border-radius:8px;background:#f3ece0;color:#5d5348;cursor:pointer}
+.cli .cl{position:absolute;left:calc(var(--mx,52px) + .5em);right:6%;top:24%;display:flex;flex-direction:column;gap:.35em}
+.cli .co{pointer-events:auto;text-align:left;border:1px solid #e0d5c2;border-radius:8px;background:#fffdf8e6;padding:.45em .7em;cursor:pointer;display:flex;flex-direction:column;gap:.1em;color:#2d2620}
+.cli .co b{font:600 .85em Inter,sans-serif}.cli .co small{font:500 .62em Inter,sans-serif;color:#8a7c68}.cli .co.sp{opacity:.55}
+.cli .cn{font:500 .62em Inter,sans-serif;color:#8a7c68;margin:.2em 0}.cli .cn.er{color:#8e2a20}.cli .cpad{position:absolute;left:calc(var(--mx,52px) + .5em);top:10%}
+.cli .cg{position:absolute;left:calc(var(--mx,52px) + .3em);right:4%;top:9.5%;bottom:3%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em 1.1em;align-content:start;overflow:hidden}
+.cli .cs h4{font:600 .62em Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a7c68;margin:0 0 .3em;border-bottom:1px solid #e3d8c6;padding-bottom:.15em}
+.cli .cr{display:flex;justify-content:space-between;gap:.6em;font:500 .7em/1.45 Inter,sans-serif}.cli .cr b{font-weight:600;white-space:nowrap}.cli .cr span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cli .cr.sm{font-size:.62em;color:#5d5348}.cli .cr.ck span{color:#35573a}.cli .cr.no span{color:#8e2a20}.cli .cr.pr span{color:#2f4a66}.cli .cr.rr b{color:#8e2a20}.cli .cr.gg b{color:#35573a}
+.cli .cbad{display:inline-block;font:600 .62em Inter,sans-serif;border-radius:6px;padding:.15em .5em;margin:0 0 .3em}.cli .cbad.r{background:#ecd8cf;color:#7a3d2a}.cli .cbad.g{background:#d8e4d3;color:#35573a}
+.cli .cims{display:flex;gap:.4em;margin-top:.35em;flex-wrap:wrap}.cli .ci{pointer-events:auto;border:1px solid #e0d5c2;border-radius:6px;padding:0;background:#fff;cursor:zoom-in;overflow:hidden;height:6.5em;max-width:48%}
+.cli .ci img{height:100%;width:auto;display:block}
 /* righello */
 .ruler{position:absolute;left:10%;top:40%;width:80%;height:46px;transform-origin:50% 50%;z-index:6;display:none;touch-action:none;background:linear-gradient(#ffffffd8,#f1f3f4d0);border:1px solid #9aa3a8;border-radius:6px;box-shadow:0 4px 10px #0003;cursor:grab}
 .ruler.on{display:block}
@@ -410,11 +428,11 @@ html,body{overscroll-behavior:none}
   </div>
   <aside class="webs" id="webs" aria-label="Web"><div class="wtabs" id="wtabs"></div><div class="wh"><input id="wq" type="search" inputmode="search" placeholder="Cerca o scrivi un indirizzo" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="wgo">Vai</button><button id="wx" aria-label="Chiudi la striscia web">✕</button></div><div class="wmodes" id="wmodes" role="tablist"><button data-m="web" aria-pressed="true">Tutti</button><button data-m="news" aria-pressed="false">Notizie</button></div><div class="wnav"><button id="wback">‹ Indietro</button><span id="wtit">Cerca qualcosa: leggi qui accanto mentre scrivi</span></div><div class="wbody" id="wbody"><div class="wmsg">Scrivi una ricerca o un indirizzo in alto.<br>Tocca un paragrafo per metterlo sulla pagina.</div><button class="wput" id="wput">Metti sulla pagina</button></div><div class="wclaude" id="wclaude" hidden><div class="wch"><select id="wcsel" aria-label="Conversazioni"></select><button id="wcnew">Nuova</button><button id="wcdel" aria-label="Elimina la conversazione">Elimina</button></div><div class="wcmsgs" id="wcmsgs"></div><button class="wput" id="wcput">Metti sulla pagina</button></div></aside><div class="hint" id="hint"></div>
   <div class="desk">
-   <div class="zoomer" id="zoomer"><div class="spread" id="spread"><div class="other" id="otherW"><canvas id="oc" aria-label="Pagina accanto: toccala per scriverci"></canvas><div class="scr" id="scr2" aria-live="polite"></div><div class="pgno" id="opg"></div><button class="ipn" id="opPrev" aria-label="Pagina precedente">‹</button><button class="ipn r" id="opNext" aria-label="Pagina successiva">›</button></div><div class="bookwrap" id="wrap">
+   <div class="zoomer" id="zoomer"><div class="spread" id="spread"><div class="other" id="otherW"><canvas id="oc" aria-label="Pagina accanto: toccala per scriverci"></canvas><div class="scr" id="scr2" aria-live="polite"></div><div class="cli" id="cli2"></div><div class="pgno" id="opg"></div><button class="ipn" id="opPrev" aria-label="Pagina precedente">‹</button><button class="ipn r" id="opNext" aria-label="Pagina successiva">›</button></div><div class="bookwrap" id="wrap">
     <div class="back" id="backc"></div>
     <div class="tabs" id="tabs"></div>
     <div class="book" id="book">
-     <canvas id="bgc" aria-hidden="true"></canvas><canvas id="cv" aria-label="Pagina del quaderno"></canvas><canvas id="lv" aria-hidden="true" style="pointer-events:none"></canvas><div class="scr" id="scr" aria-label="Scrivania: le attività"></div>
+     <canvas id="bgc" aria-hidden="true"></canvas><canvas id="cv" aria-label="Pagina del quaderno"></canvas><canvas id="lv" aria-hidden="true" style="pointer-events:none"></canvas><div class="scr" id="scr" aria-label="Scrivania: le attività"></div><div class="cli" id="cli" aria-label="Quaderno Clienti: scheda del cliente"></div>
      <div class="hov" id="hov"></div><div class="selL" id="selL"></div><div class="selP" id="selP"></div><div class="selT" id="selT" role="toolbar" aria-label="Testo selezionato"><button data-a="l" aria-label="Allinea a sinistra">⇤ Sinistra</button><button data-a="c" aria-label="Allinea al centro">↔ Centro</button><button data-a="r" aria-label="Allinea a destra">Destra ⇥</button><button data-a="col" aria-label="Metti in colonna">☰ In colonna</button><button data-a="col2" aria-label="Colore">● Colore</button><button data-a="fmt" aria-label="Formato">€ Formato</button><button data-a="ed" aria-label="Modifica">Modifica</button><button data-a="cvt" aria-label="Converti la scrittura in testo">Aa In testo</button><button data-a="ink" aria-label="Torna alla scrittura a mano">✎ Scrittura</button><button data-a="del" aria-label="Elimina">Elimina</button><button data-a="x" aria-label="Fine">✕</button></div><div class="pgno" id="pg"></div><button class="ipn" id="ipPrev" aria-label="Pagina precedente">‹</button><button class="ipn r" id="ipNext" aria-label="Pagina successiva">›</button>
      <div class="ruler" id="ruler"><div class="tk"></div><div class="deg" id="deg">0°</div><button class="rot" id="rot" aria-label="Ruota il righello">⟳</button></div>
     </div>
@@ -524,7 +542,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.57 · 10/12/2026';
+const VERSIONE='1.58 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -547,7 +565,7 @@ function diario(){for(const k of dirtyKeys()){ensureIds(ST[k]);jOp('put',{c:ST[k
 const SYN={},VER={},BSYN={},LOADED={},BIG={},NEW=new Set();let PSYN={},syncing=false,again=false,BOOTED=false,JOUR={};
 const bookRow=(b,i)=>({id:b.id,nome:b.n,copertina:b.c,carta_colore:b.pc,carta:b.p,formato:b.fmt||'large',inizio:b.start||new Date().toISOString().slice(0,10),segnapagina:b.tabs||[],carte_pagina:b.pp||{},ordine:i});
 const bookSig=(b,i)=>JSON.stringify({...bookRow(b,i),id:undefined});
-const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcFmt','scrivaniaId','barC','twoDopo','scrOggiData'];
+const PREFK=['fav','tool','col','sz','op','grade','snd','palm','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcFmt','scrivaniaId','barC','twoDopo','scrOggiData','clientiId','cliPag'];
 let SYNCST='',SYNCWHY='';
 function stato(t,perche){const el=$('sync');if(el){el.textContent=t;el.dataset.s=t}
  /* v1.51: gli stessi testi di #sync vanno nel display della barra sotto; l'iPad li passa anche all'iPhone (per il suo Menu) */
@@ -654,10 +672,10 @@ $('menuG').innerHTML=cmdHtml(false);
 
 /* --- libreria --- */
 function escH(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function shelf(){const z=S.shelfZ||210;$('shelf').style.setProperty('--cw',z+'px');document.querySelectorAll('#shz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z));$('shelf').innerHTML=S.books.map((b,i)=>{const c=COVERS[b.c]||COVERS[0];const n=Object.keys(ST).filter(k=>k.startsWith(b.id+'#')&&ST[k].length).length;const fb=PAPERS.find(p=>p[0]===b.p)||['','—'];return `<div class="cvw"><button class="cmore" data-m="${i}" aria-label="Opzioni del quaderno ${escH(b.n)}">⋯</button><button class="cover" data-i="${i}"><div class="cv${b.c===1||b.c===3?' light':''}" style="background-color:${c[1]};aspect-ratio:${fmtOf(b)}"><div class="lab"></div><div class="band"></div></div><span class="cvname">${escH(b.n)}</span><div class="meta">${(PCOL[b.pc]||PCOL[1])[0]} · ${fb[1]} · ${n} pag.</div></button></div>`}).join('')+`<button class="cover new" id="newB"><div class="cv"><span class="plus">+</span></div><span class="cvname">Nuovo quaderno</span><div class="meta">&nbsp;</div></button>`+(!SCV||SCV.abil!==true||scrTrova()?'':`<button class="cover new" id="scrNew"><div class="cv"><span class="plus">✓</span></div><span class="cvname">Crea il quaderno Scrivania</span><div class="meta">le attività del portale sulla prima pagina</div></button>`);if(SCV&&SCV.abil===null)setTimeout(scrProva,0);
+function shelf(){const z=S.shelfZ||210;$('shelf').style.setProperty('--cw',z+'px');document.querySelectorAll('#shz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z));$('shelf').innerHTML=S.books.map((b,i)=>{const c=COVERS[b.c]||COVERS[0];const n=Object.keys(ST).filter(k=>k.startsWith(b.id+'#')&&ST[k].length).length;const fb=PAPERS.find(p=>p[0]===b.p)||['','—'];return `<div class="cvw"><button class="cmore" data-m="${i}" aria-label="Opzioni del quaderno ${escH(b.n)}">⋯</button><button class="cover" data-i="${i}"><div class="cv${b.c===1||b.c===3?' light':''}" style="background-color:${c[1]};aspect-ratio:${fmtOf(b)}"><div class="lab"></div><div class="band"></div></div><span class="cvname">${escH(b.n)}</span><div class="meta">${(PCOL[b.pc]||PCOL[1])[0]} · ${fb[1]} · ${n} pag.</div></button></div>`}).join('')+`<button class="cover new" id="newB"><div class="cv"><span class="plus">+</span></div><span class="cvname">Nuovo quaderno</span><div class="meta">&nbsp;</div></button>`+(!SCV||SCV.abil!==true||scrTrova()?'':`<button class="cover new" id="scrNew"><div class="cv"><span class="plus">✓</span></div><span class="cvname">Crea il quaderno Scrivania</span><div class="meta">le attività del portale sulla prima pagina</div></button>`)+(!SCV||SCV.abil!==true||cliTrova()?'':`<button class="cover new" id="cliNew"><div class="cv"><span class="plus">☺</span></div><span class="cvname">Crea il Quaderno Clienti</span><div class="meta">una pagina per cliente</div></button>`);if(SCV&&SCV.abil===null)setTimeout(scrProva,0);
  document.querySelectorAll('#shelf .lab').forEach((l,i)=>l.textContent=S.books[i].n)}
 $('shz').onclick=e=>{const b=e.target.closest('[data-z]');if(b){S.shelfZ=+b.dataset.z;save();shelf()}};
-$('shelf').onclick=async e=>{const m=e.target.closest('[data-m]');if(m){libOpts(+m.dataset.m);return}const b=e.target.closest('.cover');if(!b)return;if(b.id==='newB')return openNew();if(b.id==='scrNew')return creaScrivania();const i=+b.dataset.i;if(!S.books[i]){toast('Quaderno non trovato: premi Aggiorna');return}toast('Apro «'+S.books[i].n+'»…');try{await Promise.race([loadPages(S.books[i].id),sleep(20000).then(()=>{throw new Error('il server non risponde, riprova')})])}catch(x){if(String(x.message)!=='sessione')toast('Non riesco ad aprire il quaderno: '+x.message+(x.codice==='sparito'?' (non è salvato sul server)':''));return}S.open=i;S.pg[B().id]=(B().id===scrTrova())?1:(S.pg[B().id]||1);view(true)}/* v1.57: la Scrivania si apre su Oggi */;
+$('shelf').onclick=async e=>{const m=e.target.closest('[data-m]');if(m){libOpts(+m.dataset.m);return}const b=e.target.closest('.cover');if(!b)return;if(b.id==='newB')return openNew();if(b.id==='scrNew')return creaScrivania();if(b.id==='cliNew')return creaClienti();const i=+b.dataset.i;if(!S.books[i]){toast('Quaderno non trovato: premi Aggiorna');return}toast('Apro «'+S.books[i].n+'»…');try{await Promise.race([loadPages(S.books[i].id),sleep(20000).then(()=>{throw new Error('il server non risponde, riprova')})])}catch(x){if(String(x.message)!=='sessione')toast('Non riesco ad aprire il quaderno: '+x.message+(x.codice==='sparito'?' (non è salvato sul server)':''));return}S.open=i;S.pg[B().id]=(B().id===scrTrova())?1:(S.pg[B().id]||1);view(true)}/* v1.57: la Scrivania si apre su Oggi */;
 let nb={c:0,pc:1,p:'puntini',fmt:'tablet'};
 const swC=(el,arr,cur)=>{el.innerHTML=arr.map((c,i)=>`<button data-v="${i}" aria-label="${c[0]}" aria-pressed="${i===cur}" style="background:${c[1]}"></button>`).join('')};
 let nbDummy=0;const ppB=(el,o,cur)=>{cur=cur||o.p;el.innerHTML=PAPERS.map(p=>`<button class="pp" data-p="${p[0]}" aria-pressed="${p[0]===cur}"><i style="background:url(${paperThumb(p[0],o.pc)}) center/cover"></i>${p[1]}</button>`).join('')};
@@ -966,7 +984,7 @@ function strokesCached(c,W,H,n){const k=pkey(n),arr=ST[k]||[],cw=c.canvas.width,
  if(e&&e.sig===sig){c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(e.cv,0,0);c.restore();return}
  {const V=cviSet(arr);for(const s of arr)if(!s.clr&&!nascosto(s,V))compose(c,s,W,H)}
  const cv2=(e&&e.cv)||document.createElement('canvas');cv2.width=cw;cv2.height=ch;cv2.getContext('2d').drawImage(c.canvas,0,0);PC.set(k,{sig,cv:cv2});pcTrim()}
-function draw(){const W=book.clientWidth,H=book.clientHeight,b=B();if(!b)return;if(SEL.length&&!mdrag)setTimeout(selDraw,0);bg(bctx,W,H,b,pn());strokesCached(ctx,W,H,pn());$('pg').textContent='pagina '+pn();tabs();layout();drawOther();scrStrato()}
+function draw(){const W=book.clientWidth,H=book.clientHeight,b=B();if(!b)return;if(SEL.length&&!mdrag)setTimeout(selDraw,0);bg(bctx,W,H,b,pn());strokesCached(ctx,W,H,pn());$('pg').textContent='pagina '+pn();tabs();layout();drawOther();scrStrato();try{cliStrato()}catch(e){}}
 function pageCanvas(){const W=book.clientWidth,H=book.clientHeight,c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);render(x,W,H);return c}
 function live(){const W=book.clientWidth,H=book.clientHeight;lctx.clearRect(0,0,W,H);if(!cur||!WET(cur.k))return;wet(lctx,cur,W,H);lv.style.opacity=WALPHA(cur);lv.style.mixBlendMode='multiply'}
 
@@ -1549,6 +1567,121 @@ function avviaCollegamento(){R=RT;
    portale (azione 'scrivania'); si spuntano col cerchio, il resto dello strato lascia passare la Pencil. */
 var SCV={righe:[],t:0,err:'',vis:false,carica:false,busy:{},agg:false,invio:false,w:0,abil:null,prova:false};/* abil: null = non si sa ancora, false = la edge risponde 403 (Scrivania non abilitata per questo utente) */
 var TRC={};/* ultima trascrizione nota per pagina («quaderno#numero» → {t,v}), dalla lettura automatica */
+/* ===== v1.58 · Quaderno Clienti (Sante 10/12): una pagina per cliente =====
+   Il quaderno che si chiama «Clienti» mostra su ogni pagina la scheda del cliente legato a quella pagina.
+   Il legame pagina → pratica sta in S.cliPag («quaderno#pagina» → {id, nome}) e viaggia con le impostazioni.
+   Il nome si scrive a mano in alto e si legge con «Leggi il nome scritto», oppure si digita nella casella.
+   Dati dalla edge quaderno v11 (clienti_cerca, cliente_scheda): sola lettura, pagamenti dalla BANCA. Lo strato è sopra il foglio
+   e lascia passare la penna: si tocca solo dove ci sono tasti, risultati e immagini. */
+var CLI={abil:null,cache:{},corso:{},cerca:{},tm:null};
+function cliTrova(){const id=S.clientiId;if(id&&S.books.some(b=>b.id===id))return id;
+ const b=S.books.find(b=>String(b.n||'').replace(/\s+/g,'').toLowerCase()==='clienti');if(!b)return null;
+ if(S.clientiId!==b.id){S.clientiId=b.id;if(BOOTED)save()}return b.id}
+function creaClienti(){if(!BOOTED){toast('Aspetta che i quaderni siano caricati.');return}if(SCV.abil!==true){toast('Il Quaderno Clienti non è abilitato.');return}if(cliTrova()){toast('Il Quaderno Clienti c\'è già.');return}
+ const nid=rid();NEW.add(nid);LOADED[nid]=true;S.books.push({id:nid,n:'Clienti',c:3,pc:1,p:'righe',fmt:'tablet',tabs:[],start:new Date().toISOString().slice(0,10)});
+ S.clientiId=nid;S.open=S.books.length-1;S.pg[nid]=1;saveNow();view(true);toast('Ecco il Quaderno Clienti: scrivi il nome del cliente in alto, oppure cercalo nella casella.',6000)}
+function cliPagina(n){if(!S.cliPag||typeof S.cliPag!=='object'||Array.isArray(S.cliPag))S.cliPag={};return S.cliPag[B().id+'#'+n]||null}
+function cliLega(n,r){if(!S.cliPag||typeof S.cliPag!=='object'||Array.isArray(S.cliPag))S.cliPag={};const k=B().id+'#'+n;
+ if(r)S.cliPag[k]={id:String(r.id),nome:String(r.nome||'').slice(0,80)};else delete S.cliPag[k];save();cliStrato()}
+const CLI_DOC={carta_identita:'Carta d\'identità',tessera_sanitaria:'Tessera sanitaria',visura_catastale:'Visura catastale',bolletta_luce:'Bolletta della luce',
+ foto_impianto_esistente:'Foto del tetto (prima)',foto_impianto_realizzato:'Foto dell\'impianto fatto',matricola_inverter:'Matricola inverter',matricola_batteria:'Matricola batteria',
+ test_inverter:'Prova dell\'inverter',dico_nuovo:'DiCo',contratto_firmato:'Contratto firmato',iban:'IBAN',planimetria:'Planimetria'};
+const cliEur=v=>v==null||v===''?'':'€ '+Number(v).toLocaleString('it-IT',{minimumFractionDigits:0,maximumFractionDigits:2});
+const cliHttps=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:null;
+async function cliCarica(id,forza){if(!/^[0-9a-f-]{36}$/i.test(String(id)))return;if(CLI.corso[id])return;
+ if(!forza&&CLI.cache[id]&&Date.now()-CLI.cache[id].t<120000)return;
+ CLI.corso[id]=true;cliStrato();
+ try{const r=await api('cliente_scheda',{id,rileggi:!!forza},40000);CLI.abil=true;CLI.cache[id]={t:Date.now(),v:r}}
+ catch(e){if(e&&e.status===403){CLI.abil=false;CLI.cache[id]={t:Date.now(),v:{ok:false,errore:'Il Quaderno Clienti non è abilitato per questo utente'}}}
+  else if(e.message!=='sessione')CLI.cache[id]={t:Date.now()-100000,v:{ok:false,errore:'Scheda non letta: '+e.message}}}
+ finally{delete CLI.corso[id];cliStrato()}}
+async function cliCerca(n,q){q=String(q||'').trim();const k=B().id+'#'+n;CLI.cerca[k]={q,ris:CLI.cerca[k]?CLI.cerca[k].ris:null,corso:true};
+ if(q.length<2){CLI.cerca[k]={q,ris:null};cliStrato();return}
+ try{const r=await api('clienti_cerca',{q},30000);if(CLI.cerca[k]&&CLI.cerca[k].q===q)CLI.cerca[k]={q,ris:Array.isArray(r.risultati)?r.risultati:[]}}
+ catch(e){if(e&&e.status===403)CLI.abil=false;if(CLI.cerca[k]&&CLI.cerca[k].q===q)CLI.cerca[k]={q,ris:[],errore:e&&e.status===403?'Il Quaderno Clienti non è abilitato per questo utente':'Ricerca non riuscita: '+e.message}}
+ cliStrato()}
+/* legge il nome scritto a mano nella fascia alta della pagina (sopra il 16%) */
+async function cliLeggiNome(n){if(CVX.busy){toast('Sto già leggendo la scrittura…');return}if(n!==pn()){toast('Tocca prima la pagina del cliente.');return}
+ const W=book.clientWidth,H=book.clientHeight;const it=page().filter(o=>{if(!cvOk(o))return false;const b=sBoxN(o);return b[1]<H*.16});
+ const U=cvRighe(it);if(!U.length){toast('Scrivi il nome del cliente in alto sulla pagina, poi tocca «Leggi il nome scritto».',5000);return}
+ CVX.busy=true;toast('Leggo il nome…',30000);
+ try{const F=document.createElement('canvas');F.width=Math.round(W*2);F.height=Math.round(H*2);const fx=F.getContext('2d');const img=cvImg(U[0],F,fx,W,H);F.width=0;F.height=0;
+  const r=await api('converti',{righe:[img]},60000);const t=String((Array.isArray(r.testi)?r.testi[0]:'')||'').replace(/[^\p{L}\p{N}' .-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
+  if(!t){toast('Non riesco a leggere il nome: prova a scriverlo più grande, o digitalo.',5000);return}
+  toast('Ho letto «'+t+'»',3000);await cliCerca(n,t)}
+ catch(e){if(e.message!=='sessione')toast('Lettura non riuscita: '+e.message,5000)}
+ finally{CVX.busy=false}}
+function cliSez(tit){const s=scrMk('div','cs','');s.append(scrMk('h4','',tit));return s}
+function cliRiga(p,a,b,cls){const r=scrMk('div','cr'+(cls?' '+cls:''),'');r.append(scrMk('span','',a));if(b!=null&&b!=='')r.append(scrMk('b','',String(b)));p.append(r);return r}
+function cliImg(p,u,alt){const h=cliHttps(u);if(!h)return;const a=scrMk('button','ci','');a.title=alt||'Apri';const im=document.createElement('img');im.src=h;im.alt=alt||'';im.loading='lazy';im.referrerPolicy='no-referrer';a.append(im);a.onclick=e=>{e.stopPropagation();window.open(h,'_blank','noopener')};p.append(a)}
+function cliDisegna(el,n){const tq=B()&&B().id===cliTrova();el.classList.toggle('on',!!tq&&!closed);if(!tq||closed){el.textContent='';return}
+ el.textContent='';const lg=cliPagina(n);const h=scrMk('div','sh','');el.append(h);
+ if(!lg){h.append(scrMk('b','','Cliente'),scrMk('small','','pagina '+n+' · scrivi il nome in alto oppure cercalo'));
+  const box=scrMk('div','cq','');const inp=document.createElement('input');inp.type='search';inp.placeholder='Cognome e nome';inp.setAttribute('aria-label','Cerca il cliente');
+  const k=B().id+'#'+n,st=CLI.cerca[k]||{};inp.value=st.q||'';
+  inp.oninput=()=>{clearTimeout(CLI.tm);const v=inp.value;CLI.tm=setTimeout(()=>cliCerca(n,v),380)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){clearTimeout(CLI.tm);cliCerca(n,inp.value)}e.stopPropagation()};
+  const lb=scrMk('button','cb','✎ Leggi il nome scritto');lb.onclick=e=>{e.stopPropagation();cliLeggiNome(n)};
+  box.append(inp,lb);el.append(box);
+  const L=scrMk('div','cl','');el.append(L);
+  if(st.corso)L.append(scrMk('p','cn','Cerco…'));
+  else if(st.errore)L.append(scrMk('p','cn er',st.errore));
+  else if(Array.isArray(st.ris)){if(!st.ris.length)L.append(scrMk('p','cn','Nessun cliente con questo nome.'));
+   for(const r of st.ris){const b=scrMk('button','co'+(r.stato==='eliminata'||r.vuota?' sp':''),'');b.append(scrMk('b','',r.nome||'(senza nome)'));
+    b.append(scrMk('small','',[r.comune,r.tipo,'pratica del '+r.creata,r.stato==='eliminata'?'eliminata':r.stato==='lavori_conclusi'?'lavori conclusi':'',r.vuota?'vuota':''].filter(Boolean).join(' · ')));
+    b.onclick=e=>{e.stopPropagation();cliLega(n,r);cliCarica(r.id)};L.append(b)}}
+  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#'+el.id))setTimeout(()=>{try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}},0);
+  return}
+ const c=CLI.cache[lg.id],d=c&&c.v,bs=(d&&d.base)||{};
+ h.append(scrMk('b','',bs.cliente||lg.nome));
+ const sub=[bs.impianto||'',bs.indirizzo||''].filter(Boolean).join(' · ');if(sub)h.append(scrMk('small','',sub));
+ const rl=scrMk('button','rl','↻');rl.title='Rileggi';rl.onclick=e=>{e.stopPropagation();cliCarica(lg.id,true)};
+ const ch=scrMk('button','rl cx','×');ch.title='Togli il cliente da questa pagina';ch.onclick=e=>{e.stopPropagation();cliLega(n,null)};h.append(rl,ch);
+ if(!d){el.append(scrMk('p','cn cpad',CLI.corso[lg.id]?'Carico la scheda…':'…'));if(!CLI.corso[lg.id])setTimeout(()=>cliCarica(lg.id),0);return}
+ if(d.ok!==true){el.append(scrMk('p','cn er cpad',d.errore||'Scheda non disponibile'));return}
+ const G=scrMk('div','cg','');el.append(G);
+ /* fase */
+ const F=cliSez('Dove siamo'),tp=bs.tappe||{};
+ if(d.stato==='eliminata')F.append(scrMk('p','cbad r','Pratica eliminata'));else if(d.stato==='lavori_conclusi')F.append(scrMk('p','cbad g','Lavori conclusi'));
+ cliRiga(F,'Contratto inviato',tp.contratto_inviato||'—');cliRiga(F,'Firmato',d.firma||tp.contratto_firmato||'—');
+ cliRiga(F,'Sopralluogo',tp.sopralluogo||'—');cliRiga(F,'Installazione',(tp.installazione||'—')+(tp.installazione_fatta?' ✓':''));cliRiga(F,'Allaccio',tp.allaccio||'—');
+ const t=d.tetto||{};const tt=[];if(t.falde)tt.push(t.falde+(t.falde===1?' falda':' falde'));if(t.inclinazione!=null)tt.push('incl. '+t.inclinazione+'°');if(t.orientamento!=null)tt.push('orient. '+t.orientamento+'°');if(t.kwp)tt.push(String(t.kwp).replace('.',',')+' kWp');
+ cliRiga(F,'Tetto',tt.length?tt.join(' · '):'—');
+ const fo=(d.caricati||[]).filter(x=>/^foto/.test(x.tipo)).reduce((a,x)=>a+x.n,0);cliRiga(F,'Foto caricate',fo?String(fo):'nessuna');
+ if(t.mappa||t.foto){const im=scrMk('div','cims','');cliImg(im,t.foto,'Foto della casa');cliImg(im,t.mappa,'Mappa del tetto');F.append(im)}
+ G.append(F);
+ /* contratto */
+ const K=cliSez('Contratto');
+ if(d.totale)cliRiga(K,'Totale',cliEur(d.totale));
+ for(const v of (d.voci||[]))cliRiga(K,'✓ '+v,'','ck');
+ if(Array.isArray(d.prodotti)&&d.prodotti.length){const im=scrMk('div','cims','');let ni=0;
+  for(const p of d.prodotti){cliRiga(K,(p.qta&&p.qta!==1?p.qta+' × ':'')+p.nome,'','pr');if(p.scheda&&ni<2){cliImg(im,p.scheda,'Scheda tecnica · '+p.nome);ni++}}
+  if(ni)K.append(im)}
+ else if(d.nota_prodotti)K.append(scrMk('p','cn',d.nota_prodotti));
+ if(bs.commerciale)cliRiga(K,'Commerciale',bs.commerciale);
+ G.append(K);
+ /* pagamenti dalla banca */
+ const P=cliSez('Pagamenti (dalla banca)'),pg=bs.pagamenti||{};
+ if(pg.totale_pratica!=null||pg.totale!=null){cliRiga(P,'Totale',cliEur(pg.totale_pratica??pg.totale));cliRiga(P,'Incassato',cliEur(pg.incassato||0));
+  cliRiga(P,'Da incassare',cliEur(pg.da_incassare||0),Number(pg.da_incassare)>0.5?'rr':'gg');
+  for(const x of (pg.bonifici||[]).slice(-6))cliRiga(P,x.data+(x.fattura?' · fatt. '+x.fattura:''),cliEur(x.arrivato??x.lordo),'sm');
+  if(pg.ritenute)cliRiga(P,'Ritenute',cliEur(pg.ritenute),'sm');
+  if(pg.letto_il)P.append(scrMk('p','cn','letto in banca il '+pg.letto_il))}
+ else P.append(scrMk('p','cn','Nessun dato di pagamento.'));
+ G.append(P);
+ /* anagrafica e documenti */
+ const A=cliSez('Anagrafica e documenti');
+ if(bs.telefono)cliRiga(A,'Telefono',bs.telefono);if(bs.email)cliRiga(A,'Email',bs.email);
+ const dv=(bs.documenti&&bs.documenti.voci)||[];for(const x of dv)cliRiga(A,(x.arrivata?'✓ ':'✗ ')+x.etichetta,'',x.arrivata?'ck':'no');
+ const altri=(d.caricati||[]).filter(x=>!/^(carta_identita|tessera_sanitaria|visura_catastale|bolletta_luce)$/.test(x.tipo)).slice(0,7);
+ for(const x of altri)cliRiga(A,(CLI_DOC[x.tipo]||String(x.tipo).replace(/_/g,' '))+(x.n>1?' ('+x.n+')':''),x.ultimo,'sm');
+ G.append(A)}
+function cliStrato(){const el=$('cli');if(!el)return;if(S.open<0||!B()){el.classList.remove('on');el.textContent='';const e2=$('cli2');if(e2){e2.classList.remove('on');e2.textContent=''}return}
+ const att=document.activeElement,foc=att&&att.closest&&att.closest('.cli')?att.closest('.cli').id:null;
+ cliDisegna(el,pn());const e2=$('cli2');if(!e2)return;const m=+($('otherW')&&$('otherW').dataset.n);
+ if(S.two&&!closed&&m>=1)cliDisegna(e2,m);else{e2.classList.remove('on');e2.textContent=''}
+ if(foc){const i=$(foc)&&$(foc).querySelector('input');if(i)try{i.focus()}catch(_){}}}
+
 function scrTrova(){const id=S.scrivaniaId;if(id&&S.books.some(b=>b.id===id))return id;
  const b=S.books.find(b=>String(b.n||'').replace(/\s+/g,'').toLowerCase()==='scrivania');if(!b)return null;
  if(S.scrivaniaId!==b.id){S.scrivaniaId=b.id;if(BOOTED)save()}return b.id}
@@ -1775,6 +1908,8 @@ function scrStrato(){const el=$('scr');if(!el)return;scrArchivia();let tb=false;
 const CVX={busy:false};
 const cvOk=o=>!!(o&&o.p&&!o.clr&&!['gomma','sfum','hl'].includes(o.k));
 /* raggruppa i tratti per riga; un tratto molto più alto della scrittura (freccia, schizzo) resta fuori e non si nasconde */
+function cvPasso(){let p='';try{p=paperOf(B(),pn())}catch(_){}const M={righe:[56,26],'righe-s':[46,20],'righe-l':[66,34],legale:[84,26],cornell:[86,26],riunione:[160,24],todo:[96,26],diario:[96,26]};
+ const m=M[p];const g=m?m[1]:26;return {y0:m?m[0]:null,g,f:Math.max(16,Math.round(g*.82))}}
 function cvRighe(items){const st=items.filter(cvOk).map(o=>({o,b:sBoxN(o)}));if(!st.length)return [];
  const hs=st.map(x=>x.b[3]-x.b[1]).sort((a,b)=>a-b),med=Math.max(12,hs[Math.floor(hs.length/2)]);
  const U=[];for(const x of st.filter(x=>x.b[3]-x.b[1]<=med*3).sort((a,b)=>a.b[1]-b.b[1])){const h=x.b[3]-x.b[1];const u=U.find(u=>Math.min(u.b[3],x.b[3])-Math.max(u.b[1],x.b[1])>Math.min(h,u.b[3]-u.b[1])*.35);
@@ -1784,7 +1919,7 @@ function cvRighe(items){const st=items.filter(cvOk).map(o=>({o,b:sBoxN(o)}));if(
 function cvImg(u,F,fx,W,H){const pad=6,x0=Math.max(0,u.b[0]-pad),y0=Math.max(0,u.b[1]-pad),x1=Math.min(W,u.b[2]+pad),y1=Math.min(H,u.b[3]+pad);
  fx.setTransform(1,0,0,1,0,0);fx.globalAlpha=1;fx.globalCompositeOperation='source-over';fx.fillStyle='#fff';fx.fillRect(0,0,F.width,F.height);fx.setTransform(2,0,0,2,0,0);
  for(const o of u.it){try{compose(fx,o,W,H)}catch(e){}}
- const k=Math.min(1,180/Math.max(1,(y1-y0)*2)),c=document.createElement('canvas');c.width=Math.max(1,Math.round((x1-x0)*2*k));c.height=Math.max(1,Math.round((y1-y0)*2*k));
+ const k=Math.min(1,300/Math.max(1,(y1-y0)*2)),c=document.createElement('canvas');c.width=Math.max(1,Math.round((x1-x0)*2*k));c.height=Math.max(1,Math.round((y1-y0)*2*k));
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(F,x0*2,y0*2,(x1-x0)*2,(y1-y0)*2,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
 async function cvConverti(items){if(CVX.busy){toast('Sto già leggendo la scrittura…');return}if(S.open<0||!B()){toast('Apri un quaderno.');return}
  const U=cvRighe(items||[]);if(!U.length){toast('Non trovo scrittura a mano da convertire qui.');return}
@@ -1798,9 +1933,12 @@ async function cvConverti(items){if(CVX.busy){toast('Sto già leggendo la scritt
   const pg=ST[k0]||[],V=cviSet(pg);let n=0,salt=0;
   U.forEach((u,i)=>{const t=String(testi[i]||'').replace(/\s+/g,' ').trim().slice(0,500);if(!t)return;
    const it=ids[i].map(id=>pg.find(o=>o&&o.id===id&&o.p&&!o.clr));if(it.some(o=>!o||nascosto(o,V))){salt++;return}
-   const id=rid().slice(0,13),h=u.b[3]-u.b[1],f=Math.max(14,Math.min(90,Math.round(h*.9))),col=(it.find(o=>typeof o.c==='string'&&/^#[0-9a-f]{3,8}$/i.test(o.c))||{}).c||'#1f1b16';
+   const id=rid().slice(0,13),h=u.b[3]-u.b[1],col=(it.find(o=>typeof o.c==='string'&&/^#[0-9a-f]{3,8}$/i.test(o.c))||{}).c||'#1f1b16';
+   /* v1.58 (Sante 10/12): carattere medio fisso, appoggiato sulla riga della carta; se non ci sta va a capo sulla riga sotto */
+   const R=cvPasso(),f=R.f,yb=R.y0!=null?R.y0+R.g*Math.max(0,Math.round((u.b[3]-R.y0)/R.g)):u.b[3]-h*.2;
+   const tt=t.charAt(0).toLocaleUpperCase('it-IT')+t.slice(1);let tw=tt;try{ctx.save();ctx.font=f+'px Caveat, cursive';tw=wrapText(ctx,tt,Math.max(120,W-u.b[0]-28)).join('\n');ctx.restore()}catch(_){}
    for(const o of it)o.cv=id;
-   pg.push({t,x:u.b[0]/W,y:Math.min(.99,(u.b[3]-h*.2)/H),c:col,f,rw:Math.round(W),cvi:id,cvn:ids[i]});n++});
+   pg.push({t:tw,x:u.b[0]/W,y:Math.min(.99,(yb-3)/H),c:col,f,lh:R.g,rw:Math.round(W),cvi:id,cvn:ids[i]});n++});
   if(n){if(!ST[k0])ST[k0]=pg;try{DIRTY.add(k0)}catch(_){}}
   if(S.open>=0&&B()&&pkey(pn())===k0){redo=[];SEL=[];selDraw()}EPOCH++;save();if(S.open>=0)draw();
   toast(n?(n===1?'1 riga convertita':n+' righe convertite')+(salt?' · '+salt+' saltate perché cambiate nel frattempo':'')+' · «Torna alla scrittura» la riporta com’era':salt?'La scrittura è cambiata nel frattempo: riprova.':'Non sono riuscito a leggere la scrittura.',5000)}
