@@ -570,7 +570,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.63 · 10/12/2026';
+const VERSIONE='1.64 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -1028,7 +1028,9 @@ function live(){const W=book.clientWidth,H=book.clientHeight;lctx.clearRect(0,0,
 const SND={matita:{f:1900,q:.5,g:.055,cr:.9,vib:62,t:'bandpass'},colore:{f:1700,q:.5,g:.05,cr:.8,vib:55,t:'bandpass'},pastello:{f:2300,q:.7,g:.22,cr:.6,t:'bandpass'},carbone:{f:1500,q:.6,g:.3,cr:.8,t:'bandpass'},sfera:{f:1900,q:.8,g:.13,cr:.04,t:'lowpass'},roller:{f:1300,q:.7,g:.11,cr:0,t:'lowpass'},feltro:{f:1000,q:.7,g:.12,cr:0,t:'lowpass'},stilo:{f:3200,q:.9,g:.1,cr:.35,t:'bandpass'},fine:{f:1800,q:.7,g:.1,cr:0,t:'lowpass'},marker:{f:900,q:1.6,g:.09,cr:0,t:'bandpass'},acq:{f:600,q:.6,g:.06,cr:0,t:'lowpass'},hl:{f:800,q:.7,g:.07,cr:0,t:'lowpass'},gomma:{f:800,q:.5,g:.3,cr:.2,t:'bandpass'}};
 let AC=null,src=null,flt=null,gn=null,lastP=null;const BUF={};
 function mkBuf(cr,vib){const sr=AC.sampleRate,n=sr*2,b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);let l=0,l2=0,env=0,ph=0,f=vib?1:0,env2=1;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.03*w)/1.03;l2=l2*.9+w*.1;if(cr&&Math.random()<cr*.004)env=1;env*=.993;let v=cr?w*(.3+env*1.7)+l*2.4:l2*1.6+l*2.2;if(f){ph-=1;if(ph<=0){ph=sr/(vib*(.5+Math.random()));f=.78+Math.random()*.22}env2+=(f-env2)*.004;v*=env2}d[i]=v}return b}
-function ensureAC(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(!gn){flt=AC.createBiquadFilter();const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;gn=AC.createGain();gn.gain.value=0;flt.connect(hp).connect(gn).connect(AC.destination)}}
+/* v1.64 (Sante 10/12): i suoni del quaderno si mescolano alla musica (Apple Music non si ferma) */
+function audioMisto(){try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient'}catch(e){}}audioMisto();
+function ensureAC(){audioMisto();if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(!gn){flt=AC.createBiquadFilter();const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;gn=AC.createGain();gn.gain.value=0;flt.connect(hp).connect(gn).connect(AC.destination)}}
 function audioOn(tool){if(!S.snd||!SND[tool])return;try{ensureAC();try{gn.gain.cancelScheduledValues(AC.currentTime);gn.gain.setValueAtTime(0,AC.currentTime)}catch(e){}
  AC.resume();const p=SND[tool];if(!BUF[tool]){if(!audioOn.prep){audioOn.prep=1;const ks=Object.keys(SND);const step=()=>{const k=ks.find(x=>!BUF[x]);if(!k)return;BUF[k]=mkBuf(SND[k].cr,SND[k].vib);setTimeout(step,60)};setTimeout(step,0)}return}if(src){try{src.stop()}catch(e){}}src=AC.createBufferSource();src.buffer=BUF[tool];src.loop=true;src.playbackRate.value=.9+Math.random()*.2;src.connect(flt);src.start(0,Math.random()*1.5);flt.type=p.t;flt.frequency.value=p.f;flt.Q.value=p.q}catch(e){}}
 function audioMove(x,y,tool,pr){if(!gn||!S.snd||!SND[tool])return;const t=performance.now();if(lastP){const v=Math.hypot(x-lastP[0],y-lastP[1])/Math.max(8,t-lastP[2]);const p=SND[tool];const press=tool==='gomma'||tool==='matita'||tool==='carbone'?(.5+pr):1;const gv=v<.03?0:p.g*press*Math.min(1,.25+(v-.03)*1.4);gn.gain.setTargetAtTime(gv,AC.currentTime,gv?.025:.05);clearTimeout(audioMove.t);audioMove.t=setTimeout(()=>{if(gn&&AC)gn.gain.setTargetAtTime(0,AC.currentTime,.06)},110);flt.frequency.setTargetAtTime(p.f*(.8+Math.min(.5,v*.25)),AC.currentTime,.03);if(src)src.playbackRate.setTargetAtTime(.8+Math.min(.6,v*.3),AC.currentTime,.05)}lastP=[x,y,t]}
