@@ -297,6 +297,7 @@ body.solo-phone.astvia #pquick{display:none!important}
 .pcmd .tg[aria-pressed=false] svg{opacity:.4}.pcmd .tg[aria-pressed=false]::before{content:'';position:absolute;top:13px;left:50%;width:30px;height:2px;margin-left:-15px;background:#cfc9bf;transform:rotate(-35deg);opacity:.7}
 .pcmd .tg small{font-size:9.5px;opacity:.75}.pcmd .tg[aria-pressed=true] small{color:#7fd6a0;opacity:1}
 /* Elimina il quaderno: in fondo, largo e distinto */
+.tabk.auto{width:42px;height:30px;padding:0 3px 0 6px;white-space:nowrap;overflow:hidden;font-size:8px;font-weight:600;letter-spacing:-.1px;border-radius:0 6px 6px 0}.tabk.auto.cur{width:47px}
 .pcmd .tg{grid-column:1 / span 2}.pcmd .tg+.tg{grid-column:3 / span 2}
 .pcmd .del{grid-column:span 4;flex-direction:row;min-height:46px;background:#4a201b;color:#ffd9d2}.pcmd .del small{font-size:10.5px;opacity:.8;margin-left:6px}.pcmd .del[data-c="1"]{background:#8e2a20;color:#fff}
 #menu .mpie{line-height:1.9}#menu .chip{background:#efe7da;color:#5d5348}#menu .chip.ok{background:#2e6b4f;color:#fff}
@@ -523,7 +524,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.54 · 10/12/2026';
+const VERSIONE='1.56 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -684,7 +685,7 @@ function openCover(){removeCover();closed=false;$('open').classList.remove('chiu
 function closeCover(){closed=true;$('open').classList.add('chiuso');layout();requestAnimationFrame(size);removeCover();const d=coverEl();d.onclick=()=>openCover();$('wrap').append(d);flipSound(1.3);
  d.animate([{transform:'perspective(2400px) rotateY(-180deg)',opacity:0},{transform:'perspective(2400px) rotateY(-150deg)',opacity:1,offset:.15},{transform:'perspective(2400px) rotateY(0)'}],{duration:1100,easing:'cubic-bezier(.4,0,.2,1)'})}
 function layout(){const b=B();if(!b)return;const a=fmtOf(b);const two=!!S.two&&!closed;const dk=document.querySelector('.desk'),cs=getComputedStyle(dk);const aw=dk.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=dk.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
- let pw=Math.min(S.two?aw/2:aw,ah*a);if(!(pw>50))pw=Math.max(200,Math.min(window.innerWidth-140,(window.innerHeight-190)*a));const ph=pw/a;for(const el of [$('wrap'),$('otherW')]){el.style.width=pw+'px';el.style.height=ph+'px';el.style.aspectRatio='auto'}$('spread').style.height=ph+'px';$('spread').classList.toggle('two',two);$('spreadBtn').setAttribute('aria-pressed',two);
+ const awT=aw-2*Math.min(60,Math.max(0,aw*.08));let pw=Math.min(S.two?awT/2:awT,ah*a);/* v1.56: margine per le linguette (Sante 10/12) */if(!(pw>50))pw=Math.max(200,Math.min(window.innerWidth-140,(window.innerHeight-190)*a));const ph=pw/a;for(const el of [$('wrap'),$('otherW')]){el.style.width=pw+'px';el.style.height=ph+'px';el.style.aspectRatio='auto'}$('spread').style.height=ph+'px';$('spread').classList.toggle('two',two);$('spreadBtn').setAttribute('aria-pressed',two);
  const n=pn(),left=n%2===0;$('wrap').classList.toggle('left',two&&left);$('otherW').classList.toggle('right',two&&left);
  if(two){const m=left?n+1:n-1;$('otherW').style.display='';$('otherW').dataset.n=m;$('opg').textContent=m>=1?'pagina '+m:''}}
 function endpaper(x,W,H){const b=B();x.fillStyle=PCOL[b.pc===5?5:1][1];x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(grain(),'repeat');x.fillRect(0,0,W,H);x.fillStyle=b.pc===5?'#bbb':'#8a7c68';x.font='600 11px Inter, sans-serif';x.fillText('QUESTO QUADERNO APPARTIENE A',W*.14,H*.3);x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(W*.14,H*.3+34);x.lineTo(W*.86,H*.3+34);x.stroke();x.font='700 26px Caveat, cursive';x.fillText(UTENTE||'',W*.14,H*.3+28);x.font='600 30px Newsreader, serif';x.fillText(b.n,W*.14,H*.18);x.font='500 10px Inter, sans-serif';x.fillText('Next · Move Energy',W*.14,H*.92)}
@@ -1158,7 +1159,7 @@ const TABC=['#b8452f','#e8762b','#f2d64b','#4f9a5b','#2f6fd1','#8a6fd1'];
 function tabIdx(pg){try{if(S.open>=0&&B()&&B().id===scrTrova()&&SCV.abil!==false){if(pg<SCR_S0)return 0;if(pg<SCR_G0)return 1+Math.floor((pg-SCR_S0)/SCR_BL);return 1+SCR_SEZ.length+Math.floor((pg-SCR_G0)/2)}}catch(_){}return S.two&&!closed?Math.floor(pg/2):pg}
 function tabProf(b,pg){const n=tabIdx(pn()),q=tabIdx(pg);if(q===n){b.style.zIndex='40';return}const dopo=q>n,d=Math.min(6,Math.abs(q-n));
  b.style.zIndex=String((dopo?32:20)-d);b.style.transform='translateX(-'+((dopo?2:7)+d*(dopo?1.6:1.2)).toFixed(1)+'px)';b.style.filter='brightness('+(1-(dopo?.035:.07)*d).toFixed(3)+')';b.classList.add('sotto')}
-function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk'+(tabIdx(tb.pg)===tabIdx(pn())?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;tabProf(b,tb.pg);b.style.top=`calc(${tb.y*100}% - 20px)`;b.textContent=tb.l||'p.'+tb.pg;b.title=(tb.l||'Segnapagina')+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
+function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk'+(tb.auto?' auto':'')+(tabIdx(tb.pg)===tabIdx(pn())?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;tabProf(b,tb.pg);b.style.top=`calc(${tb.y*100}% - 20px)`;b.textContent=tb.l||'p.'+tb.pg;b.title=(tb.auto&&SCR_TIT[tb.auto]?SCR_TIT[tb.auto]:(tb.l||'Segnapagina'))+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
  let lp=null,dg=null;b.style.touchAction='none';b.onpointermove=e=>{if(!dg||tb.auto)return;const dy=e.clientY-dg.y0;if(Math.abs(dy)>6){dg.moved=true;clearTimeout(lp);lp=null;const r=$('wrap').getBoundingClientRect();tb.y=Math.max(.04,Math.min(.96,dg.ty+dy/r.height));b.style.top=`calc(${tb.y*100}% - 20px)`}};
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';if(tb.auto){toast('Segnalibro della Scrivania: si aggiorna da solo, non si rinomina né si toglie');return}editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
  b.onpointerup=()=>{const m=dg&&dg.moved;dg=null;if(m){save();return}if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;if(tabIdx(tb.pg)!==tabIdx(pn()))flip(tb.pg>pn()?1:-1,tb.pg)};el.append(b)});el.style.display=closed?'none':'block';
@@ -1632,7 +1633,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SCV.vis)s
    sezione ha una coppia di pagine; se non basta, multipli di coppie. Per non spostare mai la scrittura a mano, ogni
    sezione ha un blocco fisso di 20 pagine (10 coppie): si usano solo le coppie che servono, le altre si saltano sfogliando.
    Dopo le sezioni, lo storico: una coppia per ogni giorno passato. Lo strato non si salva mai nella pagina. */
-const SCR_W=[['bon','Boni­fici'],['rim','Rim­borsi'],['rcn','Ricon­cilia­zioni'],['ofo','Offer­te'],['sdi','SDI'],['ord','Ordi­ni'],['avi','Ana­lisi'],['vin','Rela­zio­ni'],['stu','Stu­dio'],['mer','Mer­ce'],['fot','Foto']];
+const SCR_W=[['bon','Bonif.'],['rim','Rimb.'],['rcn','Riconc.'],['ofo','Offerte'],['sdi','SDI'],['ord','Ordini'],['avi','Analisi'],['vin','Relaz.'],['stu','Studio'],['mer','Merce'],['fot','Foto']];
 const SCR_TIT={bon:'Bonifici da fare',rim:'Rimborsi spese',rcn:'Riconciliazioni da fare',ofo:'Offerte dei fornitori',sdi:'Fatture allo SDI',ord:'Ordini dei clienti da generare',avi:'Analisi vincoli da inviare',vin:'Relazione vincoli da mandare',stu:'Pratiche da assegnare allo studio',mer:'Avviso merce pronta',fot:'Foto e documenti richiesti'};
 const SCR_U={r:'#b8452f',g:'#d97706',v:'#2e6b4f',b:'#6a3d8f'};
 const SCR_MX={righe:52,'righe-s':44,'righe-l':56};/* dove la carta disegna la riga rossa */
@@ -1674,7 +1675,7 @@ function scrProssima(dir){try{if(S.open<0||!B()||B().id!==scrTrova()||SCV.abil==
  if(dir>0){const u=U.find(u=>u>R);return u||null}const p=U.filter(u=>u<L);return p.length?p[p.length-1]:null}catch(e){return null}}
 /* un segnapagina per sezione (marcati auto), sempre a destra; «Oggi» subito dopo «Da fare» nella colonna, ma va a pagina 1 */
 function scrSegnalibri(){const b=B();if(!b||SCV.abil!==true||b.id!==scrTrova())return false;if(!Array.isArray(b.tabs))b.tabs=[];
- const want=[['att',SCR_S0,'Da fare'],['oggi',1,'Oggi'],...SCR_W.map(([w,l],i)=>[w,scrSezPg(i+1),l])];let cambio=false;
+ const want=[['oggi',1,'Oggi'],['att',SCR_S0,'Da fare'],...SCR_W.map(([w,l],i)=>[w,scrSezPg(i+1),l])];let cambio=false;
  want.forEach(([k,pg,l],i)=>{const y=Math.round((.04+i*(.92/(want.length-1)))*1000)/1000;const t=b.tabs.find(x=>x&&x.auto===k);
   const c=SCR_TC[k]||'#5d5348';if(!t){b.tabs.push({pg,y,c,l,auto:k});cambio=true}else{if(t.pg!==pg){t.pg=pg;cambio=true}if(t.l!==l){t.l=l;cambio=true}if(t.y!==y){t.y=y;cambio=true}if(t.c!==c){t.c=c;cambio=true}}});
  if(cambio)save();return cambio}
