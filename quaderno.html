@@ -570,7 +570,7 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.62 · 10/12/2026';
+const VERSIONE='1.63 · 10/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -1853,7 +1853,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SCV.vis)s
    sezione ha un blocco fisso di 20 pagine (10 coppie): si usano solo le coppie che servono, le altre si saltano sfogliando.
    Dopo le sezioni, lo storico: una coppia per ogni giorno passato. Lo strato non si salva mai nella pagina. */
 const SCR_W=[['ban','Banca'],['bon','Bonif.'],['sdi','SDI'],['rim','Rimb.'],['ofo','Offerte'],['ord','Ordini'],['avi','Analisi'],['vin','Relaz.'],['stu','Studio'],['mer','Merce'],['rcn','Riconc.'],['fot','Foto']];
-const SCR_TIT={ban:'Banca · saldo e movimenti',bon:'Bonifici da fare',rim:'Rimborsi spese',rcn:'Riconciliazioni da fare',ofo:'Offerte dei fornitori',sdi:'Fatture allo SDI',ord:'Ordini dei clienti da generare',avi:'Analisi vincoli da inviare',vin:'Relazione vincoli da mandare',stu:'Pratiche da assegnare allo studio',mer:'Avviso merce pronta',fot:'Foto e documenti richiesti'};
+const SCR_TIT={ban:'Banca',bon:'Bonifici da fare',rim:'Rimborsi spese',rcn:'Riconciliazioni da fare',ofo:'Offerte dei fornitori',sdi:'Fatture allo SDI',ord:'Ordini dei clienti da generare',avi:'Analisi vincoli da inviare',vin:'Relazione vincoli da mandare',stu:'Pratiche da assegnare allo studio',mer:'Avviso merce pronta',fot:'Foto e documenti richiesti'};
 const SCR_U={r:'#b8452f',g:'#d97706',v:'#2e6b4f',b:'#6a3d8f'};
 const SCR_MX={righe:52,'righe-s':44,'righe-l':56};/* dove la carta disegna la riga rossa */
 const SCR_TC={att:'#2d2620',oggi:'#f6f1e6',ban:'#dde3e6',bon:'#e8cfc4',sdi:'#ecd8cf',rim:'#efdccb',ofo:'#d9e2ec',ord:'#d8e4d3',avi:'#d6e5e2',vin:'#e2dbcd',stu:'#e8d8de',mer:'#dfe3cc',rcn:'#e2dcea',fot:'#dcd8d2'};const SCR_TF={att:'#f3ede2',oggi:'#2d2620',ban:'#34474f',bon:'#7a3d2a',sdi:'#7a3d2a',rim:'#7a4a24',ofo:'#2f4a66',ord:'#35573a',avi:'#285a52',vin:'#5a4a30',stu:'#6a3a4c',mer:'#4c5a24',rcn:'#4a3d6a',fot:'#4a443c'};/* v1.57: tinte tenui A1 (Sante 10/12) */
@@ -1941,7 +1941,9 @@ function scrParti(tq){
     const top=riga('',r.saldo_al?'Saldo attuale · all’ultimo movimento del '+r.saldo_al:'Saldo attuale','','',String(r.saldo||'—'),'bs'+(r.saldo_neg?' neg':''));rows.push(top);
     for(const x of R){const row=riga(String(x.data||''),String(x.desc||''),String(x.entrata||''),String(x.uscita||''),String(x.saldo||''),x.neg?'neg':'');row.title=String(x.desc||'');rows.push(row)}
     if(!R.length)rows.push(riga('','Nessun movimento negli ultimi 60 giorni.','','','','pd'));if(r.piede){const p=riga('',String(r.piede),'','','','pd');p.title=String(r.piede);rows.push(p)}
-    return{titolo:SCR_TIT[tq.w]||'Banca',stato:d.t?'aggiornata alle '+scrOra(d.t):'la leggo…',err:d.err,nu,rows,dove:'in banca'}}
+    /* v1.63 (Sante 10/12): niente riquadro dei numeri sopra il registro (spingeva le righe fuori dalla carta); entrate e uscite dei 60 giorni accanto al titolo */
+    const tn=(Array.isArray(r.numeri)?r.numeri:[]).filter(x=>!/^saldo/i.test(String(x.et||''))).map(x=>String(x.et||'')+' '+String(x.val||'')).join(' · ');
+    return{titolo:SCR_TIT[tq.w]||'Banca',stato:(tn?tn+' · ':'')+(d.t?'aggiornata alle '+scrOra(d.t):'la leggo…'),err:d.err,nu:null,rows,dove:'in banca'}}
    for(const x of R){const row=scrMk('div','r w'+(x.fatta===true?' fatta':''));
     /* v1.54 (Sante): il cerchio, col bordo del colore della riga, si spunta e vale come «Fatto» nell'Area di lavoro */
     /* Analisi vincoli e SDI si chiudono solo inviando dal portale: lì resta il pallino */
