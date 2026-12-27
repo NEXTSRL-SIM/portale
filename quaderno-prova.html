@@ -436,6 +436,10 @@ html,body{overscroll-behavior:none}
 .msg .mf{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;white-space:normal}.msg .mf span{font:500 11px Inter,sans-serif;color:#a99c8c;background:#2f2b27;border-radius:8px;padding:2px 6px}.msg .mf a{font:500 11px Inter,sans-serif;color:#9fc0ff;text-decoration:underline}
 .msg.nota{background:none;color:#8a7c68;font-size:12px;padding:2px 4px}
 .ask #qGo{border:0;border-radius:12px;background:#b8452f;color:#fff;font:600 13px Inter,sans-serif;padding:0 14px;min-height:42px}.ask #qGo:disabled{opacity:.5}
+/* v1.74: copertina-immagine dei quaderni-libro, sopra la pelle (che resta sotto come riserva) */
+.cv>.cvimg,.coverC>.cvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;-webkit-user-select:none;user-select:none}
+.cv.img .lab,.coverC.img .lab,.cv.img .band,.coverC.img .band{display:none}.cv.img::after,.coverC.img::after{display:none}
+.cv.img{box-shadow:0 10px 18px -8px #0007}.coverC.img{box-shadow:0 10px 30px #0006}.coverC.img .tap{z-index:1;left:50%;right:auto;bottom:2.2%;transform:translateX(-50%);background:#0009;color:#fff;border-radius:14px;padding:4px 12px;font-size:12px;white-space:nowrap}/* sulla copertina del libro il «Tocca per aprire» va in una pillola in fondo, senza coprire il testo */
 /* v1.73: linguette dei segnapagina con la scritta in verticale */
 .tabs .tabk.v{left:0;right:auto;width:var(--tw,28px)!important;height:auto!important;min-height:44px;padding:9px 0!important;border-radius:0 8px 8px 0!important;display:flex;align-items:center;justify-content:center;overflow:visible;white-space:nowrap;font:600 var(--tf,12px)/1 Inter,sans-serif!important;letter-spacing:.03em;text-align:center;transition:width .15s}
 .tabs .tabk.v span{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap;display:block}
@@ -619,7 +623,10 @@ var UTENTE='';
      nel Menu (sul telefono anche dal tasto ☰), da libri/<libro>/indice.json se c'è, altrimenti dai segnapagina.
    iPad e la coppia iPad+iPhone collegati si comportano come nella 1.72. Con il solo Mac aperto il telefono non gli fa più da astuccio da solo
    (resta in attesa e poi diventa quaderno); il telefono-quaderno ignora i comandi destinati all'iPad. */
-const VERSIONE='1.73 · 27/12/2026';
+/* v1.74 (27/12/2026): i quaderni-libro (carte 'libro:<libro>/<pagina>') hanno come copertina l'immagine del libro
+   (libri/<libro>/copertina.jpg, sullo scaffale mini/copertina.jpg) invece della pelle colorata, senza etichetta sopra.
+   Se l'immagine non arriva resta la pelle di prima. I quaderni normali non cambiano. */
+const VERSIONE='1.74 · 27/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -750,8 +757,14 @@ $('menuG').innerHTML=cmdHtml(false);
 
 /* --- libreria --- */
 function escH(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+/* v1.74: indirizzo della copertina di un quaderno-libro (null per i quaderni normali) */
+function copLibro(b,mini){try{for(const k of Object.keys((b&&b.pp)||{})){const m=LIBRO_RE.exec(b.pp[k]);if(m)return LIBRO_URL+m[1]+'/'+(mini?'mini/':'')+'copertina.jpg'}}catch(e){}return null}
+/* mette l'immagine sopra la pelle: solo quando è caricata toglie l'etichetta; se non si carica non resta niente */
+function copMetti(el,url){if(!el||!url)return;const im=new Image();im.className='cvimg';im.alt='';im.decoding='async';im.draggable=false;
+ im.onload=()=>{if(!el.isConnected)return;el.append(im);el.classList.add('img')};im.onerror=()=>{im.remove();el.classList.remove('img')};im.src=url}
 function shelf(){const z=S.shelfZ||210;$('shelf').style.setProperty('--cw',z+'px');document.querySelectorAll('#shz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z));$('shelf').innerHTML=S.books.map((b,i)=>{const c=COVERS[b.c]||COVERS[0];const n=Object.keys(ST).filter(k=>k.startsWith(b.id+'#')&&ST[k].length).length;const fb=PAPERS.find(p=>p[0]===b.p)||['','—'];return `<div class="cvw"><button class="cmore" data-m="${i}" aria-label="Opzioni del quaderno ${escH(b.n)}">⋯</button><button class="cover" data-i="${i}"><div class="cv${b.c===1||b.c===3?' light':''}" style="background-color:${c[1]};aspect-ratio:${fmtOf(b)}"><div class="lab"></div><div class="band"></div></div><span class="cvname">${escH(b.n)}</span><div class="meta">${(PCOL[b.pc]||PCOL[1])[0]} · ${fb[1]} · ${n} pag.</div></button></div>`}).join('')+`<button class="cover new" id="newB"><div class="cv"><span class="plus">+</span></div><span class="cvname">Nuovo quaderno</span><div class="meta">&nbsp;</div></button>`+(!SCV||SCV.abil!==true||scrTrova()?'':`<button class="cover new" id="scrNew"><div class="cv"><span class="plus">✓</span></div><span class="cvname">Crea il quaderno Scrivania</span><div class="meta">le attività del portale sulla prima pagina</div></button>`)+(!SCV||SCV.abil!==true||cliTrova()?'':`<button class="cover new" id="cliNew"><div class="cv"><span class="plus">☺</span></div><span class="cvname">Crea il Quaderno Clienti</span><div class="meta">una pagina per cliente</div></button>`);if(SCV&&SCV.abil===null)setTimeout(scrProva,0);
- document.querySelectorAll('#shelf .lab').forEach((l,i)=>l.textContent=S.books[i].n)}
+ document.querySelectorAll('#shelf .lab').forEach((l,i)=>l.textContent=S.books[i].n);
+ document.querySelectorAll('#shelf .cover[data-i] .cv').forEach(cv=>{const b=S.books[+cv.closest('.cover').dataset.i];copMetti(cv,copLibro(b,(cv.clientWidth||200)*(devicePixelRatio||1)<=360))})/* v1.74: miniatura se la copertina è piccola, altrimenti l'immagine intera (nitida sul telefono) */}
 $('shz').onclick=e=>{const b=e.target.closest('[data-z]');if(b){S.shelfZ=+b.dataset.z;save();shelf()}};
 $('shelf').onclick=async e=>{const m=e.target.closest('[data-m]');if(m){libOpts(+m.dataset.m);return}const b=e.target.closest('.cover');if(!b)return;if(b.id==='newB')return openNew();if(b.id==='scrNew')return creaScrivania();if(b.id==='cliNew')return creaClienti();const i=+b.dataset.i;if(!S.books[i]){toast('Quaderno non trovato: premi Aggiorna');return}toast('Apro «'+S.books[i].n+'»…');try{await Promise.race([loadPages(S.books[i].id),sleep(20000).then(()=>{throw new Error('il server non risponde, riprova')})])}catch(x){if(String(x.message)!=='sessione')toast('Non riesco ad aprire il quaderno: '+x.message+(x.codice==='sparito'?' (non è salvato sul server)':''));return}S.open=i;S.pg[B().id]=(B().id===scrTrova())?1:(S.pg[B().id]||1);view(true)}/* v1.57: la Scrivania si apre su Oggi */;
 let nb={c:0,pc:1,p:'puntini',fmt:'tablet'};
@@ -774,7 +787,7 @@ function scrSingola(){try{if(S.twoDopo){S.two=true;S.twoDopo=false;if(BOOTED)sav
 function view(anim){scrSingola();const o=S.open>=0;$('lib').style.display=o?'none':'block';$('open').classList.toggle('on',o);if(!o){shelf();return}
  $('ttl').textContent=B().n;$('backc').style.backgroundColor=COVERS[B().c][1];$('pg').style.color=B().pc===5?'#ddd':'#5d5348';bar();ruler();tabs();requestAnimationFrame(()=>{size();if(anim)openCover()})}
 $('back').onclick=()=>{saveNow();S.open=-1;closed=false;$('open').classList.remove('chiuso');removeCover();view()};$('libX').onclick=()=>$('back').click();
-function coverEl(){const c=COVERS[B().c],d=document.createElement('div');d.className='coverC'+(B().c===1||B().c===3?' light':'');d.style.backgroundColor=c[1];d.innerHTML=`<div class="lab"></div><div class="band"></div><div class="tap">Tocca per aprire</div>`;d.querySelector('.lab').textContent=B().n;return d}
+function coverEl(){const c=COVERS[B().c],d=document.createElement('div');d.className='coverC'+(B().c===1||B().c===3?' light':'');d.style.backgroundColor=c[1];d.innerHTML=`<div class="lab"></div><div class="band"></div><div class="tap">Tocca per aprire</div>`;d.querySelector('.lab').textContent=B().n;copMetti(d,copLibro(B(),false));/* v1.74 */return d}
 function removeCover(){document.querySelectorAll('.coverC').forEach(x=>x.remove())}
 function openCover(){removeCover();closed=false;$('open').classList.remove('chiuso');layout();requestAnimationFrame(size);const d=coverEl();d.querySelector('.tap').remove();$('wrap').append(d);flipSound(1.3);
  if(S.two&&$('otherW'))$('otherW').animate([{opacity:0},{opacity:0,offset:.62},{opacity:1}],{duration:1400});d.animate([{transform:'perspective(2400px) rotateY(0)'},{transform:'perspective(2400px) rotateY(0)',offset:.25},{transform:'perspective(2400px) rotateY(-165deg)',opacity:1},{transform:'perspective(2400px) rotateY(-180deg)',opacity:0}],{duration:1400,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>d.remove()}
