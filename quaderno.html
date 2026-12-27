@@ -436,10 +436,50 @@ html,body{overscroll-behavior:none}
 .msg .mf{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;white-space:normal}.msg .mf span{font:500 11px Inter,sans-serif;color:#a99c8c;background:#2f2b27;border-radius:8px;padding:2px 6px}.msg .mf a{font:500 11px Inter,sans-serif;color:#9fc0ff;text-decoration:underline}
 .msg.nota{background:none;color:#8a7c68;font-size:12px;padding:2px 4px}
 .ask #qGo{border:0;border-radius:12px;background:#b8452f;color:#fff;font:600 13px Inter,sans-serif;padding:0 14px;min-height:42px}.ask #qGo:disabled{opacity:.5}
+/* v1.76: video dei concetti */
+.vidc{position:absolute;z-index:5;top:5.2%;left:75.6%;width:21.4%;padding:0;border:0;border-radius:10px;background:#1d2733;color:#fff;box-shadow:0 4px 12px #0004;overflow:hidden;cursor:pointer;text-align:left;font-size:var(--vf,12px);display:flex;flex-direction:column}
+.vidc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2b3542}
+.vidc .vt{display:flex;flex-direction:column;gap:.15em;padding:.45em .6em .55em}.vidc .vt b{font:700 1em/1.1 Inter,sans-serif;color:#ffd479;white-space:nowrap}.vidc .vt span{font:600 .95em/1.2 Inter,sans-serif}.vidc .vt small{font:500 .85em Inter,sans-serif;opacity:.75}
+.vidc.picc{width:auto;max-width:23%;min-width:52px;min-height:44px;border-radius:14px}.vidc.picc .vt{padding:.35em .55em}.vidc.picc .vt span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+/* v1.77: tasto trasparente sopra il riquadro «Guarda» stampato (campo zona di video.json) */
+.vidz{position:absolute;z-index:4;padding:0;margin:0;border:1.5px dashed #3b5bdb99;border-radius:10px;background:#3b5bdb0d;cursor:pointer}.vidz span{position:absolute;right:6px;bottom:6px;font:600 var(--vf,12px)/1 Inter,sans-serif;color:#fff;background:#3b5bdb;border-radius:999px;padding:.35em .7em;box-shadow:0 2px 6px #0003}.vidz:active{background:#3b5bdb22}
+.vidO{position:fixed;inset:0;z-index:150;background:#000c;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}.vidO[hidden]{display:none!important}
+.vidF{width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;background:#111;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #000a}
+.vidH{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;color:#f3ead9}.vidH b{flex:1;min-width:0;font:600 15px Inter,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vidH button{flex:none;min-width:44px;min-height:40px;border:0;border-radius:10px;background:#2a2a2a;color:#fff;font:600 18px Inter,sans-serif}
+#vidV{display:block;width:100%;max-height:calc(100dvh - 90px);background:#000}
+.idxh{font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a7c68;padding:16px 4px 4px;border-bottom:1px solid #e6dccb}
+/* v1.75: terminale Python */
+.pyt{position:fixed;z-index:55;display:flex;flex-direction:column;background:#14161a;color:#e8e6e1;border-radius:14px;box-shadow:0 18px 50px #000b,0 0 0 1px #ffffff1a;overflow:hidden;font:14px/1.45 Inter,system-ui,sans-serif}
+.pyt[hidden]{display:none!important}
+.pyH{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;background:#20232a;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
+.pyH b{font:600 14px ui-monospace,Menlo,Consolas,monospace;color:#9fe3b0}.pySt{flex:1;min-width:0;font-size:12px;color:#a9b0bb;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pyH button{flex:none;min-width:36px;min-height:34px;border:0;border-radius:9px;background:#2d313a;color:#e8e6e1;font:600 15px Inter,sans-serif;cursor:pointer}
+.pyBarra{height:3px;background:#2d313a;flex:none}.pyBarra i{display:block;height:100%;width:4%;background:#6cc387;transition:width .4s}
+.pyTb{display:flex;align-items:center;gap:5px;padding:6px 8px;background:#1a1d22;border-bottom:1px solid #2a2e36;flex:none;flex-wrap:wrap}.pyTb .sp{flex:1}
+.pyTb button,.pyTb select{min-height:34px;border:0;border-radius:9px;background:#2a2e36;color:#e8e6e1;font:500 12.5px Inter,sans-serif;padding:0 10px;max-width:46%}
+.pyTb button[aria-pressed=true]{background:#e8e6e1;color:#14161a;font-weight:600}.pyTb .go{background:#2f7a4a;color:#fff;font-weight:600}.pyTb button:disabled{opacity:.45}
+.pyt:not(.prog) .solo-prog{display:none!important}.pyt:not([data-st=occupato]) #pyStop:not(:disabled){}
+.pyEdW{display:flex;flex:1 1 55%;min-height:90px;border-bottom:1px solid #2a2e36;background:#101215}
+.pyNum{margin:0;padding:8px 6px 8px 8px;min-width:38px;text-align:right;color:#59606b;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;user-select:none;-webkit-user-select:none;background:#0d0f12;white-space:pre}
+#pyEd{flex:1;min-width:0;border:0;outline:0;resize:none;background:transparent;color:#e8e6e1;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:8px 10px;tab-size:4;white-space:pre;overflow:auto}
+.pyOut{flex:1 1 45%;min-height:70px;overflow:auto;padding:8px 10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text;overscroll-behavior:contain}
+.pyt:not(.prog) .pyOut{flex-basis:100%}
+.py-taglio{color:#c9b98f;font:italic 12px Inter,system-ui,sans-serif;padding:0 0 6px}.py-out{color:#e8e6e1}.py-err{color:#ff8f80}.py-cmd{color:#9fe3b0}.py-in{color:#ffd479}.py-sys{color:#8fb7ff;font-family:Inter,system-ui,sans-serif;font-size:12.5px}
+.py-img{display:block;max-width:100%;height:auto;margin:6px 0;border-radius:8px;background:#fff}
+.pyRiga{display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid #2a2e36;background:#1a1d22;flex:none}.pyRiga[hidden]{display:none!important}
+.pyRiga span{font:600 13px ui-monospace,Menlo,monospace;color:#9fe3b0;flex:none}.pyRiga input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#e8e6e1;font:14px ui-monospace,Menlo,Consolas,monospace;min-height:32px}
+.pyRs{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#59606b 50%,#59606b 58%,transparent 58%,transparent 70%,#59606b 70%,#59606b 78%,transparent 78%)}
+.pyIco{position:fixed;right:14px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:55;width:52px;height:52px;border-radius:50%;border:0;background:#14161a;color:#9fe3b0;font:700 17px ui-monospace,Menlo,monospace;box-shadow:0 8px 20px #0008}
+.pyIco[hidden]{display:none!important}
+.solo-tel{display:none}body:not(.solo-phone) #astPy{display:none}body.tel-q .libx{display:none!important}/* v1.75: sul telefono il «‹ Quaderni» sta nell'Indice (☰), non sotto la barra */
+.astpy{display:block;width:100%;min-height:44px;margin:0 0 10px;border:0;border-radius:14px;background:#14161a;color:#9fe3b0;font:600 14px ui-monospace,Menlo,monospace;box-shadow:inset 0 0 0 1px #2d313a}
+/* telefono: tutto schermo o metà schermo in basso, niente trascinamento */
+@media (max-width:700px),(max-height:500px){.pyt{left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ .pyt.meta{top:45%!important;border-radius:16px 16px 0 0}.pyH{cursor:default}.solo-tel{display:inline-block}.pyRs{display:none}.pyTb button,.pyTb select{max-width:none}}
 /* v1.74: copertina-immagine dei quaderni-libro, sopra la pelle (che resta sotto come riserva) */
 .cv>.cvimg,.coverC>.cvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;-webkit-user-select:none;user-select:none}
 .cv.img .lab,.coverC.img .lab,.cv.img .band,.coverC.img .band{display:none}.cv.img::after,.coverC.img::after{display:none}
-.cv.img{box-shadow:0 10px 18px -8px #0007}.coverC.img{box-shadow:0 10px 30px #0006}.coverC.img .tap{z-index:1;left:50%;right:auto;bottom:2.2%;transform:translateX(-50%);background:#0009;color:#fff;border-radius:14px;padding:4px 12px;font-size:12px;white-space:nowrap}/* sulla copertina del libro il «Tocca per aprire» va in una pillola in fondo, senza coprire il testo */
+.cv.img{box-shadow:0 10px 18px -8px #0007}.coverC.img{box-shadow:0 10px 30px #0006}.coverC.img .tap{z-index:1;left:50%;right:auto;top:calc(100% + 10px);bottom:auto;transform:translateX(-50%);background:#0009;color:#fff;border-radius:14px;padding:4px 12px;font-size:12px;white-space:nowrap}/* sulla copertina del libro il «Tocca per aprire» va in una pillola in fondo, senza coprire il testo */
 /* v1.73: linguette dei segnapagina con la scritta in verticale */
 .tabs .tabk.v{left:0;right:auto;width:var(--tw,28px)!important;height:auto!important;min-height:44px;padding:9px 0!important;border-radius:0 8px 8px 0!important;display:flex;align-items:center;justify-content:center;overflow:visible;white-space:nowrap;font:600 var(--tf,12px)/1 Inter,sans-serif!important;letter-spacing:.03em;text-align:center;transition:width .15s}
 .tabs .tabk.v span{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap;display:block}
@@ -458,7 +498,7 @@ body:not(.solo-phone) #telqBox{display:none!important}/* G1: niente «Leggi e sc
 .pcmd .wide.tq{background:#efe7da;color:#171513;font-weight:600}
 .telbar{display:none}
 body.tel-q .telbar{display:flex;align-items:center;position:fixed;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;gap:2px;padding:4px;border-radius:24px;background:#161514eb;box-shadow:0 6px 16px #0007;max-width:calc(100vw - 8px)}
-.telbar button{min-height:40px;min-width:40px;border:0;border-radius:20px;background:none;color:#f3ead9;font:600 13px Inter,sans-serif;padding:0 9px;white-space:nowrap;flex:none}
+.telbar button{min-height:40px;min-width:34px;border:0;border-radius:20px;background:none;color:#f3ead9;font:600 12.5px Inter,sans-serif;padding:0 7px;white-space:nowrap;flex:none}
 .telbar [data-t=prev],.telbar [data-t=next]{font-size:24px;line-height:1;padding:0 6px}
 .telbar button[aria-pressed=true]{background:#efe7da;color:#171513}
 .telbar .tpg{font:500 12px Inter,sans-serif;color:#c9b9a3;padding:0 2px;white-space:nowrap;min-width:38px;text-align:center}
@@ -562,14 +602,24 @@ body.tel-q .phone .ps{height:calc(100dvh - 64px - env(safe-area-inset-top))}
 <aside class="phone" id="phone" aria-label="Pannello iPhone e Claude"><div class="ps">
  <div class="ptop"><b id="phTitle">Claude</b><span class="vtag" id="verP"></span><span class="chip" id="plink" style="display:none"></span><button id="pclose" aria-label="Chiudi">✕</button></div>
  <div class="tabsr" role="tablist"><button role="tab" aria-selected="false" data-p="ast">Astuccio</button><button role="tab" aria-selected="false" data-p="pcalc">Calcolatrice</button><button role="tab" aria-selected="false" data-p="pmn">Menu</button><button role="tab" aria-selected="true" data-p="ia">Claude</button></div>
- <div class="pane" id="ast"><div class="telq" id="telqBox"><p id="telqTxt" hidden></p><button id="telqGo">Leggi e scrivi qui</button></div><div class="astoff" id="astOff" hidden><div class="aoI">✎</div><b>L'astuccio è sull'iPad</b><p>Gli strumenti adesso sono sul tablet. Toccando qui li sposti sul telefono e il tablet resta tutto per la pagina.</p><button id="astPrendi">Sposta l'astuccio sul telefono</button></div><div class="pquick" id="pquick"></div><div class="ptools" id="ptools"></div><div id="psz" hidden></div><div id="ppal" hidden></div></div>
+ <div class="pane" id="ast"><button class="astpy" id="astPy">›_ Terminale Python</button><div class="telq" id="telqBox"><p id="telqTxt" hidden></p><button id="telqGo">Leggi e scrivi qui</button></div><div class="astoff" id="astOff" hidden><div class="aoI">✎</div><b>L'astuccio è sull'iPad</b><p>Gli strumenti adesso sono sul tablet. Toccando qui li sposti sul telefono e il tablet resta tutto per la pagina.</p><button id="astPrendi">Sposta l'astuccio sul telefono</button></div><div class="pquick" id="pquick"></div><div class="ptools" id="ptools"></div><div id="psz" hidden></div><div id="ppal" hidden></div></div>
  <div class="pane" id="pcalc"></div><div class="pane" id="pmn"><div class="bst tel" id="pstato" role="status" hidden><b></b><span></span></div><div class="pcmd" id="pcmd"></div><div class="pcarta" id="pcarta" hidden></div><div class="pcarta pmenu" id="pmenu" hidden></div></div>
  <div class="pane on" id="ia"><div class="pch"><button id="pcLst" aria-expanded="false">Conversazioni ▾</button><span id="pcTit"></span><button id="pcNew">Nuova</button></div><div class="pcl" id="pcList" hidden></div><div class="chat" id="chat"><div class="msg">Sono accanto a te. Quando vuoi leggo la pagina che stai scrivendo.</div></div>
   <div class="ask"><input id="q" placeholder="Chiedi a Claude: conosce la memoria di Next" aria-label="Domanda per Claude" enterkeyhint="send"><button id="qGo">Invia</button></div>
   <button class="put" id="read">Leggi la pagina</button><button class="put put2" id="grafo">Analizza la mia scrittura</button>
   <div class="demo">Rispondo con la memoria di Next e la trascrizione della pagina aperta sull'iPad.</div></div>
 </div></aside>
-<nav class="telbar" id="telbar" aria-label="Telefono come quaderno"><button class="solo-q" data-t="lib" aria-label="Indice dei capitoli e quaderni">☰</button><button class="solo-q" data-t="prev" aria-label="Pagina precedente">‹</button><span class="tpg solo-q" id="telPg"></span><button class="solo-q" data-t="next" aria-label="Pagina successiva">›</button><button class="solo-q" data-t="lente" id="telLente" aria-label="Lente: cambia l'ingrandimento">Intera</button><button class="solo-q" data-t="pan" id="telPan" aria-pressed="false" aria-label="Scorri col dito invece di scrivere">Scorri</button><button data-t="ast" id="telAst" aria-label="Rimetti il telefono ad astuccio">Astuccio</button></nav>
+<nav class="telbar" id="telbar" aria-label="Telefono come quaderno"><button class="solo-q" data-t="lib" aria-label="Indice dei capitoli e quaderni">☰</button><button class="solo-q" data-t="prev" aria-label="Pagina precedente">‹</button><span class="tpg solo-q" id="telPg"></span><button class="solo-q" data-t="next" aria-label="Pagina successiva">›</button><button class="solo-q" data-t="lente" id="telLente" aria-label="Lente: cambia l'ingrandimento">Intera</button><button class="solo-q" data-t="pan" id="telPan" aria-pressed="false" aria-label="Scorri col dito invece di scrivere">Scorri</button><button data-t="py" id="telPy" aria-pressed="false" aria-label="Terminale Python">›_</button><button data-t="ast" id="telAst" aria-label="Rimetti il telefono ad astuccio">Astuccio</button></nav>
+<section class="pyt" id="pyt" hidden role="dialog" aria-label="Terminale Python" data-st="spento">
+ <header class="pyH" id="pyH"><b>›_ Python</b><span class="pySt" id="pyStato"></span><button id="pyMeta" class="solo-tel" aria-label="Metà o tutto schermo">⇕</button><button id="pyMin" aria-label="Riduci a icona">–</button><button id="pyX" aria-label="Chiudi il terminale">✕</button></header>
+ <div class="pyBarra" id="pyBarra" hidden><i></i></div>
+ <div class="pyTb"><button data-pm="repl" aria-pressed="true">Riga di comando</button><button data-pm="prog" aria-pressed="false">Programma</button><span class="sp"></span><button id="pyGo" class="go">▶ Esegui</button><button id="pyStop" disabled>■ Ferma</button><button id="pyPul">Pulisci</button></div>
+ <div class="pyTb solo-prog"><select id="pyEs" aria-label="Esercizi del corso"><option>Esercizi…</option></select><select id="pySalvati" aria-label="Programmi salvati"></select><button id="pySalva">Salva</button><button id="pyDel" aria-label="Elimina il programma scelto">Elimina</button><button id="pyTab" aria-label="Rientro">⇥</button></div>
+ <div class="pyEdW solo-prog"><pre class="pyNum" id="pyNum" aria-hidden="true">1</pre><textarea id="pyEd" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Programma Python" placeholder="# scrivi qui il programma, poi ▶ Esegui"></textarea></div>
+ <div class="pyOut" id="pyOut" role="log" aria-live="polite"></div>
+ <div class="pyRiga" id="pyRiga"><span id="pyPr">&gt;&gt;&gt;</span><input id="pyIn" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="send" aria-label="Comando Python"></div>
+ <div class="pyRs" id="pyRs" aria-hidden="true"></div>
+</section><div class="vidO" id="vidO" hidden role="dialog" aria-modal="true" aria-label="Video"><div class="vidF"><div class="vidH"><b id="vidT"></b><button id="vidX" aria-label="Chiudi il video">✕</button></div><video id="vidV" controls playsinline preload="metadata"></video></div></div><button class="pyIco" id="pyIco" hidden aria-label="Riapri il terminale Python">›_</button>
 <div class="toast" id="toast" role="status"></div>
 <div class="ovl" id="caric"><div><div class="spin"></div><p id="caricT">Apro i tuoi quaderni…</p><button class="btn pr" id="riprova" hidden>Riprova</button></div></div>
 <div class="ovl" id="accesso"><form class="acc" onsubmit="return false"><h2>Quaderno Next</h2><p>Entra con la mail e la password del portale Next.</p>
@@ -626,7 +676,19 @@ var UTENTE='';
 /* v1.74 (27/12/2026): i quaderni-libro (carte 'libro:<libro>/<pagina>') hanno come copertina l'immagine del libro
    (libri/<libro>/copertina.jpg, sullo scaffale mini/copertina.jpg) invece della pelle colorata, senza etichetta sopra.
    Se l'immagine non arriva resta la pelle di prima. I quaderni normali non cambiano. */
-const VERSIONE='1.74 · 27/12/2026';
+/* v1.75 (27/12/2026): TERMINALE PYTHON per gli esercizi del corso (Pyodide in un Web Worker): riga di comando e programma,
+   input(), numpy/pandas/matplotlib, menu Esercizi (libri/<libro>/codice/indice.json), programmi salvati nelle impostazioni.
+   Si apre dal tasto «Terminale» dell'astuccio (iPad, Mac, telefono-quaderno), dal ›_ della barra in alto del telefono e dal
+   pulsante «›_ Terminale Python» della linguetta Astuccio del telefono. La chat con Claude non cambia. */
+/* v1.76 (27/12/2026): VIDEO dei concetti nei quaderni-libro. Mappa pubblica libri/<libro>/video.json ({base, video:[{pagina,…}]}):
+   sulla pagina che ha un video compare un riquadro «▶ Guarda · titolo · m:ss» in alto nella colonna degli appunti (sul telefono un
+   bollino); il tocco apre il lettore (i sottotitoli sono già impressi nei video: nessuna traccia aggiunta). Nell'Indice c'è la sezione «Video». */
+/* v1.77 (27/12/2026): terminale più robusto. input() ripetuti senza uscita doppia (totale cumulativo, anche dei grafici);
+   uscita a blocchi dal worker, nodi di testo nuovi, tetto di 200.000 caratteri mostrati e scorrimento una volta per fotogramma
+   («Ferma» resta premibile anche con while True: print()); _ChiediInput deriva da BaseException e, se il programma inghiotte la
+   domanda, la si rilancia. Il worker non vede IndexedDB né Cache; Pyodide verificato con sha384. Programma corrente in «pycur».
+   Video: campo facoltativo zona:{x,y,w,h} in video.json (tasto trasparente sopra il riquadro stampato) e piccole correzioni. */
+const VERSIONE='1.77 · 27/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -649,7 +711,7 @@ function diario(){for(const k of dirtyKeys()){ensureIds(ST[k]);jOp('put',{c:ST[k
 const SYN={},VER={},BSYN={},LOADED={},BIG={},NEW=new Set();let PSYN={},syncing=false,again=false,BOOTED=false,JOUR={};
 const bookRow=(b,i)=>({id:b.id,nome:b.n,copertina:b.c,carta_colore:b.pc,carta:b.p,formato:b.fmt||'large',inizio:b.start||new Date().toISOString().slice(0,10),segnapagina:b.tabs||[],carte_pagina:b.pp||{},ordine:i});
 const bookSig=(b,i)=>JSON.stringify({...bookRow(b,i),id:undefined});
-const PREFK=['fav','tool','col','sz','op','grade','snd','palm','kbg','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcFmt','scrivaniaId','barC','twoDopo','scrOggiData','clientiId','cliPag'];
+const PREFK=['fav','tool','col','sz','op','grade','snd','palm','kbg','ruler','var','grp','model','recent','shelfZ','two','nibImg','metal','pg','calcH','calcFmt','scrivaniaId','barC','twoDopo','scrOggiData','clientiId','cliPag','term','py','pycur'];
 let SYNCST='',SYNCWHY='';
 function stato(t,perche){const el=$('sync');if(el){el.textContent=t;el.dataset.s=t}
  /* v1.51: gli stessi testi di #sync vanno nel display della barra sotto; l'iPad li passa anche all'iPhone (per il suo Menu) */
@@ -670,7 +732,7 @@ async function saveNow(){clearTimeout(saveNow.h);if(!TOKEN||!BOOTED)return;if(cu
   catch(e){if(e.codice==='sparito'){togliQuaderno(id,'Questo quaderno è stato eliminato da un altro dispositivo.');continue}if(e.message==='sessione'){fail='sessione';break}
    if(e.status===413){BIG[k]=js;fail='pagina '+n+' troppo grande';toast('La pagina '+n+' è troppo piena per essere salvata: togli qualche foto o continua su una pagina nuova.',8000)}else fail=e.message}}
  if(!fail){const cur=prefs(),patch={},togli=[];for(const k of Object.keys(cur)){const a=JSON.stringify(cur[k]);if(PSYN[k]!==a)patch[k]=cur[k]}for(const k of Object.keys(PSYN))if(!(k in cur))togli.push(k);
-  if(Object.keys(patch).length||togli.length){try{await api('impostazioni',{patch,togli});for(const k of Object.keys(patch))PSYN[k]=JSON.stringify(patch[k]);togli.forEach(k=>delete PSYN[k])}catch(e){fail=e.message}}}
+  if(Object.keys(patch).length||togli.length){const pend=patch.py?JSON.stringify(PYPEND):null;try{await api('impostazioni',{patch,togli});for(const k of Object.keys(patch))PSYN[k]=JSON.stringify(patch[k]);togli.forEach(k=>delete PSYN[k]);/* C1: confermati i Salva/Elimina partiti con questa patch (non quelli arrivati nel frattempo) */if(pend){const P=JSON.parse(pend);for(const k of Object.keys(P))if(Object.hasOwn(PYPEND,k)&&JSON.stringify(PYPEND[k])===JSON.stringify(P[k])&&(PYPEND[k]===null?!Object.hasOwn(patch.py.prog||{},k):(patch.py.prog||{})[k]===PYPEND[k]))delete PYPEND[k];pyPendSalva()}}catch(e){fail=e.message}}}
  syncing=false;
  if(fail){stato('non salvato',fail);if(fail!=='sessione'){clearTimeout(saveNow.h);saveNow.h=setTimeout(saveNow,8000)}}else stato(dirtyKeys().length?'da salvare':'salvato');
  if(again){again=false;clearTimeout(saveNow.h);saveNow.h=setTimeout(saveNow,300)}}
@@ -681,7 +743,11 @@ async function loadPages(id){if(!id||LOADED[id]||NEW.has(id))return;stato('apro�
  for(const p of r.pagine){const k=id+'#'+p.numero;if((p.contenuto||[]).some(x=>x&&Array.isArray(x.clr)))DIRTY.add(k);const loc=ST[k];ST[k]=loc&&loc.length&&SYN[k]===undefined?merge(p.contenuto,loc):p.contenuto;VER[k]=p.versione;SYN[k]=JSON.stringify(p.contenuto)}
  for(const k of Object.keys(JOUR))if(k.startsWith(id+'#')){const j=JOUR[k];ST[k]=(j.v||0)===(VER[k]||0)?(j.c||[]):merge3(j.b?JSON.parse(j.b):null,ST[k]||[],j.c||[]);delete JOUR[k]}
  LOADED[id]=true;stato(dirtyKeys().length?'da salvare':'salvato');if(dirtyKeys().length)save()}
-function pulisciPrefs(p){const C=/^#[0-9a-f]{6}$/i,o={...p};if(o.col&&typeof o.col==='object')for(const k of Object.keys(o.col))if(!C.test(o.col[k]))delete o.col[k];
+function pulisciPrefs(p){const C=/^#[0-9a-f]{6}$/i,o={...p};
+ /* v1.75: finestra del terminale e programmi Python */
+ if(o.term!==undefined){const t=o.term;if(!t||typeof t!=='object'||Array.isArray(t))delete o.term;else{const n={};for(const k of ['x','y','w','h'])if(Number.isFinite(+t[k]))n[k]=Math.round(+t[k]);n.mode=t.mode==='prog'?'prog':'repl';n.half=!!t.half;o.term=n}}
+ if(o.py!==undefined){const q=o.py;if(!q||typeof q!=='object'||Array.isArray(q))delete o.py;else{const pr={};if(q.prog&&typeof q.prog==='object')for(const k of Object.keys(q.prog).slice(0,40))if(typeof q.prog[k]==='string'&&!/^(__proto__|constructor|prototype)$/.test(k))pr[String(k).slice(0,60)]=q.prog[k].slice(0,50000);o.py={prog:pr};if(typeof q.cur==='string')o.py.cur=q.cur.slice(0,50000)}}
+ if(o.pycur!==undefined&&typeof o.pycur!=='string')delete o.pycur;else if(typeof o.pycur==='string')o.pycur=o.pycur.slice(0,50000);if(o.col&&typeof o.col==='object')for(const k of Object.keys(o.col))if(!C.test(o.col[k]))delete o.col[k];
  if(Array.isArray(o.recent))o.recent=o.recent.filter(c=>C.test(c));else delete o.recent;
  if(o.nibImg&&typeof o.nibImg==='object')for(const k of Object.keys(o.nibImg))if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.nibImg[k]))delete o.nibImg[k];
  if(Array.isArray(o.fav))o.fav=o.fav.filter(c=>C.test(c)).slice(0,48);else delete o.fav;
@@ -693,7 +759,7 @@ async function boot(){if(BOOTED){$('accesso').classList.remove('on');saveNow();r
   S.books=(r.quaderni||[]).map(q=>({id:q.id,n:q.nome,c:q.copertina,pc:q.carta_colore,p:q.carta,fmt:q.formato,start:q.inizio,tabs:q.segnapagina||[],pp:q.carte_pagina||{}}));
   S.books.forEach((b,i)=>{BSYN[b.id]=bookSig(b,i)});
   const keys=(await jOp('getAllKeys'))||[];for(const k of keys){const v=await jOp('get',k);if(v)JOUR[k]=v}
-  S.open=-1;BOOTED=true;UTENTE=r.utente.nome||r.utente.email||'';$('chi').textContent=UTENTE;view();bar();collegaTempoReale();$('caric').classList.remove('on');
+  S.open=-1;BOOTED=true;try{libriVersioni()}catch(e){}UTENTE=r.utente.nome||r.utente.email||'';$('chi').textContent=UTENTE;view();bar();collegaTempoReale();$('caric').classList.remove('on');
   const daRecuperare=[...new Set(Object.keys(JOUR).map(k=>k.slice(0,k.lastIndexOf('#'))))].filter(id=>S.books.some(b=>b.id===id));
   for(const id of daRecuperare){try{await loadPages(id)}catch(e){}}if(daRecuperare.length)toast('Ho recuperato scritte non ancora salvate: le salvo adesso.',5000)}
  catch(e){if(String(e.message)==='sessione')return;$('caricT').textContent='Non riesco a raggiungere i tuoi quaderni ('+e.message+'). Controlla la connessione.';$('riprova').hidden=false}}
@@ -729,6 +795,7 @@ const top_=t=>S.op[t]??(T(t)&&T(t).o)??100;
 const K='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS={matite:`<path d="M5 19 6 15 16 5l3 3L9 18Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`,colore:`<path d="M5 19 6 15 16 5l3 3L9 18Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 19 6 15l3 3Z" fill="currentColor"/>`,matita:`<path d="M5 19 6 15 16 5l3 3L9 18Z" ${K}/><path d="m14 7 3 3" ${K}/>`,carbone:`<path d="M6 18 15 6l3 2-9 12Z" ${K} stroke-width="2.4"/><path d="M4 20c2-1 3-1 4 0" ${K}/>`,roller:`<path d="M7 17 17 7l1.5 1.5-10 10Z" ${K}/><path d="m5 19 2-2" ${K}/>`,stilo:`<path d="M12 3 7.5 12 12 21l4.5-9Z" ${K}/><path d="M12 12v9" ${K}/><circle cx="12" cy="11" r="1.2" fill="currentColor"/>`,fine:`<path d="M5 19 17 7" ${K}/><path d="m15 5 4 4" ${K}/>`,marker:`<path d="M5 19l2-6 8-8 4 4-8 8Z" ${K}/>`,pastello:`<path d="M6 18 15 9l3 3-9 9H6Z" ${K}/><path d="m15 9 2-5 3 3-5 2" ${K}/>`,sfera:`<path d="M7 17 17 7l1.5 1.5-10 10Z" ${K}/><circle cx="5.6" cy="18.4" r="1" fill="currentColor"/><path d="m15 5 4 4" ${K}/>`,feltro:`<path d="M6 18 16 8l2 2L8 20H6Z" ${K} stroke-width="2.2"/><path d="m4 20 2-2" ${K} stroke-width="2.6"/>`,acq:`<path d="M14 4c3 0 6 3 6 6l-8 8" ${K}/><path d="M12 18c-2 2-6 2-8 2 0-2 0-6 2-8 2-2 4-2 6 0s2 4 0 6Z" ${K}/>`,hl:`<path d="M4 20h7M7 17l-1-4 9-9 4 4-9 9Z" ${K}/>`,gomma:`<path d="M4 16 13 7l5 5-7 7H7Z" ${K}/><path d="m9 11 5 5" ${K}/>`,sposta:`<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" ${K}/>`,
  carta:`<rect x="5" y="3" width="14" height="18" rx="1.5" ${K}/><path d="M8 8h8M8 11.5h8M8 15h5" ${K}/>`,righello:`<g transform="rotate(-30 12 12)"><rect x="2" y="8.5" width="20" height="7" rx="1.5" ${K}/><path d="M6 8.5v3M10 8.5v4M14 8.5v3M18 8.5v4" ${K}/></g>`,calcoli:`<rect x="5" y="2.5" width="14" height="19" rx="3" ${K}/><rect x="8" y="5.5" width="8" height="3.5" fill="currentColor"/><path d="M8.5 13h1M14.5 13h1M8.5 17h1M14.5 17h1" ${K} stroke-width="2.2"/>`,oggetti:`<rect x="4" y="4" width="11" height="11" rx="1" ${K}/><path d="M10 20h10V10" ${K}/>`,annulla:`<path d="M9 14 4 9l5-5" ${K}/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" ${K}/>`,ripeti:`<path d="m15 14 5-5-5-5" ${K}/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" ${K}/>`,menu:`<circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/>`};
+ICONS.terminale=`<rect x="3" y="4.5" width="18" height="15" rx="2" ${K}/><path d="m7 10 3 2.5L7 15M12.5 15H17" ${K}/>`;/* v1.75 */
 const PICO={lib:`<path d="M4 5h6v15H4zM14 5h6v15h-6zM6.5 9h1M16.5 9h1"/>`,fs:`<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>`,claude:`<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>`,web:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.9 4 6 4 9s-1.2 6.1-4 9c-2.8-2.9-4-6-4-9s1.2-6.1 4-9Z"/>`,pagine:`<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>`,undo:`<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>`,redo:`<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>`,prev:`<circle cx="12" cy="12" r="9"/><path d="m13.5 8-4 4 4 4"/>`,next:`<circle cx="12" cy="12" r="9"/><path d="m10.5 8 4 4-4 4"/>`,two:`<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Zm0 0v13"/>`,agg:`<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/>`,clr:`<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>`};
 PICO.indice=`<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>`;/* v1.73 */
 const pico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" ${K}>${PICO[k]||ICONS[k]||''}</svg>`;
@@ -758,13 +825,13 @@ $('menuG').innerHTML=cmdHtml(false);
 /* --- libreria --- */
 function escH(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 /* v1.74: indirizzo della copertina di un quaderno-libro (null per i quaderni normali) */
-function copLibro(b,mini){try{for(const k of Object.keys((b&&b.pp)||{})){const m=LIBRO_RE.exec(b.pp[k]);if(m)return LIBRO_URL+m[1]+'/'+(mini?'mini/':'')+'copertina.jpg'}}catch(e){}return null}
+function copLibro(b,mini){try{for(const k of Object.keys((b&&b.pp)||{})){const m=LIBRO_RE.exec(b.pp[k]);if(m)return LIBRO_URL+m[1]+'/'+(mini?'mini/':'')+'copertina.jpg'+libQ(m[1])}}catch(e){}return null}
 /* mette l'immagine sopra la pelle: solo quando è caricata toglie l'etichetta; se non si carica non resta niente */
 function copMetti(el,url){if(!el||!url)return;const im=new Image();im.className='cvimg';im.alt='';im.decoding='async';im.draggable=false;
  im.onload=()=>{if(!el.isConnected)return;el.append(im);el.classList.add('img')};im.onerror=()=>{im.remove();el.classList.remove('img')};im.src=url}
 function shelf(){const z=S.shelfZ||210;$('shelf').style.setProperty('--cw',z+'px');document.querySelectorAll('#shz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z));$('shelf').innerHTML=S.books.map((b,i)=>{const c=COVERS[b.c]||COVERS[0];const n=Object.keys(ST).filter(k=>k.startsWith(b.id+'#')&&ST[k].length).length;const fb=PAPERS.find(p=>p[0]===b.p)||['','—'];return `<div class="cvw"><button class="cmore" data-m="${i}" aria-label="Opzioni del quaderno ${escH(b.n)}">⋯</button><button class="cover" data-i="${i}"><div class="cv${b.c===1||b.c===3?' light':''}" style="background-color:${c[1]};aspect-ratio:${fmtOf(b)}"><div class="lab"></div><div class="band"></div></div><span class="cvname">${escH(b.n)}</span><div class="meta">${(PCOL[b.pc]||PCOL[1])[0]} · ${fb[1]} · ${n} pag.</div></button></div>`}).join('')+`<button class="cover new" id="newB"><div class="cv"><span class="plus">+</span></div><span class="cvname">Nuovo quaderno</span><div class="meta">&nbsp;</div></button>`+(!SCV||SCV.abil!==true||scrTrova()?'':`<button class="cover new" id="scrNew"><div class="cv"><span class="plus">✓</span></div><span class="cvname">Crea il quaderno Scrivania</span><div class="meta">le attività del portale sulla prima pagina</div></button>`)+(!SCV||SCV.abil!==true||cliTrova()?'':`<button class="cover new" id="cliNew"><div class="cv"><span class="plus">☺</span></div><span class="cvname">Crea il Quaderno Clienti</span><div class="meta">una pagina per cliente</div></button>`);if(SCV&&SCV.abil===null)setTimeout(scrProva,0);
  document.querySelectorAll('#shelf .lab').forEach((l,i)=>l.textContent=S.books[i].n);
- document.querySelectorAll('#shelf .cover[data-i] .cv').forEach(cv=>{const b=S.books[+cv.closest('.cover').dataset.i];copMetti(cv,copLibro(b,(cv.clientWidth||200)*(devicePixelRatio||1)<=360))})/* v1.74: miniatura se la copertina è piccola, altrimenti l'immagine intera (nitida sul telefono) */}
+ document.querySelectorAll('#shelf .cover[data-i] .cv').forEach(cv=>{const b=S.books[+cv.closest('.cover').dataset.i],mini=(cv.clientWidth||200)*(devicePixelRatio||1)<=360,l=libroDi(b);/* v1.77: la prima volta si aspetta la versione del libro, così non si prende la copertina vecchia dalla cache */if(l&&LIBVER[l]===undefined&&!libV(l))libDati(l).catch(()=>{}).finally(()=>{if(cv.isConnected&&!cv.querySelector('.cvimg'))copMetti(cv,copLibro(b,mini))});else copMetti(cv,copLibro(b,mini))})/* v1.74: miniatura se la copertina è piccola, altrimenti l'immagine intera (nitida sul telefono) */}
 $('shz').onclick=e=>{const b=e.target.closest('[data-z]');if(b){S.shelfZ=+b.dataset.z;save();shelf()}};
 $('shelf').onclick=async e=>{const m=e.target.closest('[data-m]');if(m){libOpts(+m.dataset.m);return}const b=e.target.closest('.cover');if(!b)return;if(b.id==='newB')return openNew();if(b.id==='scrNew')return creaScrivania();if(b.id==='cliNew')return creaClienti();const i=+b.dataset.i;if(!S.books[i]){toast('Quaderno non trovato: premi Aggiorna');return}toast('Apro «'+S.books[i].n+'»…');try{await Promise.race([loadPages(S.books[i].id),sleep(20000).then(()=>{throw new Error('il server non risponde, riprova')})])}catch(x){if(String(x.message)!=='sessione')toast('Non riesco ad aprire il quaderno: '+x.message+(x.codice==='sparito'?' (non è salvato sul server)':''));return}S.open=i;S.pg[B().id]=(B().id===scrTrova())?1:(S.pg[B().id]||1);view(true)}/* v1.57: la Scrivania si apre su Oggi */;
 let nb={c:0,pc:1,p:'puntini',fmt:'tablet'};
@@ -818,9 +885,29 @@ const fmt=(d,o)=>d.toLocaleDateString('it-IT',o);
    L'immagine sta nel bucket pubblico 'web' (libri/<libro>/<pagina>.jpg); crossOrigin anonymous perché toDataURL (leggi, trascrivi, pagina a fronte) non vada in errore. */
 const LIBRO_RE=/^libro:([a-z0-9-]+)\/([a-z0-9-]+)$/,LIBRO_IMG=new Map(),LIBRO_URL=SBURL+'/storage/v1/object/public/web/libri/';let LIBRO_MINI=false;
 const isLibro=p=>typeof p==='string'&&LIBRO_RE.test(p);
+/* v1.77: VERSIONE DEL LIBRO contro la cache del browser (Supabase dà max-age 3600 e Safari a volte tiene di più).
+   La versione è il campo «versione» di video.json; se manca, la data Last-Modified di righe.json (o di video.json), letta con
+   cache:'no-store'. Si aggiunge ?v=<versione> a tutte le url del libro: pagine, miniature, copertina, indice.json, esercizi e video.
+   L'ultima versione nota resta in localStorage, così all'apertura si usa subito; se cambia, le immagini si ricaricano. */
+const LIBVER={},LIBD={};
+function libV(lib){if(LIBVER[lib]!==undefined)return LIBVER[lib];try{return localStorage.getItem('qlv_'+lib)||''}catch(e){return ''}}
+function libQ(lib){const v=libV(lib);return v?'?v='+encodeURIComponent(v):''}
+function libVerImposta(lib,v){const vecchia=libV(lib);LIBVER[lib]=v;try{if(v)localStorage.setItem('qlv_'+lib,v);else localStorage.removeItem('qlv_'+lib)}catch(e){}
+ if(vecchia===v)return;for(const k of [...LIBRO_IMG.keys()])if(k.startsWith(LIBRO_URL+lib+'/'))LIBRO_IMG.delete(k);
+ EPOCH++;try{if(S.open<0)shelf();else if(B()){draw();libroMiniature();try{vidAgg()}catch(e){}}}catch(e){}}
+function libDati(lib){const st=LIBD[lib];if(st){if(st.p)return st.p;if(Date.now()<st.riprova)return Promise.resolve(null)}
+ const p=(async()=>{let j=null,lmV='',lmR='';
+  try{const r=await fetch(LIBRO_URL+lib+'/video.json',{cache:'no-store'});if(r.ok){lmV=r.headers.get('last-modified')||'';try{j=await r.json()}catch(e){j=null}}}
+  catch(e){/* rete assente: si riprova a un'apertura successiva, non prima di 20 s */LIBD[lib]={riprova:Date.now()+20000};return null}
+  let v=j&&typeof j==='object'&&typeof j.versione==='string'&&/^[\w.:-]{1,40}$/.test(j.versione)?j.versione:'';
+  if(!v){try{const r=await fetch(LIBRO_URL+lib+'/righe.json',{cache:'no-store'});if(r.ok)lmR=r.headers.get('last-modified')||'';try{r.body&&r.body.cancel()}catch(e){}}catch(e){}
+   const d=Date.parse(lmR||lmV);if(Number.isFinite(d))v='lm'+Math.round(d/1000).toString(36)}
+  libVerImposta(lib,v);return j})();
+ LIBD[lib]={p};return p}
+function libriVersioni(){const fatti=new Set();for(const b of S.books||[]){const l=libroDi(b);if(l&&!fatti.has(l)){fatti.add(l);libDati(l).catch(()=>{})}}}
 /* cache LRU: la pagina usata torna in fondo; si tengono 6 pagine grandi (circa 17 MB l'una decodificata sull'iPad) e 40 miniature.
    Un caricamento fallito si ritenta dopo 20 secondi. Le miniature (mini/, 300x400) servono alla vista «Tutte le pagine». */
-function libroImg(p,mini){const m=LIBRO_RE.exec(p);if(!m)return null;const u=LIBRO_URL+m[1]+'/'+(mini?'mini/':'')+m[2]+'.jpg';let im=LIBRO_IMG.get(u);
+function libroImg(p,mini){const m=LIBRO_RE.exec(p);if(!m)return null;const u=LIBRO_URL+m[1]+'/'+(mini?'mini/':'')+m[2]+'.jpg'+libQ(m[1]);/* v1.77: la chiave della cache in memoria contiene la versione */let im=LIBRO_IMG.get(u);
  if(im&&im._err&&Date.now()-im._t>20000){LIBRO_IMG.delete(u);im=null}
  if(im){LIBRO_IMG.delete(u);LIBRO_IMG.set(u,im);return im}
  im=new Image();im.crossOrigin='anonymous';im.decoding='async';im._mini=!!mini;
@@ -1301,14 +1388,14 @@ function tabProf(b,pg){const n=tabIdx(pn()),q=tabIdx(pg);if(q===n){b.style.zInde
    Niente scritte tagliate: ogni linguetta è lunga quanto il suo nome; si dispongono senza sovrapporsi vicino al punto scelto (tb.y).
    Se non ci stanno, il carattere si riduce (fino a 8 px); se ancora non bastano, restano quelle più vicine alla pagina aperta
    e le altre si raggiungono dall'Indice. Le pagine già girate tengono la linguetta sul lato sinistro (v1.62). */
-function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';const n0=tabIdx(pn());
+function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';try{vidAgg()}catch(_){}return}const t=B().tabs||[];el.innerHTML='';const n0=tabIdx(pn());
  t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk v'+(tb.auto?' auto':'')+(tabIdx(tb.pg)===n0?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;if(tb.auto&&typeof SCR_TF!=='undefined'&&SCR_TF[tb.auto])b.style.color=SCR_TF[tb.auto];else if(tb.auto&&String(tb.auto).startsWith('L-'))b.style.color='#4a443c';b.dataset.idx=String(tabIdx(tb.pg));b._tb=tb;tabProf(b,tb.pg);
   const sp=document.createElement('span');sp.textContent=tb.l||'p. '+tb.pg;b.append(sp);b.title=(tb.auto&&SCR_TIT[tb.auto]?SCR_TIT[tb.auto]:(tb.l||'Segnapagina'))+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
   let lp=null,dg=null;b.style.touchAction='none';b.onpointermove=e=>{if(!dg||tb.auto)return;const dy=e.clientY-dg.y0;if(Math.abs(dy)>6){dg.moved=true;clearTimeout(lp);lp=null;const r=$('wrap').getBoundingClientRect();tb.y=Math.max(.04,Math.min(.96,dg.ty+dy/r.height));tabLay()}};
   b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch(_){}dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';if(tb.auto){toast('Segnalibro della Scrivania: si aggiorna da solo, non si rinomina né si toglie');return}editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
   b.onpointerup=()=>{const m=dg&&dg.moved;dg=null;if(m){save();return}if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;if(tabIdx(tb.pg)!==tabIdx(pn()))flip(tb.pg>pn()?1:-1,tb.pg)};
   if(!closed&&+b.dataset.idx<n0)b.classList.add('sx');el.append(b)});
- el.style.display=closed?'none':'block';tabLay()}
+ el.style.display=closed?'none':'block';tabLay();try{vidAgg()}catch(_){}/* v1.76 */}
 /* disposizione delle linguette verticali: posizione, carattere e lato */
 function tabLay(){const el=$('tabs');const bs=[...el.querySelectorAll('.tabk.v')];if(!bs.length||closed)return;
  let off=0;try{if(S.two&&!closed&&$('wrap').classList.contains('left'))off=Math.max(0,$('otherW').offsetLeft+$('otherW').offsetWidth-($('wrap').offsetLeft+$('wrap').offsetWidth))}catch(_){}
@@ -1372,8 +1459,10 @@ function bar(){const el=$('bar');el.classList.toggle('away',!!S.phone);el.classL
  el.innerHTML='<i class="zip" aria-hidden="true"></i>'+slotsHtml()
   +(q?`<div class="vsep"></div><div class="qc">${q.map(c=>`<button data-c="${c}" aria-label="Colore" aria-pressed="${c===tc(t)}" style="background:${c}"></button>`).join('')}<button class="more" data-more="1" aria-label="Altri colori"></button></div>`:'')
   +`<div class="vsep"></div>`+slot('annulla','Annulla',false,'','data-x="undo"')+slot('ripeti','Ripeti',false,'','data-x="redo"')
-  +`<div class="vsep"></div>`+slot('carta','Carta',false,'','data-x="paper"')+slot('oggetti','Oggetti',false,'','data-x="obj"')+slot('calcoli','Calcoli',false,'','data-x="calc"')+`<button class="bst" id="bst" role="status" aria-label="Versione e salvataggio"><b>v${VERSIONE.split(' ')[0]}</b><span></span></button>`+slot('menu','Menu',false,'','data-x="menu"')+'<i class="elx"></i>';
+  +`<div class="vsep"></div>`+slot('carta','Carta',false,'','data-x="paper"')+slot('oggetti','Oggetti',false,'','data-x="obj"')+slot('calcoli','Calcoli',false,'','data-x="calc"')+`<button class="bst" id="bst" role="status" aria-label="Versione e salvataggio"><b>v${VERSIONE.split(' ')[0]}</b><span></span></button>`+(IPH_BAR()?'':slot('terminale','Terminale',typeof S!=='undefined'&&!!(document.getElementById('pyt')&&!document.getElementById('pyt').hidden),'','data-x="term"'))+slot('menu','Menu',false,'','data-x="menu"')+'<i class="elx"></i>';
  bstato();phone()}
+/* v1.77: sul telefono il Terminale si apre dal ›_ della barra in alto: nell'astuccio in basso usciva dallo schermo */
+function IPH_BAR(){try{return /iPhone|iPod/.test(navigator.userAgent)}catch(e){return false}}
 function closePops(){['pop','objp','menu','calcpop'].forEach(i=>$(i).classList.remove('on'))}
 const toggle=id=>{const o=$(id).classList.contains('on');closePops();$(id).classList.toggle('on',!o);return !o};
 $('bar').onclick=e=>{const gb=e.target.closest('[data-g]');if(gb&&gb.classList.contains('slot')){const g=gb.dataset.g;if(grpOf(S.tool)===g){toggle('pop')&&openPop();return}S.tool=(S.grp&&S.grp[g])||GROUPS[g].d;closePops();save();bar();$('pop').classList.add('on');openPop();return}
@@ -1382,7 +1471,7 @@ $('bar').onclick=e=>{const gb=e.target.closest('[data-g]');if(gb&&gb.classList.c
  if(e.target.closest('[data-more]')){toggle('pop')&&openPop();return}
  if(e.target.closest('#bst')){if(SYNCST==='non salvato'){saveNow();return}S.barC=!S.barC;save();bar();return}
  if(c){S.col[S.tool]=c.dataset.c;save();bar();return}
- if(x){const k=x.dataset.x;if(k==='undo'||k==='redo'){$(k).click();return}if(k==='rul'){S.ruler.on=!S.ruler.on;rulSpan();save();ruler();bar()}else if(k==='obj')toggle('objp');else if(k==='paper'){closePops();paperDlg()}else if(k==='calc')toggle('calcpop');else if(k==='menu'){toggle('menu');mSync()}}};
+ if(x){const k=x.dataset.x;if(k==='undo'||k==='redo'){$(k).click();return}if(k==='rul'){S.ruler.on=!S.ruler.on;rulSpan();save();ruler();bar()}else if(k==='obj')toggle('objp');else if(k==='paper'){closePops();paperDlg()}else if(k==='calc')toggle('calcpop');else if(k==='menu'){toggle('menu');mSync()}else if(k==='term'){closePops();termApri()}}};
 function openPop(){const t=S.tool,o=T(t);$('popT').textContent=o.full||o.n;
  $('gradesW').style.display=t==='matita'?'block':'none';$('grades').innerHTML=Object.keys(GRADES).map(g=>`<button data-g="${g}" aria-pressed="${g===(S.grade||'HB')}" aria-label="Matita ${g}, ${GLAB[g]}">${pencilSvg(g)}<small>${GLAB[g]}</small></button>`).join('');
  const G=grpOf(t);if(G)$('popT').textContent=GROUPS[G].full;$('nibZ').hidden=t!=='stilo';if(t==='stilo'){const M=S.model||'classica';$('nibZ').innerHTML=nibSvg(vOf('stilo')).replace(/id="(\w+)"/g,'id="z$1"').replace(/url\(#(\w+)\)/g,'url(#z$1)')+`<div class="ownw"><button class="own" data-own="1">${S.nibImg&&S.nibImg[vOf('stilo')]?'Togli la tua foto':'Usa una tua foto'}</button>${S.nibImg&&S.nibImg[vOf('stilo')]?'<button class="own" data-all="1">Usala per tutti i pennini</button>':''}</div><div class="mdl" role="group" aria-label="Modello">${[['compatta','Compatta'],['classica','Classica'],['grande','Grande']].map(m=>`<button data-m="${m[0]}" aria-pressed="${m[0]===M}">${m[1]}</button>`).join('')}</div>`;const zs=$('nibZ').querySelector('svg');if(zs)zs.style.height=({compatta:330,classica:370,grande:420})[M]+'px';}const list=G?GROUPS[G].k.map(x=>[x[1]||'',x[2],x[3],x[0]]):(VARS[t]||[]).map(v=>[v[0],v[1],v[2],t]);
@@ -1715,7 +1804,7 @@ function doCmd(d){if(PH||!d||S.open<0&&d.x!=='torna'&&d.x!=='prendi')return;cons
 const IDX_LIBRO=new Map();
 const libroDi=b=>{try{for(const k of Object.keys((b&&b.pp)||{})){const m=LIBRO_RE.exec(b.pp[k]);if(m)return m[1]}}catch(e){}return ''};
 async function indiceLibro(lib){if(!lib)return null;const c=IDX_LIBRO.get(lib);if(c&&(c.ok||Date.now()-c.t<300000))return c.v;
- let v=null;try{const r=await fetch(LIBRO_URL+lib+'/indice.json',{cache:'no-cache'});if(r.ok){const j=await r.json();const a=Array.isArray(j)?j:(j&&Array.isArray(j.capitoli)?j.capitoli:null);if(a)v=a.slice(0,400)}}catch(e){}
+ let v=null;try{const r=await fetch(LIBRO_URL+lib+'/indice.json'+libQ(lib),{cache:'no-cache'});if(r.ok){const j=await r.json();const a=Array.isArray(j)?j:(j&&Array.isArray(j.capitoli)?j.capitoli:null);if(a)v=a.slice(0,400)}}catch(e){}
  IDX_LIBRO.set(lib,{v,ok:!!v,t:Date.now()});return v}
 function indiceVoci(b,daFile,lib){const out=[];
  if(daFile){const pag={};for(const k of Object.keys(b.pp||{})){const m=LIBRO_RE.exec(b.pp[k]);if(m&&m[1]===lib)pag[m[2]]=+k}
@@ -1725,14 +1814,68 @@ function indiceVoci(b,daFile,lib){const out=[];
 async function indiceApri(){if(S.open<0||!B()){toast('Apri un quaderno per vedere il suo indice.');return}closePops();const b=B(),lib=libroDi(b);
  $('idxS').textContent=b.n;$('idxL').innerHTML='<div class="idxv">Carico l\'indice…</div>';$('idxLib').hidden=!TELQ;$('idxDlg').classList.add('on');
  const f=await indiceLibro(lib);if(!$('idxDlg').classList.contains('on')||B()!==b)return;const V=indiceVoci(b,f,lib),n=pn();const L=$('idxL');L.textContent='';
- if(!V.length){const d=document.createElement('div');d.className='idxv';d.textContent='Questo quaderno non ha ancora capitoli: aggiungi un segnapagina (Oggetti → Segnapagina) e comparirà qui.';L.append(d);return}
+ if(!V.length){const d=document.createElement('div');d.className='idxv';d.textContent='Questo quaderno non ha ancora capitoli: aggiungi un segnapagina (Oggetti → Segnapagina) e comparirà qui.';L.append(d);try{vidIndice(b,L)}catch(e){}return}
  let cur=-1;V.forEach((v,i)=>{if(v.p<=n)cur=i});
  V.forEach((v,i)=>{const r=document.createElement('button');r.type='button';r.className='idxr'+(v.l===2?' l2':'');if(i===cur)r.setAttribute('aria-current','true');
   const c=document.createElement('i');c.style.background=v.c||'transparent';const t=document.createElement('b');t.textContent=v.t;const p=document.createElement('small');p.textContent='pag. '+v.p;r.append(c,t,p);
   r.onclick=()=>{$('idxDlg').classList.remove('on');if(closed){/* N10: quaderno chiuso: si apre direttamente alla pagina scelta */S.pg[b.id]=v.p;redo=[];openCover();save();return}if(v.p!==pn())flip(v.p>pn()?1:-1,v.p)};L.append(r)});
+ try{vidIndice(b,L)}catch(e){}
  try{const a=L.querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'center'})}catch(e){}}
 $('idxNo').onclick=()=>$('idxDlg').classList.remove('on');$('idxLib').onclick=()=>{$('idxDlg').classList.remove('on');$('back').click();try{Z={s:1,x:0,y:0};zap()}catch(e){}};
 $('idxDlg').addEventListener('click',e=>{if(e.target===$('idxDlg'))$('idxDlg').classList.remove('on')});
+
+/* ===== v1.76: VIDEO dei concetti nei quaderni-libro =====
+   video.json si legge una volta per libro (se manca: niente video, nessun errore). Si accettano solo indirizzi https sullo stesso
+   Supabase del quaderno e nomi di file semplici. Il riquadro sta in alto nella colonna degli appunti della pagina stampata
+   (non copre il testo; la penna che parte lì non scrive). Il lettore: <video controls playsinline preload="metadata">,
+   poster = miniatura. Niente <track>: i 20 video hanno i sottotitoli impressi nell'immagine. Si chiude con ✕, Esc o toccando fuori, e il video si ferma. */
+const VIDS=new Map();
+const vidNome=f=>typeof f==='string'&&/^[\w.-]{1,120}$/.test(f)&&!f.startsWith('.')?f:'';
+const vidDur=s=>{s=+s;if(!Number.isFinite(s))s=0;s=Math.max(0,Math.min(359999,Math.round(s)));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+/* base accettata solo se è un indirizzo pubblico del bucket «web» dello stesso Supabase, senza «..», «\», «%» né parametri */
+function vidBase(b,lib){const dflt=LIBRO_URL+lib+'/video/';b=String(b||'');if(!b||/[?#\s"'<>\\%]/.test(b)||/\/\.\.?(\/|$)/.test(b))return dflt;
+ try{const u=new URL(b);if(u.origin!==SBURL||!u.pathname.startsWith('/storage/v1/object/public/web/')||u.href.replace(/\/?$/,'/')!==b.replace(/\/?$/,'/'))return dflt}catch(e){return dflt}return b.endsWith('/')?b:b+'/'}
+const vidZona=z=>{if(!z||typeof z!=='object')return null;const o={};for(const k of ['x','y','w','h']){const v=+z[k];if(!Number.isFinite(v)||v<0||v>1)return null;o[k]=v}return o.w>0.02&&o.h>0.02&&o.x+o.w<=1.0001&&o.y+o.h<=1.0001?o:null};
+function vidCarica(lib){if(VIDS.has(lib))return;VIDS.set(lib,{ok:false});
+ libDati(lib).then(j=>{if(j===null&&LIBD[lib]&&LIBD[lib].riprova){VIDS.delete(lib);return}/* rete assente: si riprova più tardi */
+  if(!j||!Array.isArray(j.video))return;
+  const base=vidBase(j.base,lib),q=libQ(lib);
+  const m=new Map();for(const v of j.video.slice(0,300)){if(!v||typeof v!=='object')continue;const pg=String(v.pagina||''),f=vidNome(v.file);if(!/^[a-z0-9-]+$/.test(pg)||!f)continue;
+   m.set(pg,{pagina:pg,file:base+f+q,mini:vidNome(v.miniatura)?base+vidNome(v.miniatura)+q:'',titolo:String(v.titolo||'Video').slice(0,90),dur:Number.isFinite(+v.durata_s)?+v.durata_s:0,zona:vidZona(v.zona)})}
+  VIDS.set(lib,{ok:true,m});vidAgg();
+  /* se l'Indice è già aperto su questo libro, gli si aggiunge la sezione Video */
+  try{const L=$('idxL');if($('idxDlg').classList.contains('on')&&S.open>=0&&libroDi(B())===lib&&!L.querySelector('.idxh')&&!L.textContent.startsWith('Carico'))vidIndice(B(),L)}catch(e){}}).catch(()=>{})}
+/* video della pagina n del quaderno b (o null) */
+function vidDi(b,n){const p=paperOf(b,n),x=LIBRO_RE.exec(p||'');if(!x)return null;const st=VIDS.get(x[1]);return st&&st.ok?st.m.get(x[2])||null:null}
+function vidAgg(){const b=S.open>=0?B():null,lib=b?libroDi(b):'';if(lib)vidCarica(lib);
+ const metti=(cont,n)=>{if(!cont)return;let c=cont.querySelector(':scope>.vidc');const v=b&&lib&&!closed&&n>=1?vidDi(b,n):null;
+  let z=cont.querySelector(':scope>.vidz');
+  if(!v){if(c)c.remove();if(z)z.remove();return}
+  if(v.zona){if(!z){z=document.createElement('button');z.type='button';z.className='vidz';const s=document.createElement('span');s.textContent='▶ tocca';z.append(s);z.addEventListener('pointerdown',e=>e.stopPropagation());z.addEventListener('click',e=>{e.stopPropagation();vidApri(z._v)});cont.append(z)}
+   z._v=v;Object.assign(z.style,{left:v.zona.x*100+'%',top:v.zona.y*100+'%',width:v.zona.w*100+'%',height:v.zona.h*100+'%'});z.setAttribute('aria-label','Guarda il video: '+v.titolo)}else if(z)z.remove();
+  const bw=cont.clientWidth||book.clientWidth||600,picc=bw<480,k=v.file+'|'+(picc?1:0);
+  if(!c){c=document.createElement('button');c.type='button';c.className='vidc';c.addEventListener('pointerdown',e=>e.stopPropagation());c.addEventListener('click',e=>{e.stopPropagation();vidApri(c._v)});cont.append(c)}
+  c._v=v;c.lang='it';c.style.setProperty('--vf',Math.max(9.5,Math.min(13,bw*.0175)).toFixed(1)+'px');if(z)z.style.setProperty('--vf',Math.max(9.5,Math.min(13,bw*.0175)).toFixed(1)+'px');
+  if(c.dataset.k!==k){c.dataset.k=k;c.classList.toggle('picc',picc);c.textContent='';
+   if(!picc&&v.mini){const im=new Image();im.alt='';im.decoding='async';im.draggable=false;im.src=v.mini;im.onerror=()=>im.remove();c.append(im)}
+   const t=document.createElement('span');t.className='vt';const p=document.createElement('b');p.textContent='▶ Guarda';const q=document.createElement('span');q.textContent=v.titolo;/* v1.77: sul bollino una parola molto lunga (anche con l'apostrofo) usa un carattere un po' più piccolo invece di spezzarsi */if(picc&&Math.max(...v.titolo.split(/\s+/).map(w=>w.length))>14)q.style.fontSize='.8em';const d=document.createElement('small');d.textContent=vidDur(v.dur);
+   t.append(p,q,d);c.append(t);c.setAttribute('aria-label','Guarda il video: '+v.titolo+', '+vidDur(v.dur))}};
+ metti(book,b?pn():0);
+ const o=$('otherW');metti(o,b&&S.two&&!closed?+o.dataset.n:0)}
+/* lettore */
+function vidApri(v){if(!v)return;closePops();const o=$('vidO'),vd=$('vidV');$('vidT').textContent=v.titolo+' · '+vidDur(v.dur);
+ vd.textContent='';if(v.mini)vd.poster=v.mini;else vd.removeAttribute('poster');vd.src=v.file;o.hidden=false;
+ try{$('vidX').focus({preventScroll:true})}catch(_){}}
+function vidChiudi(){const o=$('vidO'),vd=$('vidV');if(o.hidden)return;try{vd.pause()}catch(_){}vd.removeAttribute('src');vd.removeAttribute('poster');vd.textContent='';try{vd.load()}catch(_){}o.hidden=true}
+$('vidX').onclick=vidChiudi;$('vidO').addEventListener('click',e=>{if(e.target===$('vidO'))vidChiudi()});
+$('vidO').addEventListener('pointerdown',e=>e.stopPropagation());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vidO').hidden){e.preventDefault();vidChiudi()}});
+/* Indice: sezione «Video» (solo i video delle pagine presenti nel quaderno) */
+function vidIndice(b,L){const lib=libroDi(b),st=VIDS.get(lib);if(!st||!st.ok)return;const pag={};for(const k of Object.keys(b.pp||{})){const x=LIBRO_RE.exec(b.pp[k]);if(x&&x[1]===lib)pag[x[2]]=+k}
+ const V=[...st.m.values()].filter(v=>pag[v.pagina]>=1).sort((a,c)=>pag[a.pagina]-pag[c.pagina]);if(!V.length)return;
+ const h=document.createElement('div');h.className='idxh';h.textContent='Video ('+V.length+')';L.append(h);
+ for(const v of V){const p=pag[v.pagina],r=document.createElement('button');r.type='button';r.className='idxr idxv2';const i=document.createElement('i');i.style.background='#b8452f';const t=document.createElement('b');t.textContent='▶ '+v.titolo;const sm=document.createElement('small');sm.textContent=vidDur(v.dur)+' · pag. '+p;r.append(i,t,sm);
+  r.onclick=()=>{$('idxDlg').classList.remove('on');if(closed){S.pg[b.id]=p;redo=[];openCover();save()}else if(p!==pn())flip(p>pn()?1:-1,p);vidApri(v)};L.append(r)}}
 /* ===== v1.73: telefono come quaderno ===== */
 /* sistemazione dell'interfaccia quando il telefono fa da quaderno (chiamata da applyRole) */
 function telRuoloQuaderno(){if(POP_CASA.p&&$('pop').parentNode!==POP_CASA.p){POP_CASA.p.insertBefore($('pop'),POP_CASA.n&&POP_CASA.n.parentNode===POP_CASA.p?POP_CASA.n:null)}
@@ -1753,7 +1896,7 @@ function telqBox(){const b=$('telqBox');if(!b)return;const no=!remoteOn;b.classL
  $('telqGo').textContent=no?'Leggi e scrivi qui':'Leggi e scrivi qui (il telefono diventa il quaderno)'}
 $('telqGo').onclick=()=>telQuaderno(true,'scelta');
 function telBarAgg(){const a=$('telAst');if(!a)return;a.classList.toggle('ipad',IPAD_ORA);a.textContent=IPAD_ORA?'● Astuccio':'Astuccio';a.setAttribute('aria-label',IPAD_ORA?'iPad collegato: rimetti il telefono ad astuccio':'Rimetti il telefono ad astuccio (l\'iPad non è collegato)');
- $('telPan').setAttribute('aria-pressed',PAN);$('telLente').textContent=['Intera','Larghezza','Grande'][LENTE]||'Intera';try{telqBox()}catch(e){}}
+ $('telPan').setAttribute('aria-pressed',PAN);$('telLente').textContent=['Intera','Larga','Grande'][LENTE]||'Intera';try{telqBox()}catch(e){}}
 /* Lente: 0 pagina intera, 1 larga quanto lo schermo, 2 più grande; la pagina parte dall'angolo in alto a sinistra */
 function telZoom(){if(!TELQ||S.open<0)return;Z={s:1,x:0,y:0};zap();
  if(LENTE>0){const zr=$('zoomer').getBoundingClientRect(),wr=$('wrap').getBoundingClientRect(),dk=document.querySelector('.desk').getBoundingClientRect();if(wr.width>20){
@@ -1761,6 +1904,7 @@ function telZoom(){if(!TELQ||S.open<0)return;Z={s:1,x:0,y:0};zap();
  telBarAgg();requestAnimationFrame(()=>{try{size()}catch(e){}})}
 $('telbar').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
  if(t==='lib'){indiceApri()}
+ else if(t==='py'){termApri()}
  else if(t==='prev'||t==='next'){if(S.open>=0)flip(t==='next'?1:-1)}
  else if(t==='lente'){LENTE=(LENTE+1)%3;telZoom()}
  else if(t==='pan'){PAN=!PAN;telBarAgg();toast(PAN?'Scorri: un dito sposta la pagina (o la gira con un colpo laterale). Tocca di nuovo «Scorri» per scrivere.':'Ora il dito scrive.',3500)}
@@ -2340,6 +2484,156 @@ async function pcElenco(){const L=$('pcList');if(!L.hidden){L.hidden=true;$('pcL
  catch(e){p.textContent='Non riesco a leggere le conversazioni: '+e.message}}
 $('pcList').onclick=e=>{const b=e.target.closest('[data-id]');if(b)pcApri(b.dataset.id)};
 $('pcLst').onclick=pcElenco;$('pcNew').onclick=pcNuova;$('qGo').onclick=pcInvia;
+
+
+/* ===== v1.75: TERMINALE PYTHON per gli esercizi del corso =====
+   Python gira nel browser con Pyodide, dentro un Web Worker (la pagina non si blocca e «Ferma» chiude il worker e lo riavvia).
+   Il worker è creato da un testo fisso (PY_WORKER) e non riceve nulla del quaderno: né token né impostazioni. Dalla 1.77 gli si
+   tolgono anche IndexedDB, Cache, lo storage e i worker annidati (il Worker da Blob ha la stessa origine della pagina).
+   Due modi: riga di comando (>>>) e Programma (editor con numeri di riga). input() funziona con un campo: il programma
+   si ferma alla domanda, Sante risponde e il programma riparte da capo con le risposte già date (l'uscita già vista non si ripete).
+   Finestra: su iPad e Mac mobile, ridimensionabile, riducibile a icona (posizione e misura in S.term); sul telefono a tutto
+   schermo o a metà. Programmi salvati nelle impostazioni (S.py), così si ritrovano su iPad, Mac e telefono. */
+const PY_VER='0.29.5',PY_URL='https://cdn.jsdelivr.net/pyodide/v'+PY_VER+'/full/';
+/* v1.77: sha384 dei file di base di Pyodide 0.29.5 (calcolati sui file ufficiali: rilascio GitHub e pacchetto npm sono identici).
+   Se si cambia PY_VER vanno ricalcolati, altrimenti Python non parte (è voluto). */
+const PY_SRI=PY_VER==='0.29.5'?{'pyodide.js':'sha384-VR47TfKeAmT7vMej7bwOVg0tHTQLLGMSIpsXtFMCZG5OpKZSIXoSLtGY//qHcxc6','pyodide.asm.js':'sha384-8mBRd9rjeP9blbPmWuCum2qq484+GPVFDSaebLOh+ryUrQZz9SJ4v2dh4STKX9Jo','pyodide.asm.wasm':'sha384-8LoW84uYNGn2avpfQNVvzVXqylKrFwJgbBNJ87g6D5Ud+8bzAJzOV38jQkOpVBq7','python_stdlib.zip':'sha384-qFTVfVvRHvt1V/9yXR9tJ0uAKF7men+qhxh13+YPQPYWYMAq4dKaaL6N+/DIo4gR','pyodide-lock.json':'sha384-xDHcZeNLjl7+brzrlYDRbrxe3I9kROtVuWNljcqvsUtLl47M+jg2UGQ13S7KV5Xc'}:null;
+const PY_WORKER="/* v1.77: Python del quaderno in un Web Worker. Riceve solo il codice da eseguire e le risposte agli input(); manda indietro testo,\n   errori e immagini. Non vede token n\u00e9 impostazioni (stanno nella pagina). Il Worker da Blob ha per\u00f2 la stessa origine della pagina:\n   per questo, prima di tutto, gli si tolgono IndexedDB (il diario delle pagine), la Cache, lo storage del navigatore e la possibilit\u00e0 di\n   creare altri worker (che rinascerebbero con tutto). Cancellati dal prototipo, da Python non si recuperano pi\u00f9. */\n(function(){var G=self,P=[G,Object.getPrototypeOf(G)];try{var p=Object.getPrototypeOf(G);while(p&&p!==Object.prototype){P.push(p);p=Object.getPrototypeOf(p)}}catch(e){}\n ['indexedDB','caches','Worker','SharedWorker','IDBFactory','webkitIndexedDB','BroadcastChannel'].forEach(function(k){P.forEach(function(o){try{delete o[k]}catch(e){}});try{if(k in G)Object.defineProperty(G,k,{value:undefined,configurable:false,writable:false})}catch(e){}});\n try{var N=G.navigator,np=N&&Object.getPrototypeOf(N);if(np){delete np.storage;}if(N&&'storage' in N)Object.defineProperty(N,'storage',{value:undefined})}catch(e){}})();\n/* integrit\u00e0 del codice di base di Pyodide (sha384, calcolato sui file ufficiali 0.29.5: rilascio GitHub e pacchetto npm coincidono).\n   I pacchetti (numpy, pandas, matplotlib) li controlla gi\u00e0 Pyodide con lo sha256 di pyodide-lock.json, che a sua volta \u00e8 verificato qui. */\nvar SRI=null,BASE='',F0=self.fetch.bind(self),IS0=self.importScripts.bind(self);\nfunction nomeDi(u){u=String(u&&u.url||u||'');if(!BASE||u.indexOf(BASE)!==0)return '';return u.slice(BASE.length).split(/[?#]/)[0]}\nvar GUASTO=false;\n/* se un file con integrit\u00e0 non arriva, si controlla se la rete c'\u00e8: se c'\u00e8, il file non corrisponde e Python non si avvia */\nfunction integrita(n,u){if(GUASTO)return;F0(u,{cache:'no-store'}).then(function(r){if(r.ok&&!GUASTO){GUASTO=true;manda('fallito',{m:'il file '+n+' scaricato non corrisponde a quello atteso (controllo di integrit\\u00e0): per sicurezza non avvio Python',integ:true})}},function(){})}\nself.fetch=function(u,o){var n=nomeDi(u);if(SRI&&SRI[n]&&!(o&&o.integrity)){o=Object.assign({},o||{},{integrity:SRI[n]});return F0(u,o).catch(function(e){integrita(n,String(u&&u.url||u));throw e})}return F0(u,o)};\nfunction scaricaVerificato(n){return F0(BASE+n,{integrity:SRI[n],cache:'default'}).catch(function(e){integrita(n,BASE+n);throw e}).then(function(r){if(!r.ok)throw new Error(n+': HTTP '+r.status);return r.blob()}).then(function(b){return URL.createObjectURL(new Blob([b],{type:'text/javascript'}))})}\nvar BLOBS={};\nself.importScripts=function(){var a=[].slice.call(arguments).map(function(u){var n=nomeDi(u);return BLOBS[n]||u});return IS0.apply(self,a)};\nvar py=null,cur=0,dec={o:new TextDecoder(),e:new TextDecoder()},MUTO=false,TOT=0,TETTO=5000000;\nfunction manda(t,x){x=x||{};x.t=t;x.id=cur;self.postMessage(x)}\n/* uscita a blocchi: si manda quando il blocco supera 8 KB o quando sono passati 50 ms dall'ultimo invio; il resto alla fine */\nvar BUF=[],BL=0,BT=0;\nfunction svuota(){if(!BUF.length)return;var k=BUF[0][0],s='';for(var i=0;i<BUF.length;i++){if(BUF[i][0]!==k){manda(k,{s:s});k=BUF[i][0];s=''}s+=BUF[i][1]}if(s)manda(k,{s:s});BUF=[];BL=0;BT=Date.now()}\nfunction scrivi(k){return function(b){if(MUTO)return b.length;var s=dec[k].decode(b,{stream:true});if(s){TOT+=s.length;if(TOT>TETTO){MUTO=true;svuota();manda('troppo',{});return b.length}BUF.push([k==='o'?'out':'err',s]);BL+=s.length;var t=Date.now();if(BL>8192||t-BT>50)svuota()}return b.length}}\nvar NOBROWSER=/^[ \\t]*(?:from|import)[ \\t]+(torch|tensorflow|keras|jax|transformers|torchvision|tensorboard)\\b/m;\nself.onmessage=async function(e){var d=e.data||{};\n if(d.t==='init'){try{BASE=String(d.url||'');SRI=d.sri||null;\n   manda('stato',{m:'Scarico Python (circa 10 MB, solo la prima volta)\\u2026',p:10});\n   if(SRI){BLOBS['pyodide.js']=await scaricaVerificato('pyodide.js');BLOBS['pyodide.asm.js']=await scaricaVerificato('pyodide.asm.js')}\n   importScripts(BASE+'pyodide.js');\n   manda('stato',{m:'Avvio di Python\\u2026',p:55});py=await loadPyodide({indexURL:BASE});\n   py.setStdout({write:scrivi('o')});py.setStderr({write:scrivi('e')});\n   py.registerJsModule('_quaderno',{figura:function(b64){if(MUTO)return;svuota();manda('img',{d:String(b64)})},muto:function(v){if(v)svuota();MUTO=!!v}});\n   py.runPython(d.boot);var v='';try{v=String(py.runPython(\"import sys; sys.version.split()[0]\"))}catch(_){}\n   manda('pronto',{v:v,pyodide:py.version})}\n  catch(err){var m=String(err&&err.message||err);setTimeout(function(){if(!GUASTO)manda('fallito',{m:m})},1500)}return}\n if(d.t==='run'){svuota();cur=d.id;MUTO=false;TOT=0;BT=0;try{\n   var m=NOBROWSER.exec(d.code);\n   if(m){var nm={torch:'PyTorch',torchvision:'PyTorch',tensorflow:'TensorFlow',keras:'Keras',jax:'JAX',transformers:'Transformers',tensorboard:'TensorBoard'}[m[1]]||m[1];\n    manda('manca',{m:'Questo esercizio va fatto sul Mac: '+nm+' non gira nel browser.'});manda('fine',{stato:'manca'});return}\n   var PKGERR='';await py.loadPackagesFromImports(d.code,{messageCallback:function(s){if(/^Loading|^Loaded/.test(s))manda('stato',{m:s.replace(/^Loading/,'Carico').replace(/^Loaded/,'Caricati')})},errorCallback:function(s){PKGERR=PKGERR||String(s);manda('stato',{m:s})}}).catch(function(e){PKGERR=PKGERR||String(e&&e.message||e)});\n   if(PKGERR){manda('manca',{m:'Non sono riuscito a scaricare bene un pacchetto di Python (il file non corrisponde a quello atteso o la rete si \\u00e8 interrotta): riprova tra poco. Se continua, ricarica il quaderno.'});manda('fine',{stato:'manca'});return}\n   var f=py.globals.get('_esegui');var r=await f(d.code,d.mode,py.toPy(d.answers||[]));f.destroy();\n   var o=r.toJs({dict_converter:Object.fromEntries});r.destroy();\n   var M=MUTO;MUTO=false;var t1=dec.o.decode(),t2=dec.e.decode();if(!M){if(t1)BUF.push(['out',t1]);if(t2)BUF.push(['err',t2])}svuota();\n   manda('fine',o)}\n  catch(err){svuota();manda('fine',{stato:'errore',tb:String(err&&err.message||err)})}}};\n";
+const PY_BOOT="\nimport sys, os, io, base64, builtins, codeop, traceback\nos.environ['MPLBACKEND'] = 'Agg'\nfrom pyodide.code import eval_code_async\nimport _quaderno\n\nclass _ChiediInput(BaseException):\n    # v1.77: BaseException, cosi' 'except Exception' e 'except ValueError' del programma non la catturano\n    def __init__(self, p):\n        self.p = p\n\n_R = {'ans': [], 'i': 0, 'chiesto': None, 'rip': 0, 'file': ''}\n\ndef _blocca(frame, ev, arg):\n    # se il programma ha inghiottito la domanda (per esempio con un 'except:' nudo), alla riga dopo la si rilancia\n    if ev == 'line' and frame.f_code.co_filename == _R['file']:\n        raise _ChiediInput(_R['chiesto'])\n    return _blocca\n\ndef _input(prompt=''):\n    p = str(prompt)\n    if _R['i'] < len(_R['ans']):\n        a = _R['ans'][_R['i']]\n        _R['i'] += 1\n        sys.stdout.write(p + a + '\\n')\n        return a\n    if _R['chiesto'] is not None:\n        _R['rip'] += 1\n        sys.settrace(_blocca)\n        f = sys._getframe(1)\n        while f is not None:\n            f.f_trace = _blocca\n            f = f.f_back\n        raise _ChiediInput(_R['chiesto'])\n    sys.stdout.flush()\n    sys.stderr.flush()\n    _R['chiesto'] = p\n    _quaderno.muto(True)\n    raise _ChiediInput(p)\n\nbuiltins.input = _input\n_REPL = {'__name__': '__main__'}\n\ndef _figure():\n    m = sys.modules.get('matplotlib.pyplot')\n    if not m:\n        return\n    for n in m.get_fignums():\n        f = m.figure(n)\n        b = io.BytesIO()\n        f.savefig(b, format='png', dpi=110, bbox_inches='tight')\n        _quaderno.figura(base64.b64encode(b.getvalue()).decode())\n    m.close('all')\n\ndef _prepara_grafici(code):\n    if 'matplotlib' in code or 'pandas' in code:\n        try:\n            import matplotlib\n            matplotlib.use('Agg')\n            import matplotlib.pyplot as _p\n            if not getattr(_p, '_quaderno', False):\n                _p.show = lambda *a, **k: _figure()\n                _p._quaderno = True\n        except Exception:\n            pass\n\ndef _traccia(e):\n    te = traceback.TracebackException.from_exception(e)\n    te.stack = traceback.StackSummary.from_list([f for f in te.stack if not str(f.filename).startswith('/lib/') and str(f.filename) != '<exec>'])\n    t = ''.join(te.format())\n    if isinstance(e, ModuleNotFoundError):\n        t += \"\\nQuesto modulo non c'\u00e8 nel Python del quaderno (gira nel browser): l'esercizio va fatto sul Mac.\\n\"\n    return t\n\ndef _chiudi_fig():\n    m = sys.modules.get('matplotlib.pyplot')\n    if m:\n        try:\n            m.close('all')\n        except Exception:\n            pass\n\ndef _domanda():\n    sys.settrace(None)\n    _chiudi_fig()\n    return {'stato': 'input', 'prompt': _R['chiesto']}\n\nasync def _esegui(code, mode, ans):\n    _R['ans'] = list(ans)\n    _R['i'] = 0\n    _R['chiesto'] = None\n    _R['rip'] = 0\n    if mode == 'repl':\n        try:\n            if codeop.compile_command(code, '<stdin>', 'single') is None:\n                return {'stato': 'incompleto'}\n        except (SyntaxError, ValueError, OverflowError):\n            pass\n        g = _REPL\n        nome = '<stdin>'\n    else:\n        g = {'__name__': '__main__'}\n        nome = '<programma>'\n    _R['file'] = nome\n    try:\n        _prepara_grafici(code)\n        r = await eval_code_async(code, globals=g, filename=nome)\n        sys.settrace(None)\n        if _R['chiesto'] is not None:\n            return _domanda()\n        if mode == 'repl' and r is not None:\n            print(repr(r))\n        _figure()\n        return {'stato': 'ok'}\n    except _ChiediInput as e:\n        return _domanda()\n    except SystemExit:\n        sys.settrace(None)\n        if _R['chiesto'] is not None:\n            return _domanda()\n        _figure()\n        return {'stato': 'ok'}\n    except BaseException as e:\n        sys.settrace(None)\n        if _R['chiesto'] is not None:\n            return _domanda()\n        try:\n            _figure()\n        except Exception:\n            pass\n        return {'stato': 'errore', 'tb': _traccia(e)}\n";
+let PYATT=0,PYW=null,PYST='spento',PYRUN=null,PYID=0,PYINIT=null,PYMODO='repl',PYHIST=[],PYHI=-1,PYBUF='',PYASK=null;
+const $py=id=>$(id);
+function pyBox(){if(!S.term||typeof S.term!=='object')S.term={};return S.term}
+function pyProg(){if(!S.py||typeof S.py!=='object')S.py={prog:{}};if(!S.py.prog||typeof S.py.prog!=='object')S.py.prog={};return S.py}
+/* v1.77: il programma corrente sta in una chiave sua (pycur): mentre si scrive viaggia solo lui, non tutti i programmi */
+function pyCur(){return typeof S.pycur==='string'?S.pycur:(S.py&&typeof S.py.cur==='string'?S.py.cur:'')}
+const PYNOMI_NO=/^(__proto__|constructor|prototype)$/;
+/* v1.77 (C1): registro dei Salva/Elimina non ancora confermati dal server, {nome: testo | null}. Sta in memoria e in localStorage,
+   si riapplica sopra la copia del server prima di ogni scrittura e si svuota solo quando la patch con «py» riesce. */
+let PYPEND=(()=>{try{const o=JSON.parse(localStorage.getItem('q_pypend')||'{}'),r={};if(o&&typeof o==='object'&&!Array.isArray(o))for(const k of Object.keys(o).slice(0,80))if(!PYNOMI_NO.test(k)&&(o[k]===null||typeof o[k]==='string'))r[String(k).slice(0,60)]=o[k]===null?null:o[k].slice(0,50000);return r}catch(e){return {}}})();
+function pyPendSalva(){try{if(Object.keys(PYPEND).length)localStorage.setItem('q_pypend',JSON.stringify(PYPEND));else localStorage.removeItem('q_pypend')}catch(e){}}
+function pyPendApplica(base){for(const k of Object.keys(PYPEND)){if(PYPEND[k]===null)delete base[k];else base[k]=PYPEND[k]}return base}
+/* --- uscita: solo testo (textContent) e immagini png in base64 controllate --- */
+/* v1.77: l'uscita va in coda e si disegna una volta per fotogramma, con nodi di testo nuovi (niente stringa che cresce);
+   si tengono gli ultimi PYTETTO caratteri, con la nota «uscita precedente accorciata» in cima. */
+const PYTETTO=200000;let PYQ=[],PYQN=0,PYRAF=0,PYCH=0;
+function pyScrivi(s,cl){if(!s)return;s=String(s);PYQ.push([cl,s]);PYQN+=s.length;if(PYQN>PYTETTO*2)pyCompatta();if(!PYRAF)PYRAF=requestAnimationFrame(pyDisegna)}
+function pyImg(b64){if(!/^[A-Za-z0-9+/=]{20,}$/.test(b64))return;PYQ.push(['img',b64]);if(!PYRAF)PYRAF=requestAnimationFrame(pyDisegna)}
+function pyCompatta(){let n=0,i=PYQ.length-1;for(;i>=0;i--){if(PYQ[i][0]==='img')continue;n+=PYQ[i][1].length;if(n>PYTETTO)break}if(i<0)return;
+ const e=PYQ[i];const tieni=e[1].length-(n-PYTETTO);PYQ=[[e[0],e[1].slice(e[1].length-tieni)]].concat(PYQ.slice(i+1));PYQN=PYTETTO;PYQ.unshift(['taglio','']);}
+function pyNota(o){let n=o.querySelector(':scope>.py-taglio');if(!n){n=document.createElement('div');n.className='py-taglio';n.textContent='… (uscita precedente accorciata: si vedono gli ultimi '+PYTETTO.toLocaleString('it-IT')+' caratteri)';o.prepend(n)}return n}
+function pyDisegna(){PYRAF=0;const o=$py('pyOut');const q=PYQ;PYQ=[];PYQN=0;let k='',s='';
+ const metti=()=>{if(!s)return;let last=o.lastElementChild;if(!(last&&last.tagName==='SPAN'&&last.dataset.k===k)){last=document.createElement('span');last.dataset.k=k;last.className='py-'+k;o.append(last)}last.append(document.createTextNode(s));PYCH+=s.length;s=''};
+ for(const [c,x] of q){if(c==='taglio'){metti();o.textContent='';PYCH=0;pyNota(o);continue}
+  if(c==='img'){metti();const im=document.createElement('img');im.className='py-img';im.alt='Grafico';im.src='data:image/png;base64,'+x;im.onload=()=>{o.scrollTop=o.scrollHeight};o.append(im);continue}
+  if(c!==k){metti();k=c}s+=x}
+ metti();
+ if(PYCH>PYTETTO){const nota=pyNota(o);while(PYCH>PYTETTO){const f=nota.nextSibling;if(!f)break;if(f.tagName!=='SPAN'){f.remove();continue}const tn=f.firstChild;if(!tn){f.remove();continue}const ecc=PYCH-PYTETTO;
+   if(tn.data.length<=ecc){PYCH-=tn.data.length;tn.remove();if(!f.firstChild)f.remove()}else{tn.data=tn.data.slice(ecc);PYCH-=ecc}}}
+ while(o.childNodes.length>3000){const f=o.querySelector(':scope>.py-taglio')?o.childNodes[1]:o.firstChild;if(!f)break;if(f.tagName==='SPAN')PYCH-=f.textContent.length;f.remove();pyNota(o)}
+ o.scrollTop=o.scrollHeight}
+function pyPulisci(){PYQ=[];PYQN=0;PYCH=0;$py('pyOut').textContent=''}
+function pyStato(m,p){$py('pyStato').textContent=m||'';const b=$py('pyBarra');if(p==null){b.hidden=true}else{b.hidden=false;b.firstElementChild.style.width=Math.max(4,Math.min(100,p))+'%'}}
+/* --- worker --- */
+function pyAvvia(){if(PYINIT)return PYINIT;PYST='carico';pyBottoni();
+ PYINIT=new Promise((ok,ko)=>{let w;try{const u=URL.createObjectURL(new Blob([PY_WORKER],{type:'text/javascript'}));w=new Worker(u);setTimeout(()=>URL.revokeObjectURL(u),30000)}catch(e){PYST='spento';PYINIT=null;pyStato('Il browser non permette di avviare Python: '+e.message);ko(e);return}
+  PYW=w;w.onmessage=e=>pyMsg(e.data||{},ok,ko);w.onerror=e=>{pyStato('Errore di Python: '+(e.message||'sconosciuto'));PYST='spento';PYINIT=null;pyBottoni();ko(new Error(e.message||'worker'))};
+  pyStato('Preparo Python…',4);w.postMessage({t:'init',url:PY_URL,boot:PY_BOOT,sri:PY_SRI})});
+ return PYINIT}
+function pyMsg(d,ok,ko){const r=PYRUN&&d.id===PYRUN.id?PYRUN:null;
+ if(d.t==='stato'){pyStato(d.m,d.p!=null?d.p:(PYST==='carico'?70:null));return}
+ if(d.t==='pronto'){PYST='pronto';pyStato('');pyScrivi('Python '+String(d.v||'3')+' pronto. Scrivi un comando e premi Invio, oppure apri «Programma».\n','sys');pyBottoni();ok&&ok();return}
+ if(d.t==='fallito'){PYST='spento';PYINIT=null;try{PYW.terminate()}catch(e){}PYW=null;pyStato('');pyScrivi(d.integ?'Python non avviato: '+String(d.m||'')+'.\n':'Non riesco a scaricare Python ('+String(d.m||'')+'). Serve la connessione a internet la prima volta; poi resta in memoria.\n','err');pyBottoni();ko&&ko(new Error(d.m));return}
+ if(!r)return;
+ /* v1.77 (G1): r.n = caratteri mostrati in questo giro; r.tot = caratteri mostrati da tutti i giri precedenti (il programma
+    riparte da capo a ogni risposta e ristampa tutto: si salta il totale cumulativo). Lo stesso per i grafici. */
+ if(d.t==='out'||d.t==='err'){let s=String(d.s||'');if(r.salta>0){const n=Math.min(r.salta,s.length);r.salta-=n;s=s.slice(n)}if(s){r.n+=s.length;pyScrivi(s,d.t)}return}
+ if(d.t==='img'){if(r.saltaImg>0){r.saltaImg--;return}r.img++;pyImg(String(d.d||''));return}
+ if(d.t==='troppo'){pyFerma('■ Il programma stampa troppo (più di 5 milioni di caratteri): l\'ho fermato. Python riparte da capo.');return}
+ if(d.t==='manca'){pyScrivi(String(d.m||'')+'\n','err');return}
+ if(d.t==='fine'){const o=d||{};
+  if(o.stato==='input'){const p=String(o.prompt||'');pyScrivi(p,'out');r.n+=p.length;pyChiedi(p).then(a=>{if(PYRUN!==r)return;pyScrivi(a+'\n','in');r.n+=a.length+1;r.ans.push(a);r.tot+=r.n;r.salta=r.tot;r.n=0;r.totImg+=r.img;r.saltaImg=r.totImg;r.img=0;PYID++;r.id=PYID;PYW.postMessage({t:'run',id:r.id,code:r.code,mode:r.mode,answers:r.ans})});return}
+  if(o.stato==='errore')pyScrivi(String(o.tb||'')+(String(o.tb||'').endsWith('\n')?'':'\n'),'err');
+  PYRUN=null;pyBottoni();r.fatto(o);return}}
+function pyEsegui(code,mode){PYATT++;const fine=()=>{PYATT=Math.max(0,PYATT-1)};return pyAvvia().then(()=>new Promise(res=>{fine();PYID++;PYRUN={id:PYID,code,mode,ans:[],n:0,tot:0,salta:0,totImg:0,saltaImg:0,img:0,fatto:res};pyBottoni();PYW.postMessage({t:'run',id:PYID,code,mode,answers:[]})}))}
+function pyFerma(msg){if(!PYW)return;const attesa=!PYRUN&&PYST==='carico'&&PYATT;try{PYW.terminate()}catch(e){}PYW=null;PYINIT=null;PYST='spento';const r=PYRUN;PYRUN=null;if(PYASK){PYASK.annulla();PYASK=null}
+ pyScrivi('\n'+(typeof msg==='string'?msg:'■ Fermato. Python riparte da capo (le variabili della riga di comando si azzerano).')+'\n','sys');PYATT=0;if(attesa)pyScrivi('Il comando scritto mentre Python si scaricava non è stato eseguito: riscrivilo quando Python è pronto.\n','sys');pyRiga();if(r)r.fatto({stato:'fermato'});pyAvvia().catch(()=>{})}
+/* --- input(): la riga in fondo diventa il campo della risposta --- */
+function pyChiedi(p){return new Promise(ok=>{PYASK={ok,annulla:()=>ok(null)};$py('pyRiga').hidden=false;$py('pyPr').textContent=p?'':'?';$py('pyIn').placeholder='Rispondi e premi Invio';$py('pyIn').value='';pyFocus()}).then(a=>{PYASK=null;pyRiga();return a==null?'':a})}
+function pyRiga(){$py('pyRiga').hidden=PYMODO!=='repl'&&!PYASK;$py('pyPr').textContent=PYASK?'?':(PYBUF?'...':'>>>');$py('pyIn').placeholder=PYASK?'Rispondi e premi Invio':(PYMODO==='repl'?'scrivi un comando Python':'')}
+function pyFocus(){try{if(!IPH)$py('pyIn').focus()}catch(e){}}
+async function pyInvio(){const el=$py('pyIn'),v=el.value;
+ if(PYASK){el.value='';const a=PYASK;a.ok(v);return}
+ if(PYMODO!=='repl'||PYRUN)return;el.value='';const src=PYBUF?PYBUF+'\n'+v:v;pyScrivi((PYBUF?'... ':'>>> ')+v+'\n','cmd');if(v.trim())PYHIST.push(v);PYHIST=PYHIST.slice(-100);PYHI=-1;
+ if(!src.trim()){PYBUF='';pyRiga();return}
+ const o=await pyEsegui(src,'repl');if(o&&o.stato==='incompleto'){PYBUF=src;pyRiga();return}PYBUF='';pyRiga()}
+/* --- editor --- */
+function pyNumeri(){const ed=$py('pyEd'),n=ed.value.split('\n').length;let t='';for(let i=1;i<=n;i++)t+=i+'\n';$py('pyNum').textContent=t;$py('pyNum').scrollTop=ed.scrollTop}
+function pyTasto(e){const ed=e.target;
+ if(e.key==='Tab'){e.preventDefault();const a=ed.selectionStart,b=ed.selectionEnd,v=ed.value;
+  if(a===b&&!e.shiftKey){ed.setRangeText('    ',a,b,'end')}else{const ls=v.lastIndexOf('\n',a-1)+1,blk=v.slice(ls,b),nuovo=e.shiftKey?blk.replace(/^ {1,4}/gm,''):blk.replace(/^/gm,'    ');ed.setRangeText(nuovo,ls,b,'select')}
+  pyCambia();return}
+ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();pyEseguiProg();return}
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const a=ed.selectionStart,v=ed.value,ls=v.lastIndexOf('\n',a-1)+1,riga=v.slice(ls,a),ind=(riga.match(/^ */)||[''])[0]+(/:\s*$/.test(riga)?'    ':'');ed.setRangeText('\n'+ind,a,ed.selectionEnd,'end');pyCambia()}}
+function pyCambia(){pyNumeri();S.pycur=$py('pyEd').value.slice(0,50000);clearTimeout(pyCambia.h);pyCambia.h=setTimeout(()=>{try{save()}catch(e){}},1500)}
+async function pyEseguiProg(){if(PYRUN)return;const code=$py('pyEd').value;if(!code.trim()){pyScrivi('Il programma è vuoto.\n','sys');return}pyScrivi('▶ Eseguo il programma…\n','sys');const o=await pyEsegui(code,'prog');if(o&&o.stato==='ok')pyScrivi('✓ Fine.\n','sys')}
+function pyModo(m){PYMODO=m;pyBox().mode=m;$py('pyt').classList.toggle('prog',m==='prog');$py('pyt').querySelectorAll('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===m));pyRiga();if(m==='prog'){pyNumeri();try{if(!IPH)$py('pyEd').focus()}catch(e){}}else pyFocus()}
+function pyBottoni(){const run=!!PYRUN;$py('pyGo').disabled=run;$py('pyStop').disabled=!run&&PYST!=='carico';$py('pyt').dataset.st=run?'occupato':PYST}
+/* --- programmi salvati ed esercizi del corso --- */
+function pyProgLista(){const p=pyProg(),sel=$py('pySalvati');sel.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent='Programmi salvati';sel.append(o0);
+ Object.keys(p.prog).sort().forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.append(o)})}
+/* v1.77 (M2): prima di scrivere si rileggono i programmi dal server e si applica solo la modifica di questo tasto
+   (unione per nome): un iPad rimasto aperto non cancella più i programmi salvati nel frattempo dal Mac. */
+async function pyProgServer(){try{const r=await api('stato');const q=pulisciPrefs({py:(r&&r.impostazioni&&r.impostazioni.py)||{}}).py;return q&&q.prog?q.prog:{}}catch(e){return null}}
+async function pyCambiaProg(fn){const srv=await pyProgServer();const p=pyProg();const base={};for(const k of Object.keys(srv||p.prog))if(!PYNOMI_NO.test(k))base[k]=(srv||p.prog)[k];
+ pyPendApplica(base);const ok=fn(base);if(ok===false)return false;pyPendSalva();S.py={prog:base};if(typeof S.pycur!=='string')S.pycur=pyCur();try{save()}catch(e){}pyProgLista();return true}
+async function pySalvaCome(){const n=(prompt('Nome del programma:',$py('pySalvati').value||'esercizio')||'').trim().slice(0,60);if(!n)return;if(PYNOMI_NO.test(n)){toast('Questo nome non si può usare: scegline un altro.');return}
+ const testo=$py('pyEd').value.slice(0,50000);
+ const ok=await pyCambiaProg(base=>{if(Object.keys(base).length>=40&&!Object.hasOwn(base,n)){toast('Ci sono già 40 programmi salvati: eliminane uno.');return false}base[n]=testo;PYPEND[n]=testo});
+ if(ok){$py('pySalvati').value=n;toast('Programma «'+n+'» salvato.')}}
+async function pyElimina(){const n=$py('pySalvati').value,p=pyProg();if(!n||!Object.hasOwn(p.prog,n)){toast('Scegli prima un programma salvato.');return}if(!confirm('Eliminare il programma «'+n+'»?'))return;
+ await pyCambiaProg(base=>{delete base[n];PYPEND[n]=null})}
+function pyCarica(testo){const ed=$py('pyEd');if(ed.value.trim()&&ed.value!==testo&&!confirm('Sostituire il programma che c\'è nell\'editor?'))return false;ed.value=testo;pyCambia();pyModo('prog');return true}
+function pyLibro(){try{if(S.open>=0&&B()&&libroDi(B()))return libroDi(B());for(const b of S.books){const l=libroDi(b);if(l)return l}}catch(e){}return ''}
+async function pyEsercizi(){const sel=$py('pyEs'),lib=pyLibro();sel.textContent='';const o0=document.createElement('option');o0.value='';sel.append(o0);
+ if(!lib){o0.textContent='Esercizi: nessun libro';sel.disabled=true;return}o0.textContent='Esercizi…';sel.disabled=true;
+ try{const r=await fetch(LIBRO_URL+lib+'/codice/indice.json'+libQ(lib),{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();const a=Array.isArray(j)?j:(j&&Array.isArray(j.esercizi)?j.esercizi:[]);let n=0;
+  for(const x of a.slice(0,200)){const f=typeof x==='string'?x:String((x&&x.file)||'');if(!/^[\w.-]+\.py$/.test(f))continue;const o=document.createElement('option');o.value=f;o.textContent=typeof x==='string'?f:String((x&&x.titolo)||f).slice(0,80)+((x&&x.pagina)?' · pag. '+String(x.pagina).slice(0,6):'');sel.append(o);n++}
+  o0.textContent=n?'Esercizi del corso ('+n+')':'Esercizi: nessun file';sel.disabled=!n}
+ catch(e){o0.textContent='Esercizi: non ancora caricati';sel.disabled=true}}
+async function pyApriEs(f){const lib=pyLibro();if(!f||!lib)return;try{const r=await fetch(LIBRO_URL+lib+'/codice/'+f+libQ(lib),{cache:'no-cache'});if(!r.ok)throw new Error('file non trovato');const t=(await r.text()).slice(0,50000);if(pyCarica(t))pyScrivi('Caricato l\'esercizio '+f+'. Premi ▶ Esegui.\n','sys')}catch(e){toast('Non riesco a caricare l\'esercizio: '+(e.message||''))}$py('pyEs').value=''}
+/* --- finestra --- */
+const PYMIN={w:320,h:260};
+function pyPosiziona(){const w=$py('pyt');if(IPH){w.style.cssText='';w.classList.toggle('meta',!!pyBox().half);return}const t=pyBox(),vw=innerWidth,vh=innerHeight;
+ const W=Math.max(PYMIN.w,Math.min(vw-16,+t.w||Math.min(560,vw-40))),H=Math.max(PYMIN.h,Math.min(vh-16,+t.h||Math.min(460,vh-160)));
+ const X=Math.max(8,Math.min(vw-W-8,t.x!=null?+t.x:vw-W-24)),Y=Math.max(8,Math.min(vh-H-8,t.y!=null?+t.y:Math.max(16,vh-H-130)));
+ Object.assign(w.style,{left:X+'px',top:Y+'px',width:W+'px',height:H+'px'})}
+function termApri(){const w=$py('pyt');if(!w.hidden&&!w.classList.contains('ridotta')){termChiudi();return}w.hidden=false;w.classList.remove('ridotta');$py('pyIco').hidden=true;pyBox().aperto=true;pyPosiziona();
+ if(!$py('pyEd').value&&pyCur())$py('pyEd').value=pyCur();pyNumeri();pyProgLista();pyEsercizi();pyModo(pyBox().mode==='prog'?'prog':'repl');pyAgg();pyAvvia().catch(()=>{})}
+function termChiudi(){$py('pyt').hidden=true;$py('pyIco').hidden=true;pyBox().aperto=false;pyAgg()}
+function termRiduci(){$py('pyt').classList.add('ridotta');$py('pyt').hidden=true;$py('pyIco').hidden=false;pyAgg()}
+function pyAgg(){try{bar()}catch(e){}const b=$py('telPy');if(b)b.setAttribute('aria-pressed',!$py('pyt').hidden)}
+{let dr=null;const w=$py('pyt');
+ $py('pyH').addEventListener('pointerdown',e=>{if(IPH||e.target.closest('button'))return;const r=w.getBoundingClientRect();dr={k:'m',x:e.clientX,y:e.clientY,l:r.left,t:r.top};try{$py('pyH').setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ $py('pyRs').addEventListener('pointerdown',e=>{if(IPH)return;const r=w.getBoundingClientRect();dr={k:'r',x:e.clientX,y:e.clientY,w:r.width,h:r.height};try{$py('pyRs').setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();e.stopPropagation()});
+ const muovi=e=>{if(!dr)return;const t=pyBox();if(dr.k==='m'){t.x=Math.round(dr.l+e.clientX-dr.x);t.y=Math.round(dr.t+e.clientY-dr.y)}else{t.w=Math.round(dr.w+e.clientX-dr.x);t.h=Math.round(dr.h+e.clientY-dr.y)}pyPosiziona()};
+ const fine=()=>{if(!dr)return;dr=null;const r=w.getBoundingClientRect(),t=pyBox();t.x=Math.round(r.left);t.y=Math.round(r.top);t.w=Math.round(r.width);t.h=Math.round(r.height);try{save()}catch(_){}};
+ ['pyH','pyRs'].forEach(i=>{$py(i).addEventListener('pointermove',muovi);$py(i).addEventListener('pointerup',fine);$py(i).addEventListener('pointercancel',fine)});
+ /* niente arriva al quaderno sotto la finestra */
+ ['pointerdown','touchstart'].forEach(ev=>w.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ addEventListener('resize',()=>{if(!w.hidden)pyPosiziona()})}
+$py('pyX').onclick=termChiudi;$py('pyMin').onclick=termRiduci;$py('pyIco').onclick=termApri;
+$py('pyMeta').onclick=()=>{const t=pyBox();t.half=!t.half;pyPosiziona();try{save()}catch(e){}};
+$py('pyt').querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>pyModo(b.dataset.pm));
+$py('pyGo').onclick=()=>{if(PYMODO==='prog')pyEseguiProg();else pyInvio()};$py('pyStop').onclick=pyFerma;
+$py('pyPul').onclick=pyPulisci;$py('pyTab').onclick=()=>{const ed=$py('pyEd');ed.focus();pyTasto({key:'Tab',shiftKey:false,target:ed,preventDefault(){}})};
+$py('pySalva').onclick=pySalvaCome;$py('pyDel').onclick=pyElimina;
+$py('pySalvati').onchange=e=>{const n=e.target.value,p=pyProg();if(n&&p.prog[n]!=null)pyCarica(p.prog[n])};
+$py('pyEs').onchange=e=>pyApriEs(e.target.value);
+$py('pyEd').addEventListener('keydown',pyTasto);$py('pyEd').addEventListener('input',pyCambia);$py('pyEd').addEventListener('scroll',()=>{$py('pyNum').scrollTop=$py('pyEd').scrollTop});
+$py('pyIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pyInvio();return}
+ if(PYASK||PYMODO!=='repl')return;if(e.key==='ArrowUp'&&PYHIST.length){e.preventDefault();PYHI=PYHI<0?PYHIST.length-1:Math.max(0,PYHI-1);e.target.value=PYHIST[PYHI]}
+ else if(e.key==='ArrowDown'&&PYHI>=0){e.preventDefault();PYHI++;if(PYHI>=PYHIST.length){PYHI=-1;e.target.value=''}else e.target.value=PYHIST[PYHI]}});
+$py('astPy').onclick=termApri;/* il ›_ della barra del telefono passa dal gestore della barra */
 
 boot();
 }
