@@ -280,7 +280,7 @@ body.solo-phone #pop{position:static;display:block;transform:none;width:auto;max
 .acc{background:#f6efe1;color:#2d2620;border-radius:20px;padding:26px;width:min(380px,92vw);text-align:left;box-shadow:0 20px 50px #000a}.acc h2{font:600 26px Newsreader,serif;margin:0 0 4px}.acc p{color:#7a6e60;font-size:14px;margin:0 0 14px}
 .acc label{display:block;font-size:13px;color:#7a6e60;margin:10px 0 4px}.acc input{width:100%;padding:11px 12px;border:1px solid #c9bca6;border-radius:10px;font-size:16px;background:#fff;color:#2d2620}.acc .btn{width:100%;margin-top:16px}.acc .err{color:#b8452f;margin:10px 0 0;min-height:1em}
 .sync{font-size:11px;color:#c9b9a3;white-space:nowrap}.sync[data-s="non salvato"]{color:#ff9a8a}
-.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#161514;color:#f3ead9;padding:10px 16px;border-radius:20px;font-size:14px;z-index:200;display:none;max-width:90vw;text-align:center}.toast.on{display:block}
+.toast{pointer-events:none;position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#161514;color:#f3ead9;padding:10px 16px;border-radius:20px;font-size:14px;z-index:200;display:none;max-width:90vw;text-align:center}.toast.on{display:block}
 .latta{position:relative;margin:34px auto 4px;height:132px;max-width:340px;border-radius:12px 12px 14px 14px;background:linear-gradient(180deg,#eef0f1 0,#b9bfc3 9%,#2a2d31 14%,#1b1d20 100%);box-shadow:0 0 0 1px #6d7378,inset 0 1px 0 #fff,0 8px 16px #0003;overflow:visible}
 .latta .lfila{position:absolute;left:10px;right:10px;bottom:30px;height:170px;display:flex;justify-content:center;align-items:flex-end;overflow-x:auto;overflow-y:visible;scrollbar-width:none}
 .latta .lfila::-webkit-scrollbar{display:none}
@@ -436,6 +436,43 @@ html,body{overscroll-behavior:none}
 .msg .mf{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;white-space:normal}.msg .mf span{font:500 11px Inter,sans-serif;color:#a99c8c;background:#2f2b27;border-radius:8px;padding:2px 6px}.msg .mf a{font:500 11px Inter,sans-serif;color:#9fc0ff;text-decoration:underline}
 .msg.nota{background:none;color:#8a7c68;font-size:12px;padding:2px 4px}
 .ask #qGo{border:0;border-radius:12px;background:#b8452f;color:#fff;font:600 13px Inter,sans-serif;padding:0 14px;min-height:42px}.ask #qGo:disabled{opacity:.5}
+/* v1.73: linguette dei segnapagina con la scritta in verticale */
+.tabs .tabk.v{left:0;right:auto;width:var(--tw,28px)!important;height:auto!important;min-height:44px;padding:9px 0!important;border-radius:0 8px 8px 0!important;display:flex;align-items:center;justify-content:center;overflow:visible;white-space:nowrap;font:600 var(--tf,12px)/1 Inter,sans-serif!important;letter-spacing:.03em;text-align:center;transition:width .15s}
+.tabs .tabk.v span{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap;display:block}
+.tabs .tabk.v.cur{width:calc(var(--tw,28px) + 5px)!important}
+.tabs .tabk.v.sx{border-radius:8px 0 0 8px!important;box-shadow:-2px 2px 4px #0005}.tabs .tabk.v.sx span{transform:rotate(180deg)}
+.tabs .tabk.v[hidden]{display:none!important}
+/* v1.73: Indice dei capitoli */
+.idxdl .card{max-width:520px;width:calc(100% - 24px);max-height:86%;display:flex;flex-direction:column}.idxdl h3 small{display:block;font:500 13px Inter,sans-serif;color:#8a7c68;margin-top:2px}
+.idxL{overflow:auto;margin:8px -6px 0;padding:0 6px;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+.idxr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #e6dccb;background:none;padding:12px 4px;min-height:48px;cursor:pointer;color:#2d2620}
+.idxr i{flex:none;width:6px;align-self:stretch;border-radius:3px}.idxr b{flex:1;font:600 16px Newsreader,serif}.idxr.l2 b{font:500 14px Inter,sans-serif;padding-left:14px}.idxr small{flex:none;font:500 12px Inter,sans-serif;color:#8a7c68}
+.idxr[aria-current=true]{background:#efe5d3;border-radius:10px}.idxv{font:13px Inter,sans-serif;color:#8a7c68;padding:16px 4px}
+/* v1.73: telefono usato come quaderno (body.tel-q) */
+.telq{margin:0 0 10px}.telq p{margin:0 0 8px;font-size:13px;line-height:1.4;color:#e8dccb;background:#3a2a22;border-radius:12px;padding:10px 12px}.telq button{width:100%;min-height:46px;border:0;border-radius:14px;background:#efe7da;color:#171513;font:600 14px Inter,sans-serif}.telq.ok button{min-height:38px;background:#2a2826;color:#efe7da;font-weight:500;font-size:13px}
+body:not(.solo-phone) #telqBox{display:none!important}/* G1: niente «Leggi e scrivi qui» su iPad, Mac e telefono già quaderno */
+.pcmd .wide.tq{background:#efe7da;color:#171513;font-weight:600}
+.telbar{display:none}
+body.tel-q .telbar{display:flex;align-items:center;position:fixed;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:45;gap:2px;padding:4px;border-radius:24px;background:#161514eb;box-shadow:0 6px 16px #0007;max-width:calc(100vw - 8px)}
+.telbar button{min-height:40px;min-width:40px;border:0;border-radius:20px;background:none;color:#f3ead9;font:600 13px Inter,sans-serif;padding:0 9px;white-space:nowrap;flex:none}
+.telbar [data-t=prev],.telbar [data-t=next]{font-size:24px;line-height:1;padding:0 6px}
+.telbar button[aria-pressed=true]{background:#efe7da;color:#171513}
+.telbar .tpg{font:500 12px Inter,sans-serif;color:#c9b9a3;padding:0 2px;white-space:nowrap;min-width:38px;text-align:center}
+.telbar #telAst{background:#2a2826}.telbar #telAst.ipad{background:#2e6b4f;color:#fff}
+body.tel-q:not(.tq-aperto) .telbar .solo-q{display:none}
+body.tel-q .lib{padding-top:calc(64px + env(safe-area-inset-top))}
+body.tel-q .open .desk{padding:calc(54px + env(safe-area-inset-top)) 4px 96px!important}
+body.tel-q .bar{bottom:calc(8px + env(safe-area-inset-bottom))}body.tel-q .slot{width:43px}body.tel-q .slot .nm{font-size:7.5px;letter-spacing:.02em}body.tel-q .bar{scroll-snap-type:x proximity}
+body.tel-q .pop{bottom:calc(92px + env(safe-area-inset-bottom));max-height:calc(100% - 160px)}
+body.tel-q .calcpop{right:8px;bottom:calc(92px + env(safe-area-inset-bottom))}
+body.tel-q .phone{top:calc(54px + env(safe-area-inset-top));right:6px;max-width:calc(100vw - 12px)}
+body.tel-q .phone .ps{height:calc(100dvh - 64px - env(safe-area-inset-top))}
+@media (orientation:landscape){
+ body.tel-q .telbar{left:auto;right:calc(6px + env(safe-area-inset-right));transform:none}
+ body.tel-q .open .desk{padding:calc(4px + env(safe-area-inset-top)) calc(4px + env(safe-area-inset-right)) calc(74px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left))!important}
+ body.tel-q .bar{transform:translateX(-50%) scale(.82);transform-origin:50% 100%;bottom:4px}
+ body.tel-q .pop{bottom:70px;max-height:calc(100% - 80px)}body.tel-q .calcpop{bottom:70px}
+ body.tel-q .lib{padding-top:calc(60px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -510,6 +547,7 @@ html,body{overscroll-behavior:none}
  <div class="dlg" id="tdlg" role="dialog" aria-modal="true" aria-labelledby="tT"><div class="card"><h3 id="tT">Scrivi</h3>
   <textarea id="tTxt" aria-label="Testo"></textarea><p class="note">Puoi scrivere con la tastiera oppure a mano con la Pencil: l'iPad trasforma la grafia in testo.</p>
   <div class="row"><button class="btn dg" id="tDel">Elimina</button><span class="sp"></span><button class="btn" id="tCancel">Annulla</button><button class="btn pr" id="tOk">Fatto</button></div></div></div>
+ <div class="dlg idxdl" id="idxDlg" role="dialog" aria-modal="true" aria-labelledby="idxT"><div class="card"><h3 id="idxT">Indice<small id="idxS"></small></h3><div class="idxL" id="idxL"></div><div class="row" style="margin-top:12px"><button class="btn" id="idxLib">Torna ai quaderni</button><span class="sp"></span><button class="btn pr" id="idxNo">Chiudi</button></div></div></div>
  <div class="dlg cerdl" id="cerDlg" role="dialog" aria-modal="true" aria-labelledby="cerT"><div class="card"><h3 id="cerT">Cerca nei quaderni</h3><div class="cerq"><input id="cerQ" type="search" placeholder="Una parola scritta a mano" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pr" id="cerGo">Cerca</button></div><p class="note" id="cerN">Cerco in tutto quello che hai scritto nei tuoi quaderni. Una pagina appena scritta entra nella ricerca dopo qualche secondo.</p><div id="cerL"></div><div class="row"><span class="sp"></span><button class="btn" id="cerNo">Chiudi</button></div></div></div>
  <div class="dlg scrdl" id="scrDlg" role="dialog" aria-modal="true" aria-labelledby="scrT"><div class="card"><h3 id="scrT">Aggiungi alla Scrivania</h3>
   <p class="note" style="margin:0 0 6px">Ho letto queste righe sulla pagina. Togli la spunta a quelle che non vuoi e correggi il testo se serve. Le scritte a mano restano sulla pagina.</p>
@@ -520,13 +558,14 @@ html,body{overscroll-behavior:none}
 <aside class="phone" id="phone" aria-label="Pannello iPhone e Claude"><div class="ps">
  <div class="ptop"><b id="phTitle">Claude</b><span class="vtag" id="verP"></span><span class="chip" id="plink" style="display:none"></span><button id="pclose" aria-label="Chiudi">✕</button></div>
  <div class="tabsr" role="tablist"><button role="tab" aria-selected="false" data-p="ast">Astuccio</button><button role="tab" aria-selected="false" data-p="pcalc">Calcolatrice</button><button role="tab" aria-selected="false" data-p="pmn">Menu</button><button role="tab" aria-selected="true" data-p="ia">Claude</button></div>
- <div class="pane" id="ast"><div class="astoff" id="astOff" hidden><div class="aoI">✎</div><b>L'astuccio è sull'iPad</b><p>Gli strumenti adesso sono sul tablet. Toccando qui li sposti sul telefono e il tablet resta tutto per la pagina.</p><button id="astPrendi">Sposta l'astuccio sul telefono</button></div><div class="pquick" id="pquick"></div><div class="ptools" id="ptools"></div><div id="psz" hidden></div><div id="ppal" hidden></div></div>
+ <div class="pane" id="ast"><div class="telq" id="telqBox"><p id="telqTxt" hidden></p><button id="telqGo">Leggi e scrivi qui</button></div><div class="astoff" id="astOff" hidden><div class="aoI">✎</div><b>L'astuccio è sull'iPad</b><p>Gli strumenti adesso sono sul tablet. Toccando qui li sposti sul telefono e il tablet resta tutto per la pagina.</p><button id="astPrendi">Sposta l'astuccio sul telefono</button></div><div class="pquick" id="pquick"></div><div class="ptools" id="ptools"></div><div id="psz" hidden></div><div id="ppal" hidden></div></div>
  <div class="pane" id="pcalc"></div><div class="pane" id="pmn"><div class="bst tel" id="pstato" role="status" hidden><b></b><span></span></div><div class="pcmd" id="pcmd"></div><div class="pcarta" id="pcarta" hidden></div><div class="pcarta pmenu" id="pmenu" hidden></div></div>
  <div class="pane on" id="ia"><div class="pch"><button id="pcLst" aria-expanded="false">Conversazioni ▾</button><span id="pcTit"></span><button id="pcNew">Nuova</button></div><div class="pcl" id="pcList" hidden></div><div class="chat" id="chat"><div class="msg">Sono accanto a te. Quando vuoi leggo la pagina che stai scrivendo.</div></div>
   <div class="ask"><input id="q" placeholder="Chiedi a Claude: conosce la memoria di Next" aria-label="Domanda per Claude" enterkeyhint="send"><button id="qGo">Invia</button></div>
   <button class="put" id="read">Leggi la pagina</button><button class="put put2" id="grafo">Analizza la mia scrittura</button>
   <div class="demo">Rispondo con la memoria di Next e la trascrizione della pagina aperta sull'iPad.</div></div>
 </div></aside>
+<nav class="telbar" id="telbar" aria-label="Telefono come quaderno"><button class="solo-q" data-t="lib" aria-label="Indice dei capitoli e quaderni">☰</button><button class="solo-q" data-t="prev" aria-label="Pagina precedente">‹</button><span class="tpg solo-q" id="telPg"></span><button class="solo-q" data-t="next" aria-label="Pagina successiva">›</button><button class="solo-q" data-t="lente" id="telLente" aria-label="Lente: cambia l'ingrandimento">Intera</button><button class="solo-q" data-t="pan" id="telPan" aria-pressed="false" aria-label="Scorri col dito invece di scrivere">Scorri</button><button data-t="ast" id="telAst" aria-label="Rimetti il telefono ad astuccio">Astuccio</button></nav>
 <div class="toast" id="toast" role="status"></div>
 <div class="ovl" id="caric"><div><div class="spin"></div><p id="caricT">Apro i tuoi quaderni…</p><button class="btn pr" id="riprova" hidden>Riprova</button></div></div>
 <div class="ovl" id="accesso"><form class="acc" onsubmit="return false"><h2>Quaderno Next</h2><p>Entra con la mail e la password del portale Next.</p>
@@ -570,7 +609,17 @@ const toast=(t,ms)=>{$('toast').textContent=t;$('toast').classList.add('on');cle
 let warned=false;
 /* ===== collegamento a Supabase (edge «quaderno», accesso del portale) ===== */
 var UTENTE='';
-const VERSIONE='1.72 · 27/12/2026';
+/* v1.73 (27/12/2026), novità: il telefono può fare da QUADERNO quando l'iPad non c'è.
+   - all'avvio, se in 7 secondi non si vede un iPad collegato, il telefono apre da solo il quaderno normale (avviso breve);
+   - «Leggi e scrivi qui» sempre nella linguetta Astuccio e nel Menu del telefono; «Riporta l'astuccio sull'iPad» senza iPad ora lo dice;
+   - sul telefono-quaderno: barra in alto (quaderni, pagina ‹ ›, Lente, Scorri col dito, Astuccio), una pagina alla volta,
+     si scrive col dito («Scrive solo la Pencil» non vale sul telefono), pagine del libro più nitide quando si ingrandisce;
+   - quando l'iPad torna il telefono NON cambia da solo: lo propone, e si torna astuccio solo toccando «Astuccio». Scelta ricordata per sessione.
+   - su tutti i dispositivi: linguette dei segnapagina con la scritta in verticale (mai tagliata, senza sovrapposizioni) e «Indice» dei capitoli
+     nel Menu (sul telefono anche dal tasto ☰), da libri/<libro>/indice.json se c'è, altrimenti dai segnapagina.
+   iPad e la coppia iPad+iPhone collegati si comportano come nella 1.72. Con il solo Mac aperto il telefono non gli fa più da astuccio da solo
+   (resta in attesa e poi diventa quaderno); il telefono-quaderno ignora i comandi destinati all'iPad. */
+const VERSIONE='1.73 · 27/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -618,7 +667,7 @@ async function saveNow(){clearTimeout(saveNow.h);if(!TOKEN||!BOOTED)return;if(cu
  syncing=false;
  if(fail){stato('non salvato',fail);if(fail!=='sessione'){clearTimeout(saveNow.h);saveNow.h=setTimeout(saveNow,8000)}}else stato(dirtyKeys().length?'da salvare':'salvato');
  if(again){again=false;clearTimeout(saveNow.h);saveNow.h=setTimeout(saveNow,300)}}
-const prefs=()=>{const o={};PREFK.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});return o};
+const prefs=()=>{const o={};PREFK.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});if(TELQ&&TWO_IPAD!==undefined)o.two=TWO_IPAD;if(TELQ||PG_PEND){/* M7: «pg» lo salva telSalvaPg, solo per il quaderno aperto (anche subito dopo il ritorno ad astuccio, finché non ha finito) */if(PSYN.pg!==undefined){try{o.pg=JSON.parse(PSYN.pg)}catch(e){delete o.pg}}else delete o.pg}/* v1.73: il telefono non cambia la doppia pagina dell'iPad */return o};
 const DIRTY=new Set();
 const save=()=>{EPOCH++;pushTool();try{if(S.open>=0&&B()){DIRTY.add(pkey(pn()));const m=+($('otherW')&&$('otherW').dataset.n);if(S.two&&m>=1)DIRTY.add(pkey(m))}}catch(e){}if(!BOOTED)return;clearTimeout(saveNow.h);stato('da salvare');saveNow.h=setTimeout(saveNow,1200)};
 async function loadPages(id){if(!id||LOADED[id]||NEW.has(id))return;stato('apro…');const r=await api('pagine',{quaderno_id:id});
@@ -661,7 +710,7 @@ function collegaTempoReale(){if(!CANALE||RT)return;const H={},P=[];let ws=null,r
    else if(m.event==='presence_diff'){const d=m.payload||{};Object.keys(d.leaves||{}).forEach(k=>delete pres[k]);Object.assign(pres,d.joins||{});avvisa()}};
   ws.onclose=()=>{joined=false;clearInterval(hb);pres={};avvisa();setTimeout(apri,3000)}};
  RT={emit:(t,d)=>send('broadcast',{type:'broadcast',event:t,payload:d||{}}),on:(t,f)=>{(H[t]=H[t]||[]).push(f)},presence:d=>{mia={tab:TAB,...(d||{})};if(joined)send('presence',{type:'presence',event:'track',payload:mia})},onPeers:f=>{P.push(f)}};
- mia={tab:TAB,ruolo:PH?'iphone':'ipad'};apri()}
+ mia={tab:TAB,...presenzaMia()};apri()}
 addEventListener('pagehide',()=>{diario();saveNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden){diario();saveNow()}});
 const B=()=>S.books[S.open];const pkey=n=>B().id+'#'+n;const pn=()=>B()?(S.pg[B().id]||1):1;
 const page=(n=pn())=>ST[pkey(n)]||(ST[pkey(n)]=[]);let redo=[];
@@ -674,6 +723,7 @@ const K='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="ro
 const ICONS={matite:`<path d="M5 19 6 15 16 5l3 3L9 18Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`,colore:`<path d="M5 19 6 15 16 5l3 3L9 18Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 19 6 15l3 3Z" fill="currentColor"/>`,matita:`<path d="M5 19 6 15 16 5l3 3L9 18Z" ${K}/><path d="m14 7 3 3" ${K}/>`,carbone:`<path d="M6 18 15 6l3 2-9 12Z" ${K} stroke-width="2.4"/><path d="M4 20c2-1 3-1 4 0" ${K}/>`,roller:`<path d="M7 17 17 7l1.5 1.5-10 10Z" ${K}/><path d="m5 19 2-2" ${K}/>`,stilo:`<path d="M12 3 7.5 12 12 21l4.5-9Z" ${K}/><path d="M12 12v9" ${K}/><circle cx="12" cy="11" r="1.2" fill="currentColor"/>`,fine:`<path d="M5 19 17 7" ${K}/><path d="m15 5 4 4" ${K}/>`,marker:`<path d="M5 19l2-6 8-8 4 4-8 8Z" ${K}/>`,pastello:`<path d="M6 18 15 9l3 3-9 9H6Z" ${K}/><path d="m15 9 2-5 3 3-5 2" ${K}/>`,sfera:`<path d="M7 17 17 7l1.5 1.5-10 10Z" ${K}/><circle cx="5.6" cy="18.4" r="1" fill="currentColor"/><path d="m15 5 4 4" ${K}/>`,feltro:`<path d="M6 18 16 8l2 2L8 20H6Z" ${K} stroke-width="2.2"/><path d="m4 20 2-2" ${K} stroke-width="2.6"/>`,acq:`<path d="M14 4c3 0 6 3 6 6l-8 8" ${K}/><path d="M12 18c-2 2-6 2-8 2 0-2 0-6 2-8 2-2 4-2 6 0s2 4 0 6Z" ${K}/>`,hl:`<path d="M4 20h7M7 17l-1-4 9-9 4 4-9 9Z" ${K}/>`,gomma:`<path d="M4 16 13 7l5 5-7 7H7Z" ${K}/><path d="m9 11 5 5" ${K}/>`,sposta:`<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" ${K}/>`,
  carta:`<rect x="5" y="3" width="14" height="18" rx="1.5" ${K}/><path d="M8 8h8M8 11.5h8M8 15h5" ${K}/>`,righello:`<g transform="rotate(-30 12 12)"><rect x="2" y="8.5" width="20" height="7" rx="1.5" ${K}/><path d="M6 8.5v3M10 8.5v4M14 8.5v3M18 8.5v4" ${K}/></g>`,calcoli:`<rect x="5" y="2.5" width="14" height="19" rx="3" ${K}/><rect x="8" y="5.5" width="8" height="3.5" fill="currentColor"/><path d="M8.5 13h1M14.5 13h1M8.5 17h1M14.5 17h1" ${K} stroke-width="2.2"/>`,oggetti:`<rect x="4" y="4" width="11" height="11" rx="1" ${K}/><path d="M10 20h10V10" ${K}/>`,annulla:`<path d="M9 14 4 9l5-5" ${K}/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" ${K}/>`,ripeti:`<path d="m15 14 5-5-5-5" ${K}/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" ${K}/>`,menu:`<circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/>`};
 const PICO={lib:`<path d="M4 5h6v15H4zM14 5h6v15h-6zM6.5 9h1M16.5 9h1"/>`,fs:`<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>`,claude:`<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>`,web:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.9 4 6 4 9s-1.2 6.1-4 9c-2.8-2.9-4-6-4-9s1.2-6.1 4-9Z"/>`,pagine:`<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>`,undo:`<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>`,redo:`<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>`,prev:`<circle cx="12" cy="12" r="9"/><path d="m13.5 8-4 4 4 4"/>`,next:`<circle cx="12" cy="12" r="9"/><path d="m10.5 8 4 4-4 4"/>`,two:`<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Zm0 0v13"/>`,agg:`<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/>`,clr:`<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>`};
+PICO.indice=`<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>`;/* v1.73 */
 const pico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" ${K}>${PICO[k]||ICONS[k]||''}</svg>`;
 const slot=(id,name,pressed,color,attr)=>`<button class="slot" ${attr||''} aria-label="${name}" aria-pressed="${!!pressed}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg><span class="nm">${name}</span><i class="dot" style="background:${color||'transparent'}"></i></button>`;
 
@@ -683,7 +733,7 @@ Object.assign(PICO,{leggi:`<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2
  cond:`<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5v10h14V11h-1"/>`,salva:`<path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/>`,rin:`<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="M13 20h7"/>`,
  suoni:`<path d="M4 9.5h4l5-4.5v14l-5-4.5H4Z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>`,pencil:`<path d="M5 19 6 15 16 5l3 3L9 18Z"/><path d="m14 7 3 3"/>`,testo:`<path d="M4 18 8.5 6h1L14 18M5.6 14h6.8"/><path d="M16 11.5c.6-.9 1.6-1.4 2.6-1.2 1 .2 1.4 1 1.4 2V18M20 14.5c-1.6-.4-4 .1-4 1.9 0 1.6 2.6 2 4 .1"/>`,scrittura:`<path d="M3 16c2.4-5 4.2-5.6 5.2-2.4s2.6 3.4 4.8-.4 3.6-4.2 5-1.2 1.6 3 3 1"/><path d="M4 20h16"/>`,cerca:`<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5.2-5.2"/>`,elim:`<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>`});
 /* UNA sola griglia: [comando, etichetta, icona, tipo]. tipo: 'cmd' comando; 'id' = tasto che sull'iPad ha già il suo gestore ($('mRead').onclick ecc.) e dall'iPhone va come mclick; 'tg' = interruttore; 'del' = Elimina, in fondo, con doppia conferma */
-const MENU_TASTI=[['undo','Annulla','undo'],['redo','Ripeti','redo'],['prev','Indietro','prev'],['next','Avanti','next'],['carta','Carta','carta'],['obj','Oggetti','oggetti'],['two','2 pagine','two'],['web','Web','web'],['all','Pagine','pagine'],['claude','Claude','claude'],['agg','Aggiorna','agg'],['fs','Schermo intero','fs'],['lib','Quaderni','lib'],
+const MENU_TASTI=[['undo','Annulla','undo'],['redo','Ripeti','redo'],['prev','Indietro','prev'],['next','Avanti','next'],['carta','Carta','carta'],['obj','Oggetti','oggetti'],['two','2 pagine','two'],['web','Web','web'],['all','Pagine','pagine'],['indice','Indice','indice'],['claude','Claude','claude'],['agg','Aggiorna','agg'],['fs','Schermo intero','fs'],['lib','Quaderni','lib'],
  ['mRead','Leggi la pagina','leggi','id'],['mGrafo','Analisi della scrittura','grafo','id'],['mCvt','Scrittura in testo','testo','id'],['mInk','Torna alla scrittura','scrittura','id'],['mFind','Cerca nei quaderni','cerca','id'],['mShare','Condividi','cond','id'],['mSave','Salva come immagine','salva','id'],['mRen','Rinomina il quaderno','rin','id'],
  ['snd','Suoni','suoni','tg'],['palm','Scrive solo la Pencil','pencil','tg'],['kbg','Tastiera grande','testo','tg'],['mDel','Elimina il quaderno','elim','del']];
 /* UNICHE differenze ammesse fra le due griglie: «Claude» c'è solo sull'iPad (sull'iPhone c'è la linguetta Claude in alto);
@@ -730,8 +780,8 @@ function openCover(){removeCover();closed=false;$('open').classList.remove('chiu
  if(S.two&&$('otherW'))$('otherW').animate([{opacity:0},{opacity:0,offset:.62},{opacity:1}],{duration:1400});d.animate([{transform:'perspective(2400px) rotateY(0)'},{transform:'perspective(2400px) rotateY(0)',offset:.25},{transform:'perspective(2400px) rotateY(-165deg)',opacity:1},{transform:'perspective(2400px) rotateY(-180deg)',opacity:0}],{duration:1400,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>d.remove()}
 function closeCover(){closed=true;$('open').classList.add('chiuso');layout();requestAnimationFrame(size);removeCover();const d=coverEl();d.onclick=()=>openCover();$('wrap').append(d);flipSound(1.3);
  d.animate([{transform:'perspective(2400px) rotateY(-180deg)',opacity:0},{transform:'perspective(2400px) rotateY(-150deg)',opacity:1,offset:.15},{transform:'perspective(2400px) rotateY(0)'}],{duration:1100,easing:'cubic-bezier(.4,0,.2,1)'})}
-function layout(){const b=B();if(!b)return;const a=fmtOf(b);const two=!!S.two&&!closed;const dk=document.querySelector('.desk'),cs=getComputedStyle(dk);const aw=dk.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=dk.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
- const awT=aw-2*Math.min(60,Math.max(0,aw*.08));let pw=Math.min(S.two?awT/2:awT,ah*a);/* v1.56: margine per le linguette (Sante 10/12) */if(!(pw>50))pw=Math.max(200,Math.min(window.innerWidth-140,(window.innerHeight-190)*a));const ph=pw/a;for(const el of [$('wrap'),$('otherW')]){el.style.width=pw+'px';el.style.height=ph+'px';el.style.aspectRatio='auto'}$('spread').style.height=ph+'px';$('spread').classList.toggle('two',two);$('spreadBtn').setAttribute('aria-pressed',two);
+function layout(){const b=B();if(!b)return;if(TELQ&&S.two){TWO_IPAD=true;S.two=false}/* v1.73: sul telefono una pagina alla volta */const a=fmtOf(b);const two=!!S.two&&!closed;const dk=document.querySelector('.desk'),cs=getComputedStyle(dk);const aw=dk.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=dk.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ const awT=aw-2*(TELQ?28:Math.min(60,Math.max(0,aw*.08)));/* v1.73: sul telefono margine stretto, quanto basta alle linguette */let pw=Math.min(S.two?awT/2:awT,ah*a);/* v1.56: margine per le linguette (Sante 10/12) */if(!(pw>50))pw=Math.max(200,Math.min(window.innerWidth-140,(window.innerHeight-190)*a));const ph=pw/a;for(const el of [$('wrap'),$('otherW')]){el.style.width=pw+'px';el.style.height=ph+'px';el.style.aspectRatio='auto'}$('spread').style.height=ph+'px';$('spread').classList.toggle('two',two);$('spreadBtn').setAttribute('aria-pressed',two);
  const n=pn(),left=n%2===0;$('wrap').classList.toggle('left',two&&left);$('otherW').classList.toggle('right',two&&left);
  if(two){const m=left?n+1:n-1;$('otherW').style.display='';$('otherW').dataset.n=m;$('opg').textContent=m>=1?'pagina '+m:'';$('opg').style.visibility=m>=1&&isLibro(paperOf(B(),m))?'hidden':''}}
 function endpaper(x,W,H){const b=B();x.fillStyle=PCOL[b.pc===5?5:1][1];x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(grain(),'repeat');x.fillRect(0,0,W,H);x.fillStyle=b.pc===5?'#bbb':'#8a7c68';x.font='600 11px Inter, sans-serif';x.fillText('QUESTO QUADERNO APPARTIENE A',W*.14,H*.3);x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(W*.14,H*.3+34);x.lineTo(W*.86,H*.3+34);x.stroke();x.font='700 26px Caveat, cursive';x.fillText(UTENTE||'',W*.14,H*.3+28);x.font='600 30px Newsreader, serif';x.fillText(b.n,W*.14,H*.18);x.font='500 10px Inter, sans-serif';x.fillText('Next · Move Energy',W*.14,H*.92)}
@@ -740,8 +790,8 @@ function frecce(){const two=S.two&&!closed&&S.open>=0;let otherLeft=true;try{if(
  $('ipPrev').hidden=two&&otherLeft;$('ipNext').hidden=two&&!otherLeft;$('opPrev').hidden=!two||!otherLeft;$('opNext').hidden=!two||otherLeft}
 function drawOther(){frecce();if(!S.two||closed)return;const m=+$('otherW').dataset.n;const W=book.clientWidth,H=book.clientHeight,c=$('oc'),d=devicePixelRatio||1;c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);if(m>=1){const k='o'+pkey(m),arr=ST[pkey(m)]||[],sig=aid(arr)+'|'+arr.length+'|'+EPOCH+'|'+c.width+'x'+c.height+'|'+paperOf(B(),m)+B().pc;const e=PC.get(k);if(e&&e.sig===sig){x.setTransform(1,0,0,1,0,0);x.drawImage(e.cv,0,0);return}render(x,W,H,m);const cv2=(e&&e.cv)||document.createElement('canvas');cv2.width=c.width;cv2.height=c.height;cv2.getContext('2d').drawImage(c,0,0);PC.set(k,{sig,cv:cv2});pcTrim()}else endpaper(x,W,H)}
 $('otherW').addEventListener('pointerdown',e=>{const m=+$('otherW').dataset.n;if(!(m>=1))return;e.preventDefault();S.pg[B().id]=m;redo=[];layout();size();draw();save();try{cv.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType,pressure:e.pressure,tiltX:e.tiltX,tiltY:e.tiltY,isPrimary:e.isPrimary,buttons:e.buttons,button:e.button}))}catch(_){}});
-$('spreadBtn').onclick=()=>{S.twoDopo=false;S.two=!S.two;save();layout();requestAnimationFrame(size)};
-function size(){layout();const W=book.clientWidth,H=book.clientHeight;if(!W)return;const zs=(typeof Z!=='undefined'&&Z)?Z.s:1;const d=Math.min(3,(devicePixelRatio||1)*zs);for(const [c,x] of [[cv,ctx],[bgc,bctx],[lv,lctx]]){c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0)}draw()}
+$('spreadBtn').onclick=()=>{if(TELQ){toast('Sul telefono si vede una pagina alla volta.');return}S.twoDopo=false;S.two=!S.two;save();layout();requestAnimationFrame(size)};
+function size(){layout();const W=book.clientWidth,H=book.clientHeight;if(!W)return;const zs=(typeof Z!=='undefined'&&Z)?Z.s:1;const d=Math.min(TELQ?5:3,(devicePixelRatio||1)*zs);/* v1.73: sul telefono si ingrandisce molto (Lente): più risoluzione */for(const [c,x] of [[cv,ctx],[bgc,bctx],[lv,lctx]]){c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0)}draw()}
 let GR=null;
 function grain(){if(GR)return GR;const g=document.createElement('canvas');g.width=g.height=160;const x=g.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=14}x.putImageData(d,0,0);return GR=g}
 const paperOf=(b,n)=>(b.pp&&b.pp[n])||(typeof scrCartaDi==='function'&&scrCartaDi(b,n))||b.p;
@@ -763,7 +813,7 @@ function libroImg(p,mini){const m=LIBRO_RE.exec(p);if(!m)return null;const u=LIB
  im=new Image();im.crossOrigin='anonymous';im.decoding='async';im._mini=!!mini;
  const fatto=()=>{EPOCH++;try{if(mini)libroMiniature();else if(S.open>=0&&B())draw()}catch(e){}};
  im.onload=fatto;im.onerror=()=>{im._err=1;im._t=Date.now();fatto();setTimeout(()=>{if(LIBRO_IMG.get(u)===im){EPOCH++;try{if(mini)libroMiniature();else if(S.open>=0&&B())draw()}catch(e){}}},20500)};im.src=u;LIBRO_IMG.set(u,im);
- for(const lim of [[false,6],[true,40]]){let n=[...LIBRO_IMG.values()].filter(x=>x._mini===lim[0]).length;for(const [k,v] of LIBRO_IMG){if(n<=lim[1])break;if(v._mini===lim[0]&&k!==u){LIBRO_IMG.delete(k);n--}}}
+ for(const lim of [[false,IPH?3:6],[true,40]])/* v1.73: sull'iPhone 3 pagine grandi in memoria */{let n=[...LIBRO_IMG.values()].filter(x=>x._mini===lim[0]).length;for(const [k,v] of LIBRO_IMG){if(n<=lim[1])break;if(v._mini===lim[0]&&k!==u){LIBRO_IMG.delete(k);n--}}}
  return im}
 /* ridisegna le miniature aperte quando una finisce di caricare */
 function libroMiniature(){clearTimeout(libroMiniature.h);libroMiniature.h=setTimeout(()=>{try{if(!$('all').classList.contains('on'))return;const W=book.clientWidth,H=book.clientHeight;
@@ -1062,7 +1112,7 @@ function flipSound(len){if(!S.snd)return;len=len||1;try{ensureAC();AC.resume();c
 
 /* --- scrittura con la Pencil: pressione, inclinazione, direzione, passaggio sopra la pagina --- */
 let pend=null,mdrag=null,lasso=null,SEL=[],SELK='';let cur=null,place=null,penSeen=false,RC=null,snapping=false,drag=null;
-const palmOk=e=>{if(e.pointerType==='pen'){penSeen=true;return true}if(e.pointerType==='touch'){if((e.width||0)>40||(e.height||0)>40)return false;if(S.palm&&penSeen)return false}return true};
+const palmOk=e=>{if(e.pointerType==='pen'){penSeen=true;return true}if(e.pointerType==='touch'){const lim=TELQ?90:40;/* v1.73: sul telefono il dito vale come penna; Safari dà al dito un contatto più largo */if((e.width||0)>lim||(e.height||0)>lim)return false;if(S.palm&&!TELQ&&penSeen)return false}return true};
 const R4=v=>Math.round(v*1e4)/1e4,R2=v=>Math.round(v*100)/100,R2n=v=>v==null?null:Math.round(v*100)/100;
 const PR=e=>e.pointerType==='pen'?Math.max(.02,e.pressure||0):.5;
 const AL=e=>e.pointerType==='pen'&&e.altitudeAngle!=null?e.altitudeAngle:(e.pointerType==='pen'&&e.tiltX!=null&&(e.tiltX||e.tiltY)?Math.PI/2-Math.min(1.4,Math.hypot(e.tiltX,e.tiltY)*Math.PI/180):null);
@@ -1081,12 +1131,12 @@ cv.addEventListener('pointerdown',e=>{closePops();hov.style.display='none';const
  if(tabPlace&&e.pointerType==='pen'){tabPlace=null;$('hint').classList.remove('on')}
  if(tabPlace){const c=tabPlace;tabPlace=null;$('hint').classList.remove('on');addTab(c,oy/H);return}
  if(place){const L=Array.isArray(place)?place:[place],nw=L.map((t,i)=>({t,x:ox/W,y:(oy+i*35)/H,c:'#1d3f8f',f:28,rw:Math.round(W)}));page().push(...nw);place=null;$('hint').classList.remove('on');save();draw();if(nw.length>1){SEL=nw;SELK=pkey(pn());selDraw()}return}
- const fingerSm=e.pointerType==='touch'&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
+ const fingerSm=e.pointerType==='touch'&&!TELQ&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
  if(!fingerSm&&!palmOk(e))return;
  if(S.tool!=='sposta'&&!fingerSm){const ts=hitT(ox,oy);if(ts){cv.setPointerCapture(e.pointerId);pend={s:ts,x:e.clientX,y:e.clientY,ox,oy,e0:e,lp:setTimeout(()=>{if(!pend)return;const p=pend;pend=null;if(!SEL.includes(p.s)){SEL=[p.s];SELK=pkey(pn())}selStartDrag(p);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},450)};return}if(SEL.length){SEL=[];selDraw()}}
  if(S.tool==='sposta'){const s=hit(ox,oy);if(s&&SEL.includes(s)){cv.setPointerCapture(e.pointerId);selStartDrag({x:e.clientX,y:e.clientY});return}if(!s||insideSel(ox,oy)){cv.setPointerCapture(e.pointerId);if(insideSel(ox,oy)){selStartDrag({x:e.clientX,y:e.clientY});return}lasso=[[ox,oy]];SEL=[];selDraw();return}cv.setPointerCapture(e.pointerId);drag={s,x:e.clientX,y:e.clientY,sx:s.x,sy:s.y,moved:false};return}
  beginStroke(e,ox,oy)});
-function beginStroke(e,ox,oy){const W=book.clientWidth,H=book.clientHeight;const fingerSm=e.pointerType==='touch'&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
+function beginStroke(e,ox,oy){const W=book.clientWidth,H=book.clientHeight;const fingerSm=e.pointerType==='touch'&&!TELQ&&(S.palm||penSeen)&&SMF.includes(S.tool)&&(e.width||0)<=90&&(e.height||0)<=90;
  cv.setPointerCapture(e.pointerId);audioOn(S.tool);let x=ox,y=oy;const sp=snap(x,y);snapping=!!sp;if(sp)[x,y]=sp;
  const t=(fingerSm||S.tool==='sfumino')?'sfum':S.tool;cur={id:rid().slice(0,13),k:t,c:t==='sfum'?'#000':tc(t),w:t==='sfum'?(S.tool==='sfumino'?tsz('sfumino'):Math.max(10,tsz(S.tool)*2.2)):tsz(t),o:top_(t),pen:e.pointerType==='pen',t0:Date.now(),seed:(Math.random()*1e9)|0,p:[[R4(x/W),R4(y/H),R2(PR(e)),0,R2n(AL(e)),R2n(AZ(e))]]};if(t==='matita')cur.g=S.grade||'HB';if(VARS[t])cur.v=vOf(t);if(t==='stilo')cur.m=S.model||'classica';cur.st=newSt(cur);redo=[];
  if(t==='sfum')return;if(WET(t))live();else dabs(ctx,cur,W,H,0,cur.st)}
@@ -1214,7 +1264,7 @@ function flip(dir,to){if(busy||S.open<0)return;if(!to&&!closed){const t=scrPross
  else{render(oc,W,H,m);curl(-1,off,()=>{S.pg[B().id]=m;draw();busy=false;save()})}}
 $('next').onclick=()=>flip(1);$('opPrev').onclick=e=>{e.stopPropagation();$('prev').click()};$('opNext').onclick=e=>{e.stopPropagation();$('next').click()};['opPrev','opNext'].forEach(i=>$(i).addEventListener('pointerdown',e=>e.stopPropagation()));$('ipPrev').onclick=e=>{e.stopPropagation();$('prev').click()};$('ipNext').onclick=e=>{e.stopPropagation();$('next').click()};
 $('prev').onclick=()=>flip(-1);
-var Z={s:1,x:0,y:0};const clampZ=()=>{const z=$('zoomer'),w=z.offsetWidth,h=z.offsetHeight;if(Z.s<=1){Z.s=1;Z.x=0;Z.y=0;return}Z.x=Math.min(0,Math.max(w*(1-Z.s),Z.x));Z.y=Math.min(0,Math.max(h*(1-Z.s),Z.y))};
+var Z={s:1,x:0,y:0};const clampZ=()=>{const z=$('zoomer'),w=z.offsetWidth,h=z.offsetHeight;if(Z.s<=1){Z.s=1;Z.x=0;Z.y=0;return}Z.x=Math.min(0,Math.max(w*(1-Z.s),Z.x));Z.y=Math.min(TELQ?telSopra():0,Math.max(h*(1-Z.s),Z.y))};/* v1.73: sul telefono la pagina può scendere sotto la barra in alto */
 const zap=()=>{clampZ();$('zoomer').style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;$('zoomBtn').style.display=Z.s>1.02?'':'none';$('zoomBtn').textContent=Math.round(Z.s*100)+'%'};
 $('zoomBtn').onclick=()=>{Z={s:1,x:0,y:0};zap();size()};
 {const desk=document.querySelector('.desk');let g=null;
@@ -1234,16 +1284,47 @@ const TABC=['#b8452f','#e8762b','#f2d64b','#4f9a5b','#2f6fd1','#8a6fd1'];
 function tabIdx(pg){try{if(S.open>=0&&B()&&B().id===scrTrova()&&SCV.abil!==false){if(pg<SCR_S0)return 0;if(pg<SCR_G0)return 1+Math.floor((pg-SCR_S0)/SCR_BL);return 1+SCR_SEZ.length+Math.floor((pg-SCR_G0)/2)}}catch(_){}return S.two&&!closed?Math.floor(pg/2):pg}
 function tabProf(b,pg){const n=tabIdx(pn()),q=tabIdx(pg);if(q===n){b.style.zIndex='40';return}const dopo=q>n,d=Math.min(6,Math.abs(q-n));
  b.style.zIndex=String((dopo?32:20)-d);/* v1.60 (Sante 10/12): bordo dritto, la profondità si vede solo dall'ombra */b.style.filter='brightness('+(1-(dopo?.035:.07)*d).toFixed(3)+')';b.classList.add('sotto')}
-function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk'+(tb.auto?' auto':'')+(tabIdx(tb.pg)===tabIdx(pn())?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;if(tb.auto&&typeof SCR_TF!=='undefined'&&SCR_TF[tb.auto])b.style.color=SCR_TF[tb.auto];else if(tb.auto&&String(tb.auto).startsWith('L-'))b.style.color='#4a443c';b.dataset.idx=String(tabIdx(tb.pg));tabProf(b,tb.pg);b.style.top=`calc(${tb.y*100}% - 20px)`;b.textContent=tb.l||'p.'+tb.pg;b.title=(tb.auto&&SCR_TIT[tb.auto]?SCR_TIT[tb.auto]:(tb.l||'Segnapagina'))+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
- let lp=null,dg=null;b.style.touchAction='none';b.onpointermove=e=>{if(!dg||tb.auto)return;const dy=e.clientY-dg.y0;if(Math.abs(dy)>6){dg.moved=true;clearTimeout(lp);lp=null;const r=$('wrap').getBoundingClientRect();tb.y=Math.max(.04,Math.min(.96,dg.ty+dy/r.height));b.style.top=`calc(${tb.y*100}% - 20px)`}};
- b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';if(tb.auto){toast('Segnalibro della Scrivania: si aggiorna da solo, non si rinomina né si toglie');return}editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
- b.onpointerup=()=>{const m=dg&&dg.moved;dg=null;if(m){save();return}if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;if(tabIdx(tb.pg)!==tabIdx(pn()))flip(tb.pg>pn()?1:-1,tb.pg)};el.append(b)});el.style.display=closed?'none':'block';
- /* v1.53: con due pagine affiancate i segnalibri restano sul bordo destro della pagina di destra, mai sul dorso in mezzo */
- let off=0;try{if(S.two&&!closed&&$('wrap').classList.contains('left'))off=Math.max(0,$('otherW').offsetLeft+$('otherW').offsetWidth-($('wrap').offsetLeft+$('wrap').offsetWidth))}catch(_){}const tk=Math.max(.6,Math.min(1,(book.clientWidth||700)/700));el.style.setProperty('--tk',tk.toFixed(3));el.style.right=(-44*tk-off)+'px'
- /* v1.62 (Sante 10/12): le linguette delle pagine già girate passano sul lato sinistro del quaderno, come su un quaderno vero */
- try{const n0=tabIdx(pn()),sx=[...el.querySelectorAll('.tabk')].filter(b=>b.dataset.idx!==undefined&&+b.dataset.idx<n0);
-  if(sx.length&&!closed){const er=el.getBoundingClientRect(),k=er.width/(el.offsetWidth||1)||1,a=$('wrap').getBoundingClientRect(),o=S.two&&$('otherW')?$('otherW').getBoundingClientRect():null;
-   const L=Math.min(a.left,o&&o.width>0?o.left:a.left);for(const b of sx){b.classList.add('sx');const w=b.offsetWidth;b.style.right='auto';b.style.left=((L-er.left)/k-w+2)+'px'}}}catch(_){}}/* v1.61 (Sante 10/12): linguette in proporzione al quaderno */
+/* v1.73 (Sante 27/12): linguette con la scritta in VERTICALE lungo il bordo, come quelle dei quaderni e dei raccoglitori veri.
+   Niente scritte tagliate: ogni linguetta è lunga quanto il suo nome; si dispongono senza sovrapporsi vicino al punto scelto (tb.y).
+   Se non ci stanno, il carattere si riduce (fino a 8 px); se ancora non bastano, restano quelle più vicine alla pagina aperta
+   e le altre si raggiungono dall'Indice. Le pagine già girate tengono la linguetta sul lato sinistro (v1.62). */
+function tabs(){const el=$('tabs');if(S.open<0){el.innerHTML='';return}const t=B().tabs||[];el.innerHTML='';const n0=tabIdx(pn());
+ t.forEach((tb,i)=>{const b=document.createElement('button');b.className='tabk v'+(tb.auto?' auto':'')+(tabIdx(tb.pg)===n0?' cur':'')+(tb.c==='#f2d64b'?' dark':'');b.style.background=tb.c;if(tb.auto&&typeof SCR_TF!=='undefined'&&SCR_TF[tb.auto])b.style.color=SCR_TF[tb.auto];else if(tb.auto&&String(tb.auto).startsWith('L-'))b.style.color='#4a443c';b.dataset.idx=String(tabIdx(tb.pg));b._tb=tb;tabProf(b,tb.pg);
+  const sp=document.createElement('span');sp.textContent=tb.l||'p. '+tb.pg;b.append(sp);b.title=(tb.auto&&SCR_TIT[tb.auto]?SCR_TIT[tb.auto]:(tb.l||'Segnapagina'))+' · pagina '+tb.pg;b.setAttribute('aria-label',(tb.l||'Segnapagina')+', pagina '+tb.pg);
+  let lp=null,dg=null;b.style.touchAction='none';b.onpointermove=e=>{if(!dg||tb.auto)return;const dy=e.clientY-dg.y0;if(Math.abs(dy)>6){dg.moved=true;clearTimeout(lp);lp=null;const r=$('wrap').getBoundingClientRect();tb.y=Math.max(.04,Math.min(.96,dg.ty+dy/r.height));tabLay()}};
+  b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch(_){}dg={y0:e.clientY,ty:tb.y,moved:false};lp=setTimeout(()=>{lp='x';if(tb.auto){toast('Segnalibro della Scrivania: si aggiorna da solo, non si rinomina né si toglie');return}editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value=tb.l||'';$('tdlg').classList.add('on')},550)};
+  b.onpointerup=()=>{const m=dg&&dg.moved;dg=null;if(m){save();return}if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;if(tabIdx(tb.pg)!==tabIdx(pn()))flip(tb.pg>pn()?1:-1,tb.pg)};
+  if(!closed&&+b.dataset.idx<n0)b.classList.add('sx');el.append(b)});
+ el.style.display=closed?'none':'block';tabLay()}
+/* disposizione delle linguette verticali: posizione, carattere e lato */
+function tabLay(){const el=$('tabs');const bs=[...el.querySelectorAll('.tabk.v')];if(!bs.length||closed)return;
+ let off=0;try{if(S.two&&!closed&&$('wrap').classList.contains('left'))off=Math.max(0,$('otherW').offsetLeft+$('otherW').offsetWidth-($('wrap').offsetLeft+$('wrap').offsetWidth))}catch(_){}
+ const bw=book.clientWidth||700,H=book.clientHeight||el.clientHeight||900,tk=Math.max(.6,Math.min(1,bw/700));el.style.setProperty('--tk',tk.toFixed(3));
+ const tw=Math.round(Math.max(24,Math.min(30,22+8*tk))),cw=tw+6;el.style.width=cw+'px';el.style.right=(-cw-off)+'px';el.style.setProperty('--tw',tw+'px');
+ const GAP=4,n0=tabIdx(pn()),f0=Math.min(12.5,Math.max(10,8+4*tk));
+ /* N8: la disposizione si ricalcola solo se cambia qualcosa (nomi, lati, posizioni, misure); altrimenti si riapplica quella già calcolata */
+ const sig=JSON.stringify([H,bw,tw,n0,bs.map(b=>[b.textContent,b.classList.contains('sx'),b.classList.contains('cur'),b._tb.y])]);
+ let res=tabLay.c&&tabLay.c.sig===sig?tabLay.c.res:null;
+ if(!res){const lati=[bs.filter(b=>!b.classList.contains('sx')),bs.filter(b=>b.classList.contains('sx'))];
+  bs.forEach(b=>{b.hidden=false;b.style.removeProperty('--tf')});
+  const misura=f=>{el.style.setProperty('--tf',f+'px');return bs.map(b=>Math.max(44,b.offsetHeight))};
+  const somma=(L,hs)=>L.reduce((a,b)=>a+hs[bs.indexOf(b)],0)+GAP*Math.max(0,L.length-1);
+  /* N9: un solo carattere per i due lati: il più grande con cui ci stanno tutti e due (minimo 8 px) */
+  let f=f0,hs=misura(f);while(f>8&&lati.some(L=>somma(L,hs)>H)){f=Math.max(8,f-.5);hs=misura(f)}
+  res={f,top:new Array(bs.length).fill(null)};
+  for(const L of lati){if(!L.length)continue;let vis=L.map(b=>{const i=bs.indexOf(b);return {i,h:hs[i],y:b._tb.y*H,d:Math.abs(+b.dataset.idx-n0)}});
+   if(somma(L,hs)>H){/* non ci stanno: si tengono le più vicine alla pagina aperta, le altre dall'Indice */
+    const ord=[...vis].sort((a,b)=>a.d-b.d);let tot=0;const tieni=new Set();for(const v of ord){if(tot+v.h+(tieni.size?GAP:0)>H)break;tot+=v.h+(tieni.size?GAP:0);tieni.add(v)}vis=vis.filter(v=>tieni.has(v))}
+   vis.sort((a,b)=>a.y-b.y);let prev=-GAP;for(const v of vis){v.top=Math.max(v.y-v.h/2,prev+GAP,0);prev=v.top+v.h}
+   let next=H+GAP;for(let k=vis.length-1;k>=0;k--){const v=vis[k];v.top=Math.min(v.top,next-GAP-v.h);next=v.top}
+   if(vis.length&&vis[0].top<0){let p=0;for(const v of vis){v.top=p;p+=v.h+GAP}}
+   for(const v of vis)res.top[v.i]=Math.round(v.top)}
+  tabLay.c={sig,res}}
+ el.style.setProperty('--tf',res.f+'px');bs.forEach((b,i)=>{b.style.setProperty('--tf',res.f+'px');const t=res.top[i];b.hidden=t==null;if(t!=null)b.style.top=t+'px'});
+ /* lato sinistro: le linguette delle pagine già girate stanno sul bordo sinistro del quaderno */
+ try{const sx=bs.filter(b=>b.classList.contains('sx')&&!b.hidden);if(sx.length){const er=el.getBoundingClientRect(),k=er.width/(el.offsetWidth||1)||1,a=$('wrap').getBoundingClientRect(),o=S.two&&$('otherW')?$('otherW').getBoundingClientRect():null;
+  const Lx=Math.min(a.left,o&&o.width>0?o.left:a.left);for(const b of sx){const w=b.offsetWidth;b.style.right='auto';b.style.left=((Lx-er.left)/k-w)+'px'}}}catch(_){}}
+try{document.fonts&&document.fonts.ready.then(()=>{tabLay.c=null;if(S.open>=0)tabs()})}catch(_){}/* le misure cambiano quando arriva il carattere Inter */
 function addTab(c,y){const t=B().tabs;if(y==null){y=.12;const used=t.map(x=>x.y);while(used.some(u=>Math.abs(u-y)<.09)&&y<.9)y+=.1}const tb={pg:pn(),y:Math.max(.05,Math.min(.95,y)),c,l:''};t.push(tb);tabs();save();editing={tab:tb};$('tT').textContent='Nome del segnapagina';$('tTxt').value='';$('tdlg').classList.add('on');setTimeout(()=>$('tTxt').focus(),50)}
 
 /* --- oggetti: post-it, segnapagina, timbri, immagini --- */
@@ -1342,8 +1423,8 @@ $('scope').onclick=e=>{const b=e.target.closest('[data-sc]');if(b){scope=b.datas
 $('pcols2').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;B().pc=+b.dataset.v;swC($('pcols2'),PCOL,B().pc);ppB($('papers2'),B(),paperOf(B(),pn()));save();draw()};
 $('papers2').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const bk=B();if(scope==='one'){if(isLibro(paperOf(bk,pn()))){toast('Questa è una pagina del libro: la sua carta non si cambia.');return}bk.pp=bk.pp||{};bk.pp[pn()]=b.dataset.p}else{bk.p=b.dataset.p;if(bk.pp)Object.keys(bk.pp).forEach(k=>{if(!bk.pp[k])delete bk.pp[k]})}ppB($('papers2'),bk,paperOf(bk,pn()));save();draw()};
 $('pdone').onclick=()=>$('pdlg').classList.remove('on');
-const mSync=()=>{for(const [id,k] of [['mSnd','snd'],['mPalm','palm'],['mKbg','kbg']]){const b=$(id);b.setAttribute('aria-pressed',!!S[k]);b.querySelector('small').textContent=sino(S[k])}};
-$('mSnd').onclick=()=>{S.snd=!S.snd;if(!S.snd){audioOff();setTimeout(()=>{try{if(AC&&!S.snd){AC.close();AC=null;gn=null;flt=null;src=null;for(const k in BUF)delete BUF[k];delete audioOn.prep}}catch(e){}},400)}save();mSync()};/* v1.65: spegnendo i suoni si chiude l'audio, la musica delle altre app non viene più fermata */$('mPalm').onclick=()=>{S.palm=!S.palm;save();mSync()};$('mKbg').onclick=()=>{S.kbg=S.kbg===false;save();mSync();try{kbRimarca()}catch(e){}toast(S.kbg!==false?'Tastiera grande accesa':'Torna la tastiera dell\'iPad')};
+const mSync=()=>{for(const [id,k] of [['mSnd','snd'],['mPalm','palm'],['mKbg','kbg']]){const b=$(id);b.setAttribute('aria-pressed',!!S[k]);b.querySelector('small').textContent=sino(S[k])}if(TELQ){const b=$('mPalm');b.setAttribute('aria-pressed','false');b.querySelector('small').textContent='sul telefono: dito'}};
+$('mSnd').onclick=()=>{S.snd=!S.snd;if(!S.snd){audioOff();setTimeout(()=>{try{if(AC&&!S.snd){AC.close();AC=null;gn=null;flt=null;src=null;for(const k in BUF)delete BUF[k];delete audioOn.prep}}catch(e){}},400)}save();mSync()};/* v1.65: spegnendo i suoni si chiude l'audio, la musica delle altre app non viene più fermata */$('mPalm').onclick=()=>{if(TELQ){toast('Sul telefono si scrive col dito: «Scrive solo la Pencil» vale solo sull\'iPad.');return}S.palm=!S.palm;save();mSync()};$('mKbg').onclick=()=>{S.kbg=S.kbg===false;save();mSync();try{kbRimarca()}catch(e){}toast(S.kbg!==false?'Tastiera grande accesa':'Torna la tastiera dell\'iPad')};
 const pageBlob=()=>new Promise(r=>pageCanvas().toBlob(r,'image/png'));
 const fname=()=>`${(B().n||'quaderno').replace(/[^\w\- ]+/g,'')} - pagina ${pn()}.png`;
 $('mShare').onclick=async()=>{closePops();const bl=await pageBlob();const f=new File([bl],fname(),{type:'image/png'});
@@ -1427,10 +1508,21 @@ new ResizeObserver(()=>{if(S.open>=0)size()}).observe(book);new ResizeObserver((
 if(S.open>=0&&S.books[S.open])view(false);else{S.open=-1;view()}
 
 /* --- collegamento reale iPad ↔ iPhone e Claude --- */
-let PH=/iPhone|iPod/.test(navigator.userAgent);
+/* v1.73: IPH = è un iPhone (non cambia); PH = fa da ASTUCCIO (iPhone e non usato come quaderno); TELQ = iPhone usato come quaderno.
+   Ruoli in presenza: 'ipad' (iPad e Mac, come prima), 'iphone' (astuccio), 'iphone-q' (telefono-quaderno: l'iPad non lo prende per l'astuccio).
+   dev distingue il Mac dall'iPad (iPadOS si presenta come Macintosh, ma ha il tocco). */
+const IPH=/iPhone|iPod/.test(navigator.userAgent);
+const DEV=IPH?'iphone':(/Macintosh/.test(navigator.userAgent)&&(navigator.maxTouchPoints||0)<2?'mac':'ipad');
+var PG_PEND=false,PG_ID='',ATTESA=false,TQ_ZITTO=false,TELQ=false,TWO_IPAD,IPAD_ORA=false,IPAD_VISTO=false,ULTIMI=null,PAN=false,LENTE=0;
+let PH=IPH;
+/* M2: finché il telefono non ha visto un iPad vero si annuncia 'iphone-attesa': né l'iPad né il Mac gli passano l'astuccio, così il Mac non perde e riprende la barra */
+const ruoloMio=()=>IPH?(TELQ?'iphone-q':(ATTESA?'iphone-attesa':'iphone')):'ipad';
+const presenzaMia=()=>({ruolo:ruoloMio(),dev:DEV});
+const POP_CASA={p:$('pop').parentNode,n:$('pop').nextSibling};
+const TQK='quaderno_tel';const tqLeggi=()=>{try{return sessionStorage.getItem(TQK)||''}catch(e){return ''}},tqScrivi=v=>{try{sessionStorage.setItem(TQK,v)}catch(e){}};
 const say=(t,me)=>{const m=document.createElement('div');m.className='msg'+(me?' me':'');m.textContent=t;$('chat').append(m);$('chat').scrollTop=1e9;return m};
 let R=null,SAMPLE=null,remoteOn=false,lastTool='';
-function applyRole(){if(RT)RT.presence({ruolo:PH?'iphone':'ipad'});document.body.classList.toggle('solo-phone',PH);if(PH){$('phTitle').textContent='Astuccio';$('ast').append($('pop'));setTimeout(()=>bar(),0);$('plink').style.display='inline-block';$('plink').textContent='Cerco l\'iPad…';document.querySelector('[data-p=ast]').click()}}
+function applyRole(){if(RT)RT.presence(presenzaMia());document.body.classList.toggle('solo-phone',PH);document.body.classList.toggle('tel-q',TELQ);if(TELQ){telRuoloQuaderno()}if(PH){$('phTitle').textContent='Astuccio';$('ast').append($('pop'));setTimeout(()=>bar(),0);$('plink').style.display='inline-block';$('plink').textContent='Cerco l\'iPad…';document.querySelector('[data-p=ast]').click()}}
 function metriche(){const st=visible().filter(s=>s.p&&s.k!=='gomma'&&s.p.length>2);if(!st.length)return null;const W=book.clientWidth,H=book.clientHeight;let pr=[],v=[],h=[],dur=0,pause=[],prevEnd=null,penN=0;
  for(const s of st){if(s.pen)penN++;const xs=s.p.map(q=>q[0]*W),ys=s.p.map(q=>q[1]*H);h.push(Math.max(...ys)-Math.min(...ys));for(let i=1;i<s.p.length;i++){const a=s.p[i-1],b=s.p[i];pr.push(b[2]);if(b[3]!=null&&a[3]!=null&&b[3]>a[3])v.push(Math.hypot((b[0]-a[0])*W,(b[1]-a[1])*H)/(b[3]-a[3])*1000)}
   const last=s.p[s.p.length-1];if(last[3]!=null){dur+=last[3];if(prevEnd!=null&&s.t0)pause.push(s.t0-prevEnd);prevEnd=(s.t0||0)+last[3]}}
@@ -1526,33 +1618,34 @@ document.addEventListener('selectionchange',()=>{const sel=window.getSelection&&
 /* --- comandi dal telefono-astuccio --- */
 let PCS='all',ASTQUI=true,PREFTEL=true;
 const clearPage=()=>{const k=pkey(pn()),old=(ST[k]||[]).filter(x=>x);ST[k]=[{clr:old}];redo=[];closePops();draw();save();toast('Pagina '+pn()+' cancellata. «Annulla» in alto la riporta indietro.')};
-function pcmdHtml(){return cmdHtml(true,{carta:!$('pcarta').hidden})+`<button class="wide" data-cmd="${ASTQUI?'torna':'prendi'}">${ASTQUI?'Riporta l\'astuccio sull\'iPad':'Riprendi l\'astuccio qui'}</button>`}
+function pcmdHtml(){return cmdHtml(true,{carta:!$('pcarta').hidden})+`<button class="wide" data-cmd="${ASTQUI?'torna':'prendi'}">${ASTQUI?'Riporta l\'astuccio sull\'iPad':'Riprendi l\'astuccio qui'}</button><button class="wide tq" data-cmd="telq">Leggi e scrivi qui (il telefono diventa il quaderno)</button>`}
 function pcartaHtml(){return `<div class="sc"><button data-sc="all" aria-pressed="${PCS==='all'}">Tutto il quaderno</button><button data-sc="one" aria-pressed="${PCS==='one'}">Solo questa pagina</button></div><div class="grid">${PAPERS.map(p=>`<button class="pp" data-p="${p[0]}"><i style="background:url(${paperThumb(p[0],1)}) center/cover"></i>${p[1]}</button>`).join('')}</div>`}
 const pquickHtml=()=>[['undo','Annulla'],['redo','Ripeti'],['prev','Pagina indietro'],['next','Pagina avanti']].map(c=>`<button data-cmd="${c[0]}" aria-label="${c[1]}">${pico(c[0])}</button>`).join('');
 $('pquick').onclick=e=>{const b=e.target.closest('[data-cmd]');if(b)sendCmd({x:b.dataset.cmd})};
 /* v1.51: sull'iPhone, con l'astuccio sul telefono (la barra sotto dell'iPad sparisce), versione e salvataggio dell'iPad in cima al Menu */
 let IPST=null;
 function pstato(){const el=$('pstato');if(!el)return;const on=PH&&ASTQUI&&remoteOn&&!!IPST;el.hidden=!on;if(!on)return;el.dataset.s=IPST.s||'';el.querySelector('b').textContent='iPad v'+String(IPST.v||'');el.querySelector('span').textContent=IPST.s||'—'}
-function astMode(){if(!PH)return;pstato();$('pquick').innerHTML=pquickHtml();$('pmenu').innerHTML=pmenuHtml();const via=!ASTQUI&&remoteOn;if(via&&!document.body.classList.contains('astvia')){const at=document.querySelector('[role=tab][data-p=ia]');if(at)at.click()}document.body.classList.toggle('astvia',via);$('astOff').hidden=!via;$('pcmd').innerHTML=pcmdHtml()}
+function astMode(){if(!PH)return;pstato();telqBox();$('pquick').innerHTML=pquickHtml();$('pmenu').innerHTML=pmenuHtml();const via=!ASTQUI&&remoteOn;if(via&&!document.body.classList.contains('astvia')){const at=document.querySelector('[role=tab][data-p=ia]');if(at)at.click()}document.body.classList.toggle('astvia',via);$('astOff').hidden=!via;$('pcmd').innerHTML=pcmdHtml()}
 $('astPrendi').onclick=()=>{if(sendCmd({x:'prendi'})){ASTQUI=true;astMode()}};
 function pmenuHtml(){return ''}/* v1.51: l'elenco sotto la griglia non c'è più: tutto è nella griglia (#pcmd) */
 $('pmenu').onclick=e=>{const b=e.target.closest('[data-set]'),g=e.target.closest('[data-go]');if(b){const k=b.dataset.set;S[k]=!S[k];save();if(k==='snd'&&!S.snd)audioOff();sendCmd({x:'set',k,v:S[k]});$('pmenu').innerHTML=pmenuHtml();return}if(g)sendCmd({x:g.dataset.go});const mc=e.target.closest('[data-mc]');if(!mc)return;
  if(mc.dataset.mc==='mDel'){const sm=mc.querySelector('small');if(!mc.dataset.c){mc.dataset.c='1';sm.textContent='tocca ancora per eliminarlo per sempre';setTimeout(()=>{if(mc.isConnected){mc.dataset.c='';sm.textContent='tocca due volte per confermare'}},4000);return}
   mc.dataset.c='';sm.textContent='tocca due volte per confermare';if(sendCmd({x:'mclick',id:'mDel',ok:1}))toast('Elimino il quaderno sull\'iPad');return}
  sendCmd({x:'mclick',id:mc.dataset.mc});toast('Fatto sull\'iPad')};
-const sendCmd=d=>{if(!R||!remoteOn){toast('iPad non collegato');return false}R.emit('cmd',d);return true};
+const sendCmd=d=>{if(!R||!remoteOn){toast(d&&d.x==='torna'?'L\'iPad non è collegato, quindi l\'astuccio non può tornarci. Per leggere e scrivere sul telefono tocca «Leggi e scrivi qui».':'L\'iPad non è collegato: il comando non arriva. Per usare il telefono come quaderno tocca «Leggi e scrivi qui».',6500);return false}R.emit('cmd',d);return true};
 $('pcmd').onclick=e=>{const sw=e.target.closest('[data-set]');if(sw){const k=sw.dataset.set;S[k]=!S[k];save();if(k==='snd'&&!S.snd)audioOff();sendCmd({x:'set',k,v:S[k]});$('pcmd').innerHTML=pcmdHtml();return}
  const mc=e.target.closest('[data-mc]');if(mc){if(mc.dataset.mc==='mDel'){const sm=mc.querySelector('small');if(!mc.dataset.c){mc.dataset.c='1';sm.textContent='tocca ancora per eliminarlo per sempre';setTimeout(()=>{if(mc.isConnected){mc.dataset.c='';sm.textContent='tocca due volte per confermare'}},4000);return}
   mc.dataset.c='';sm.textContent='tocca due volte per confermare';if(sendCmd({x:'mclick',id:'mDel',ok:1}))toast('Elimino il quaderno sull\'iPad');return}
   if(sendCmd({x:'mclick',id:mc.dataset.mc}))toast('Fatto sull\'iPad');return}
  const b=e.target.closest('[data-cmd]');if(!b)return;const k=b.dataset.cmd;
+ if(k==='telq'){telQuaderno(true,'scelta');return}
  if(k==='claude'){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='ia'));document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.p==='ia'));pcPrimo();return}
  if(k==='carta'){const h=$('pcarta').hidden;$('pcarta').hidden=!h;if(h)$('pcarta').innerHTML=pcartaHtml();$('pcmd').innerHTML=pcmdHtml();return}
  if(k==='agg'){aggiorna(true);return}
  if(k==='rul'){S.ruler.on=!S.ruler.on}
  if(sendCmd({x:k})){if(k==='torna')ASTQUI=false;if(k==='prendi')ASTQUI=true}astMode()};
 $('pcarta').onclick=e=>{const s=e.target.closest('[data-sc]');if(s){PCS=s.dataset.sc;$('pcarta').innerHTML=pcartaHtml();return}const b=e.target.closest('[data-p]');if(!b)return;if(sendCmd({x:'carta',p:b.dataset.p,sc:PCS})){$('pcarta').querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));toast('Carta cambiata sull\'iPad')}};
-$('plink').onclick=()=>{if(!remoteOn)return;const k=ASTQUI?'torna':'prendi';if(sendCmd({x:k}))ASTQUI=!ASTQUI;astMode()};
+$('plink').onclick=()=>{if(!remoteOn){toast('Non vedo l\'iPad. Per leggere e scrivere sul telefono tocca «Leggi e scrivi qui» nella linguetta Astuccio.',6000);return}const k=ASTQUI?'torna':'prendi';if(sendCmd({x:k}))ASTQUI=!ASTQUI;astMode()};
 $('remb').onclick=()=>{PREFTEL=false;setPhone(false);if(R&&remoteOn)R.emit('stato',{...toolState(),ph:false})};
 /* lettura automatica: le pagine scritte vengono trascritte da Claude e collegate allo storico di Next (appunti, mai ordini) */
 const LQ={};
@@ -1599,24 +1692,124 @@ function doCmd(d){if(PH||!d||S.open<0&&d.x!=='torna'&&d.x!=='prendi')return;cons
  else if(x==='web')webSet(!$('open').classList.contains('web'));
  else if(x==='torna'){PREFTEL=false;setPhone(false)}
  else if(x==='lib'){$('back').click()}
+ else if(x==='indice')indiceApri();
  else if(x==='prendi'){PREFTEL=true;setPhone(true)}
  else if(x==='carta'&&PAPERS.some(p=>p[0]===d.p)){const bk=B();if(d.sc==='one'){if(isLibro(paperOf(bk,pn()))){toast('Questa è una pagina del libro: la sua carta non si cambia.');return}bk.pp=bk.pp||{};bk.pp[pn()]=d.p}else{bk.p=d.p;if(bk.pp)Object.keys(bk.pp).forEach(k=>{if(!bk.pp[k])delete bk.pp[k]})}save();draw()}}
-applyRole();if(document.body.classList.contains('solo-phone')){const a=document.querySelector('[role=tab][data-p=ast]');if(a)a.click();try{astMode()}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(RT)RT.presence({ruolo:document.hidden?'':(PH?'iphone':'ipad')})});
+/* ===== v1.73: Indice dei capitoli =====
+   Fonte 1: libri/<libro>/indice.json nel bucket pubblico (se c'è). Formato accettato: [{titolo, pagina, livello?}] oppure {capitoli:[…]};
+   «pagina» è il numero di pagina del quaderno oppure il nome della pagina del libro (es. 'p52-neurone-apertura').
+   Fonte 2 (sempre disponibile): i segnapagina del quaderno, in ordine di pagina. L'assenza del file non dà errori. */
+const IDX_LIBRO=new Map();
+const libroDi=b=>{try{for(const k of Object.keys((b&&b.pp)||{})){const m=LIBRO_RE.exec(b.pp[k]);if(m)return m[1]}}catch(e){}return ''};
+async function indiceLibro(lib){if(!lib)return null;const c=IDX_LIBRO.get(lib);if(c&&(c.ok||Date.now()-c.t<300000))return c.v;
+ let v=null;try{const r=await fetch(LIBRO_URL+lib+'/indice.json',{cache:'no-cache'});if(r.ok){const j=await r.json();const a=Array.isArray(j)?j:(j&&Array.isArray(j.capitoli)?j.capitoli:null);if(a)v=a.slice(0,400)}}catch(e){}
+ IDX_LIBRO.set(lib,{v,ok:!!v,t:Date.now()});return v}
+function indiceVoci(b,daFile,lib){const out=[];
+ if(daFile){const pag={};for(const k of Object.keys(b.pp||{})){const m=LIBRO_RE.exec(b.pp[k]);if(m&&m[1]===lib)pag[m[2]]=+k}
+  for(const x of daFile){if(!x||typeof x!=='object')continue;const t=String(x.titolo||x.title||'').slice(0,120);let p=x.pagina;p=typeof p==='number'?p:(/^\d+$/.test(String(p))?+p:pag[String(p||'')]);if(t&&p>=1)out.push({t,p,l:+x.livello===2?2:1,c:typeof x.colore==='string'&&/^#[0-9a-f]{6}$/i.test(x.colore)?x.colore:''})}}
+ if(!out.length)for(const tb of (b.tabs||[]))if(tb&&tb.pg>=1)out.push({t:tb.l||('Pagina '+tb.pg),p:tb.pg,l:1,c:tb.c||''});
+ return out.sort((a,c)=>a.p-c.p)}
+async function indiceApri(){if(S.open<0||!B()){toast('Apri un quaderno per vedere il suo indice.');return}closePops();const b=B(),lib=libroDi(b);
+ $('idxS').textContent=b.n;$('idxL').innerHTML='<div class="idxv">Carico l\'indice…</div>';$('idxLib').hidden=!TELQ;$('idxDlg').classList.add('on');
+ const f=await indiceLibro(lib);if(!$('idxDlg').classList.contains('on')||B()!==b)return;const V=indiceVoci(b,f,lib),n=pn();const L=$('idxL');L.textContent='';
+ if(!V.length){const d=document.createElement('div');d.className='idxv';d.textContent='Questo quaderno non ha ancora capitoli: aggiungi un segnapagina (Oggetti → Segnapagina) e comparirà qui.';L.append(d);return}
+ let cur=-1;V.forEach((v,i)=>{if(v.p<=n)cur=i});
+ V.forEach((v,i)=>{const r=document.createElement('button');r.type='button';r.className='idxr'+(v.l===2?' l2':'');if(i===cur)r.setAttribute('aria-current','true');
+  const c=document.createElement('i');c.style.background=v.c||'transparent';const t=document.createElement('b');t.textContent=v.t;const p=document.createElement('small');p.textContent='pag. '+v.p;r.append(c,t,p);
+  r.onclick=()=>{$('idxDlg').classList.remove('on');if(closed){/* N10: quaderno chiuso: si apre direttamente alla pagina scelta */S.pg[b.id]=v.p;redo=[];openCover();save();return}if(v.p!==pn())flip(v.p>pn()?1:-1,v.p)};L.append(r)});
+ try{const a=L.querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'center'})}catch(e){}}
+$('idxNo').onclick=()=>$('idxDlg').classList.remove('on');$('idxLib').onclick=()=>{$('idxDlg').classList.remove('on');$('back').click();try{Z={s:1,x:0,y:0};zap()}catch(e){}};
+$('idxDlg').addEventListener('click',e=>{if(e.target===$('idxDlg'))$('idxDlg').classList.remove('on')});
+/* ===== v1.73: telefono come quaderno ===== */
+/* sistemazione dell'interfaccia quando il telefono fa da quaderno (chiamata da applyRole) */
+function telRuoloQuaderno(){if(POP_CASA.p&&$('pop').parentNode!==POP_CASA.p){POP_CASA.p.insertBefore($('pop'),POP_CASA.n&&POP_CASA.n.parentNode===POP_CASA.p?POP_CASA.n:null)}
+ $('pop').classList.remove('on');$('pop').removeAttribute('style');$('phTitle').textContent='Claude';$('plink').style.display='none';document.body.classList.remove('astvia');$('phone').classList.remove('on');
+ S.phone=false;$('open').classList.remove('rem');if(S.two){TWO_IPAD=true;S.two=false}$('link').textContent='Telefono usato come quaderno';$('link').classList.remove('ok')}
+/* cambio di ruolo: on=true il telefono diventa quaderno; motivo 'auto' (iPad che non risponde: non si ricorda) o 'scelta' (si ricorda per la sessione) */
+function telQuaderno(on,motivo){if(!IPH||on===TELQ)return;if(motivo!=='auto')tqScrivi(on?'quaderno':'astuccio');
+ if(on){ATTESA=false;TELQ=true;PH=false;remoteOn=false;PAN=false;LENTE=matchMedia('(orientation: landscape)').matches?1:0;applyRole();try{mSync()}catch(e){}
+  if(S.open>=0&&S.books[S.open])view(false);else{S.open=-1;view()}bar();requestAnimationFrame(()=>{try{if(S.open>=0)size()}catch(e){}});
+  toast(motivo==='auto'?'L\'iPad non risponde: il telefono fa da quaderno. Scrivi col dito; due dita per scorrere e ingrandire.':'Il telefono ora è il quaderno: scrivi col dito; due dita per scorrere e ingrandire.',6000)}
+ else{if(PG_PEND)telSalvaPg(true);ATTESA=false;TELQ=false;PH=true;remoteOn=false;PAN=false;LENTE=0;if(TWO_IPAD!==undefined){S.two=TWO_IPAD;TWO_IPAD=undefined}try{Z={s:1,x:0,y:0};zap()}catch(e){}closePops();
+  applyRole();try{mSync()}catch(e){}const a=document.querySelector('[role=tab][data-p=ast]');if(a)a.click();try{astMode()}catch(e){}
+  TQ_ZITTO=true;try{if(ULTIMI)suPeers(ULTIMI)}finally{TQ_ZITTO=false}toast(IPAD_ORA?'Il telefono torna astuccio, collegato all\'iPad.':'Il telefono torna astuccio, ma l\'iPad non è collegato.',4500)}
+ telBarAgg()}
+/* riquadro «Leggi e scrivi qui» nella linguetta Astuccio: sempre presente; più evidente se l'iPad non c'è */
+function telqBox(){const b=$('telqBox');if(!b)return;const no=!remoteOn;b.classList.toggle('ok',!no);$('telqTxt').hidden=!no;
+ $('telqTxt').textContent='L\'iPad non è collegato. Puoi usare il telefono come quaderno: leggi le pagine (anche quelle del libro) e scrivi col dito.';
+ $('telqGo').textContent=no?'Leggi e scrivi qui':'Leggi e scrivi qui (il telefono diventa il quaderno)'}
+$('telqGo').onclick=()=>telQuaderno(true,'scelta');
+function telBarAgg(){const a=$('telAst');if(!a)return;a.classList.toggle('ipad',IPAD_ORA);a.textContent=IPAD_ORA?'● Astuccio':'Astuccio';a.setAttribute('aria-label',IPAD_ORA?'iPad collegato: rimetti il telefono ad astuccio':'Rimetti il telefono ad astuccio (l\'iPad non è collegato)');
+ $('telPan').setAttribute('aria-pressed',PAN);$('telLente').textContent=['Intera','Larghezza','Grande'][LENTE]||'Intera';try{telqBox()}catch(e){}}
+/* Lente: 0 pagina intera, 1 larga quanto lo schermo, 2 più grande; la pagina parte dall'angolo in alto a sinistra */
+function telZoom(){if(!TELQ||S.open<0)return;Z={s:1,x:0,y:0};zap();
+ if(LENTE>0){const zr=$('zoomer').getBoundingClientRect(),wr=$('wrap').getBoundingClientRect(),dk=document.querySelector('.desk').getBoundingClientRect();if(wr.width>20){
+  const fit=(dk.width-8)/wr.width,s=Math.min(4,Math.max(1,LENTE===1?fit:fit*1.6)),lx=wr.left-zr.left,ly=wr.top-zr.top;Z.s=s;Z.x=dk.left+4-zr.left-lx*s;Z.y=-ly*s;zap()}}
+ telBarAgg();requestAnimationFrame(()=>{try{size()}catch(e){}})}
+$('telbar').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+ if(t==='lib'){indiceApri()}
+ else if(t==='prev'||t==='next'){if(S.open>=0)flip(t==='next'?1:-1)}
+ else if(t==='lente'){LENTE=(LENTE+1)%3;telZoom()}
+ else if(t==='pan'){PAN=!PAN;telBarAgg();toast(PAN?'Scorri: un dito sposta la pagina (o la gira con un colpo laterale). Tocca di nuovo «Scorri» per scrivere.':'Ora il dito scrive.',3500)}
+ else if(t==='ast'){if(!IPAD_ORA&&!(telBar2&&Date.now()-telBar2<4000)){telBar2=Date.now();toast('L\'iPad non è collegato: l\'astuccio non servirebbe. Tocca ancora «Astuccio» entro 4 secondi per tornarci comunque.',4000);return}telBar2=0;telQuaderno(false,'scelta')}};
+var telBar2=0;
+/* Scorri: con PAN acceso un dito sposta la pagina ingrandita; a pagina intera un colpo laterale gira la pagina. Non tocca la scrittura quando è spento. */
+{const dk=document.querySelector('.desk');let pg=null;
+ dk.addEventListener('pointerdown',e=>{if(!TELQ||!PAN||e.pointerType==='pen'||pg)return;if(e.target.closest('button,input,textarea,.pop,.selT,.selP,.ruler,.calcpop'))return;e.stopPropagation();e.preventDefault();
+  pg={id:e.pointerId,x:e.clientX,y:e.clientY,zx:Z.x,zy:Z.y,t:performance.now()};try{dk.setPointerCapture(e.pointerId)}catch(_){}},true);
+ dk.addEventListener('pointermove',e=>{if(!pg||e.pointerId!==pg.id)return;e.stopPropagation();if(Z.s>1.02){Z.x=pg.zx+(e.clientX-pg.x);Z.y=pg.zy+(e.clientY-pg.y);zap()}},true);
+ const fine=e=>{if(!pg||e.pointerId!==pg.id)return;e.stopPropagation();const dx=e.clientX-pg.x,dy=e.clientY-pg.y,dt=performance.now()-pg.t;pg=null;
+  if(Z.s<=1.02&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&dt<700)flip(dx<0?1:-1)};
+ dk.addEventListener('pointerup',fine,true);dk.addEventListener('pointercancel',fine,true)}
+/* controllo leggero ogni 400 ms: numero di pagina nella barra, Lente rimessa in alto quando cambia pagina o quaderno */
+{let k0='',b0=-1;setInterval(()=>{if(!TELQ)return;const ap=S.open>=0&&!!S.books[S.open];document.body.classList.toggle('tq-aperto',ap);if(!ap){k0='';b0=-1;return}
+ const n=pn(),tot=Math.max(n,...Object.keys(B().pp||{}).map(Number).filter(x=>x>0),1);const t=tot>n?n+'/'+tot:'p. '+n;if($('telPg').textContent!==t)$('telPg').textContent=t;
+ const k=S.open+'#'+n;if(k!==k0){const prima=k0;k0=k;let noto;try{noto=PSYN.pg!==undefined?JSON.parse(PSYN.pg)[B().id]:undefined}catch(e){}const stesso=b0===S.open;b0=S.open;/* si salva solo un cambio di pagina fatto qui, non la sola apertura (non si riscrive la pagina dell'iPad con un valore vecchio) */
+ if(PG_PEND&&PG_ID&&PG_ID!==B().id)telSalvaPg(true);if(noto!==n&&stesso){PG_ID=B().id;PG_PEND=true;clearTimeout(telSalvaPg.h);telSalvaPg.h=setTimeout(telSalvaPg,6000)}if(LENTE>0&&!busy)setTimeout(telZoom,prima?900:400);else if(LENTE>0)k0=''}},400)}
+try{matchMedia('(orientation: landscape)').addEventListener('change',m=>{if(!TELQ)return;LENTE=m.matches?1:0;setTimeout(telZoom,450)})}catch(e){}
+/* all'avvio: se in 7 secondi (dopo l'accesso) non si vede un iPad, il telefono apre il quaderno; non se Sante ha scelto «astuccio» in questa sessione */
+/* M7: sul telefono-quaderno la pagina corrente si salva solo per il quaderno aperto. Si rilegge «pg» dal server subito prima
+   (così non si riscrive con valori vecchi la pagina che l'iPad ha negli altri quaderni) e si manda con solo quella voce cambiata. */
+async function telSalvaPg(forza){clearTimeout(telSalvaPg.h);const id=PG_ID;if(!PG_PEND||!id||!BOOTED||!(TELQ||forza))return;if(telSalvaPg.busy){telSalvaPg.h=setTimeout(()=>telSalvaPg(forza),1500);return}telSalvaPg.busy=true;let rit=0;
+ try{const n=S.pg[id];const r=await api('stato');const fresco=((r&&r.impostazioni)||{}).pg;const base=fresco&&typeof fresco==='object'&&!Array.isArray(fresco)?fresco:{};
+  let pg={...base};if(base[id]!==n){pg={...base,[id]:n};await api('impostazioni',{patch:{pg}})}
+  /* G3: i valori si rileggono DOPO le chiamate al server; la pagina del quaderno aperto e quella di «id» non si cambiano mai qui
+     (sono quelle che Sante vede e su cui scrive). Le altre prendono il valore del server (N1). */
+  const ora=S.pg[id],aperto=S.open>=0&&B()?B().id:null,oraAp=aperto?S.pg[aperto]:undefined;
+  Object.assign(S.pg,pg);S.pg[id]=ora;if(aperto)S.pg[aperto]=oraAp;
+  PSYN.pg=JSON.stringify(pg);/* il valore davvero inviato: se nel frattempo la pagina è cambiata, il prossimo giro la salva */
+  if(ora===n&&PG_ID===id)PG_PEND=false;else rit=6000}
+ catch(e){rit=15000/* N6: salvataggio non riuscito: si riprova */}
+ finally{telSalvaPg.busy=false;if(rit&&PG_PEND){clearTimeout(telSalvaPg.h);telSalvaPg.h=setTimeout(()=>telSalvaPg(forza),rit)}}}
+/* quanto può scendere la pagina sotto la barra in alto del telefono (M1) */
+function telSopra(){try{const t=$('telbar').getBoundingClientRect(),z=$('zoomer'),p=z.offsetParent;if(!p)return 0;/* N2: offsetTop non contiene la trasformazione: limite fisso, niente oscillazioni */const top0=p.getBoundingClientRect().top+p.clientTop+z.offsetTop;return Math.max(0,Math.round(t.bottom-top0+4))}catch(e){return 0}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&PG_PEND)telSalvaPg(true)});/* N3: alla chiusura si salva subito */
+function telAvvio(){if(!IPH||TELQ||tqLeggi()==='astuccio'){ATTESA=false;return}let tb=0;const h=setInterval(()=>{if(TELQ||IPAD_VISTO||!PH){clearInterval(h);return}if(!BOOTED)return;if(!tb)tb=Date.now();
+ if(Date.now()-tb>7000){clearInterval(h);telQuaderno(true,'auto')}},1000)}
+if(IPH&&tqLeggi()==='quaderno'){TELQ=true;PH=false;LENTE=matchMedia('(orientation: landscape)').matches?1:0}/* v1.73: scelta della sessione */
+ATTESA=IPH&&!TELQ&&tqLeggi()!=='astuccio';
+applyRole();telAvvio();if(document.body.classList.contains('solo-phone')){const a=document.querySelector('[role=tab][data-p=ast]');if(a)a.click();try{astMode()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(RT)RT.presence({...presenzaMia(),ruolo:document.hidden?'':ruoloMio()})});
 function avviaCollegamento(){R=RT;
- R.onPeers(ch=>{const other=PH?'ipad':'iphone';const on=ch.peers.some(p=>!p.sameTab&&p.presence&&p.presence.ruolo===other);
+ R.onPeers(suPeers);avviaCollegamento2()}
+function suPeers(ch){ULTIMI=ch;
+  /* v1.73: il telefono guarda sempre se c'è un iPad vero (non il Mac), anche quando fa da quaderno; non cambia mai ruolo da solo per questo */
+  if(IPH){const ip=ch.peers.some(p=>!p.sameTab&&p.presence&&p.presence.ruolo==='ipad'&&p.presence.dev!=='mac');if(ip)IPAD_VISTO=true;if(ip&&ATTESA){ATTESA=false;if(RT)RT.presence(presenzaMia())}
+   if(ip!==IPAD_ORA){IPAD_ORA=ip;telBarAgg();if(TELQ&&ip)toast('L\'iPad è collegato. Se vuoi rimettere il telefono ad astuccio tocca «Astuccio» in alto.',6000)}}
+  const other=PH?'ipad':'iphone';const on=!TELQ&&!ATTESA&&ch.peers.some(p=>!p.sameTab&&p.presence&&p.presence.ruolo===other);
   if(on!==remoteOn){remoteOn=on;try{pstato()}catch(e){}const L=PH?$('plink'):$('link');L.textContent=on?(PH?'Collegato all\'iPad':'iPhone collegato'):(PH?'Cerco l\'iPad…':'Solo questo iPad');L.classList.toggle('ok',on);
-   if(!PH){setPhone(on&&PREFTEL);toast(on?(PREFTEL?'iPhone avvicinato: l\'astuccio passa al telefono':'iPhone collegato'):'L\'astuccio torna sull\'iPad')}else toast(on?'Collegato all\'iPad':'iPad non più collegato');
-   if(on){lastTool='';bar()}if(PH){if(on)ASTQUI=true;R.pushed=0;astMode()}}});
- R.on('tool',m=>{if(!PH)takeTool(m.data)});
- R.on('cmd',m=>doCmd(m.data));
+   if(!PH){setPhone(on&&PREFTEL);toast(on?(PREFTEL?'iPhone avvicinato: l\'astuccio passa al telefono':'iPhone collegato'):'L\'astuccio torna sull\'iPad')}else if(!TQ_ZITTO)toast(on?'Collegato all\'iPad':'iPad non più collegato');
+   if(on){lastTool='';bar()}if(PH){if(on)ASTQUI=true;R.pushed=0;astMode()}}}
+function avviaCollegamento2(){
+ R.on('tool',m=>{if(!PH&&!TELQ)takeTool(m.data)});/* v1.73: il telefono-quaderno non riceve gli strumenti dell'astuccio */
+ R.on('cmd',m=>{if(!TELQ)doCmd(m.data)});/* v1.73 (G2/G4): il telefono-quaderno ignora i comandi che arrivano da fuori, il suo Menu resta attivo */
  R.on('ricarica',()=>aggiorna(false));
  R.on('stato',m=>{if(PH&&m.data&&m.data.sv){IPST=m.data.sv;pstato()}if(PH){if(m.data&&typeof m.data.ph==='boolean'){ASTQUI=m.data.ph;astMode()}if(!ASTQUI)takeTool(m.data);else if(!R.pushed){R.pushed=1;lastTool='';pushTool()}}});
- R.on('posa',m=>{if(PH||S.open<0)return;const d=m.data||{};const t=Array.isArray(d.l)?d.l.slice(0,40).map(x=>String(x||'').slice(0,80)).filter(Boolean):String(d.t||'').slice(0,80);if(!t||!t.length)return;place=t;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere il risultato';$('hint').classList.add('on')});
- R.on('leggi',async m=>{if(PH)return;const q=String((m.data&&m.data.q)||'').slice(0,500);const t=await askClaude(q);R.emit('risposta',{t:t.slice(0,3500)})});
- R.on('grafo',async m=>{if(PH)return;const t=await askClaude('',null,'grafo');R.emit('risposta',{t:t.slice(0,3500)})});
+ R.on('posa',m=>{if(PH||TELQ||S.open<0)return;const d=m.data||{};const t=Array.isArray(d.l)?d.l.slice(0,40).map(x=>String(x||'').slice(0,80)).filter(Boolean):String(d.t||'').slice(0,80);if(!t||!t.length)return;place=t;closePops();$('hint').textContent='Tocca la pagina dove vuoi scrivere il risultato';$('hint').classList.add('on')});
+ R.on('leggi',async m=>{if(PH||TELQ)return;const q=String((m.data&&m.data.q)||'').slice(0,500);const t=await askClaude(q);R.emit('risposta',{t:t.slice(0,3500)})});
+ R.on('grafo',async m=>{if(PH||TELQ)return;const t=await askClaude('',null,'grafo');R.emit('risposta',{t:t.slice(0,3500)})});
  R.on('risposta',m=>{if(!PH)return;say(String((m.data&&m.data.t)||''))});
- R.on('contesto_chiedi',()=>{if(PH)return;try{R.emit('contesto',ctxPagina())}catch(e){}});
+ R.on('contesto_chiedi',()=>{if(PH||TELQ)return;try{R.emit('contesto',ctxPagina())}catch(e){}});
  R.on('contesto',m=>{if(PH&&PCW)PCW(m.data||{})});
  R.on('pagina',async m=>{const d=m.data||{};if(!d.q||!(d.n>=1))return;const k=d.q+'#'+d.n;if(!LOADED[d.q]||syncing)return;if((VER[k]||0)>=d.v)return;
   const loc=ST[k],pend=SYN[k]===undefined?(loc&&loc.length>0):SYN[k]!==JSON.stringify(loc);if(pend)return;
