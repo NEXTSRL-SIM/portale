@@ -443,6 +443,16 @@ html,body{overscroll-behavior:none}
 .vidc.picc{width:auto;max-width:23%;min-width:52px;min-height:44px;border-radius:14px}.vidc.picc .vt{padding:.35em .55em}.vidc.picc .vt span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
 /* v1.77: tasto trasparente sopra il riquadro «Guarda» stampato (campo zona di video.json) */
 .vidz{position:absolute;z-index:4;padding:0;margin:0;border:1.5px dashed #3b5bdb99;border-radius:10px;background:#3b5bdb0d;cursor:pointer}.vidz span{position:absolute;right:6px;bottom:6px;font:600 var(--vf,12px)/1 Inter,sans-serif;color:#fff;background:#3b5bdb;border-radius:999px;padding:.35em .7em;box-shadow:0 2px 6px #0003}.vidz:active{background:#3b5bdb22}
+.apc{position:absolute;z-index:5;left:75.6%;width:21.4%;top:5.2%;box-sizing:border-box;margin:0;padding:.55em .65em;border:1.5px solid #b8452f;border-radius:10px;background:#fff8ef;color:#8e2a20;box-shadow:0 3px 10px #0002;cursor:pointer;text-align:left;font-size:var(--vf,12px);display:flex;flex-direction:column;gap:.2em;-webkit-tap-highlight-color:transparent}
+.apc b{font:700 1.05em/1.15 Inter,sans-serif;color:#b8452f;white-space:nowrap}.apc small{font:500 .85em/1.2 Inter,sans-serif;color:#8a7c68}.apc:active{background:#f6e6d6}
+.apc.picc{width:auto;max-width:23%;min-width:52px;min-height:44px;justify-content:center;border-radius:14px;padding:.35em .55em}.apc b i{font-style:normal}.apc.picc{max-width:23.5%;padding:.35em .45em;overflow:hidden}.apc.picc b{font-size:.76em;white-space:nowrap;letter-spacing:-.01em}.apc.picc b i{display:block;line-height:1.1}.apc.picc small{display:none}
+.apg{position:absolute;z-index:5;left:75.6%;width:21.4%;box-sizing:border-box;margin:0;padding:.3em .2em;border:0;background:none;color:#8e2a20;text-align:left;font:600 calc(var(--vf,12px)*.85)/1.2 Inter,sans-serif;text-decoration:underline;cursor:pointer}.apg.picc{max-width:23%;width:auto}
+.apx{border:1px solid #b8452f88;border-radius:12px;background:#2a2421;padding:8px 10px;margin:8px 0 0;font:13px/1.35 Inter,sans-serif;color:#efe7da}.apx[hidden]{display:none}
+.apx .apxT{display:flex;align-items:center;gap:6px}.apx .apxT b{color:#ffb38f;font-weight:700;white-space:nowrap}.apx .apxT span{flex:1;min-width:0;color:#cfc3b2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apx .apxT button{flex:none;min-width:36px;min-height:32px;border:0;border-radius:8px;background:#3a332e;color:#efe7da;font:600 14px Inter,sans-serif}
+.apx p{margin:6px 0 0;color:#d8cdbd}.apx details{margin-top:6px}.apx summary{cursor:pointer;color:#a99c8c;font-size:12px}
+.apx pre{white-space:pre-wrap;max-height:180px;overflow:auto;font:11.5px/1.35 Inter,sans-serif;color:#cfc3b2;background:#1d1a18;border-radius:8px;padding:6px 8px;margin:6px 0 0}
+.msg .apsv{display:block;margin-top:10px;min-height:38px;padding:0 12px;border:1px solid #b8452f;border-radius:10px;background:#3a2a24;color:#ffd9c6;font:600 12.5px Inter,sans-serif;white-space:normal;text-align:left}.msg .apsv:disabled{opacity:.6}
 .vidO{position:fixed;inset:0;z-index:150;background:#000c;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}.vidO[hidden]{display:none!important}
 .vidF{width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;background:#111;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #000a}
 .vidH{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;color:#f3ead9}.vidH b{flex:1;min-width:0;font:600 15px Inter,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vidH button{flex:none;min-width:44px;min-height:40px;border:0;border-radius:10px;background:#2a2a2a;color:#fff;font:600 18px Inter,sans-serif}
@@ -605,6 +615,7 @@ body.tel-q .phone .ps{height:calc(100dvh - 64px - env(safe-area-inset-top))}
  <div class="pane" id="ast"><button class="astpy" id="astPy">›_ Terminale Python</button><div class="telq" id="telqBox"><p id="telqTxt" hidden></p><button id="telqGo">Leggi e scrivi qui</button></div><div class="astoff" id="astOff" hidden><div class="aoI">✎</div><b>L'astuccio è sull'iPad</b><p>Gli strumenti adesso sono sul tablet. Toccando qui li sposti sul telefono e il tablet resta tutto per la pagina.</p><button id="astPrendi">Sposta l'astuccio sul telefono</button></div><div class="pquick" id="pquick"></div><div class="ptools" id="ptools"></div><div id="psz" hidden></div><div id="ppal" hidden></div></div>
  <div class="pane" id="pcalc"></div><div class="pane" id="pmn"><div class="bst tel" id="pstato" role="status" hidden><b></b><span></span></div><div class="pcmd" id="pcmd"></div><div class="pcarta" id="pcarta" hidden></div><div class="pcarta pmenu" id="pmenu" hidden></div></div>
  <div class="pane on" id="ia"><div class="pch"><button id="pcLst" aria-expanded="false">Conversazioni ▾</button><span id="pcTit"></span><button id="pcNew">Nuova</button></div><div class="pcl" id="pcList" hidden></div><div class="chat" id="chat"><div class="msg">Sono accanto a te. Quando vuoi leggo la pagina che stai scrivendo.</div></div>
+  <div class="apx" id="apx" hidden role="group" aria-label="Approfondimento della pagina"><div class="apxT"><b>✦ Approfondisci</b><span id="apxS"></span><button id="apxX" type="button" aria-label="Annulla l'approfondimento">✕</button></div><p id="apxR"></p><details><summary>Cosa mando a Claude</summary><pre id="apxD"></pre></details></div>
   <div class="ask"><input id="q" placeholder="Chiedi a Claude: conosce la memoria di Next" aria-label="Domanda per Claude" enterkeyhint="send"><button id="qGo">Invia</button></div>
   <button class="put" id="read">Leggi la pagina</button><button class="put put2" id="grafo">Analizza la mia scrittura</button>
   <div class="demo">Rispondo con la memoria di Next e la trascrizione della pagina aperta sull'iPad.</div></div>
@@ -688,7 +699,12 @@ var UTENTE='';
    («Ferma» resta premibile anche con while True: print()); _ChiediInput deriva da BaseException e, se il programma inghiotte la
    domanda, la si rilancia. Il worker non vede IndexedDB né Cache; Pyodide verificato con sha384. Programma corrente in «pycur».
    Video: campo facoltativo zona:{x,y,w,h} in video.json (tasto trasparente sopra il riquadro stampato) e piccole correzioni. */
-const VERSIONE='1.77 · 27/12/2026';
+/* v1.78 (27/12/2026): tasto «✦ Approfondisci» su ogni pagina dei quaderni-libro (colonna APPUNTI, sotto «▶ Guarda»).
+   Apre la chat con Claude già esistente (chat_invia dell'edge, nessuna modifica all'edge) con una richiesta pronta: approfondimento
+   della pagina per Sante (fotovoltaico, principiante in IA, esempi di Next). Contesto mandato come pagina_testo: testo stampato da
+   righe.json, frasi evidenziate (tratti k='hl', stesso calcolo dell'edge), giorno, titolo, appunti a mano già trascritti.
+   Sante può aggiungere la sua domanda. La risposta si salva come pagine di appunti in fondo al quaderno (testi posati). */
+const VERSIONE='1.78 · 27/12/2026';
 const SBURL='https://pnxhthrheqeucoisifjw.supabase.co',SBPUB='sb_publishable_krNaDAk8GFjvuZ-UGcBwtA_tDg-Fn4N';
 let TOKEN='';try{TOKEN=localStorage.getItem('portale_token')||''}catch(e){}
 /* tempo massimo solo per le letture brevi e per la conversione: salvataggi, aperture e Claude possono durare quanto serve (revisione 147) */
@@ -1861,7 +1877,7 @@ function vidAgg(){const b=S.open>=0?B():null,lib=b?libroDi(b):'';if(lib)vidCaric
    const t=document.createElement('span');t.className='vt';const p=document.createElement('b');p.textContent='▶ Guarda';const q=document.createElement('span');q.textContent=v.titolo;/* v1.77: sul bollino una parola molto lunga (anche con l'apostrofo) usa un carattere un po' più piccolo invece di spezzarsi */if(picc&&Math.max(...v.titolo.split(/\s+/).map(w=>w.length))>14)q.style.fontSize='.8em';const d=document.createElement('small');d.textContent=vidDur(v.dur);
    t.append(p,q,d);c.append(t);c.setAttribute('aria-label','Guarda il video: '+v.titolo+', '+vidDur(v.dur))}};
  metti(book,b?pn():0);
- const o=$('otherW');metti(o,b&&S.two&&!closed?+o.dataset.n:0)}
+ const o=$('otherW');metti(o,b&&S.two&&!closed?+o.dataset.n:0);try{apAgg()}catch(e){}}
 /* lettore */
 function vidApri(v){if(!v)return;closePops();const o=$('vidO'),vd=$('vidV');$('vidT').textContent=v.titolo+' · '+vidDur(v.dur);
  vd.textContent='';if(v.mini)vd.poster=v.mini;else vd.removeAttribute('poster');vd.src=v.file;o.hidden=false;
@@ -2458,13 +2474,14 @@ function pcMsg(m){const d=document.createElement('div');d.className='msg'+(m.r==
   d.append(f)}return d}
 const pcAdd=m=>{const d=pcMsg(m);$('chat').append(d);$('chat').scrollTop=1e9;return d};
 const pcNota=(t,prima)=>{const d=document.createElement('div');d.className='msg nota';d.textContent=t;if(prima&&prima.parentNode)prima.parentNode.insertBefore(d,prima);else $('chat').append(d);$('chat').scrollTop=1e9;return d};
-async function pcInvia(){const q=$('q').value.trim();if(!q||pcInvia.busy)return;$('q').value='';pcInvia.busy=true;$('qGo').disabled=true;$('pcList').hidden=true;$('pcLst').setAttribute('aria-expanded','false');
+async function pcInvia(){if(AP&&!pcInvia.busy){if(AP.c)apInvia();return}const q=$('q').value.trim();if(!q||pcInvia.busy)return;$('q').value='';pcInvia.busy=true;$('qGo').disabled=true;$('pcList').hidden=true;$('pcLst').setAttribute('aria-expanded','false');
  pcAdd({r:'u',t:q});const w=pcNota('Claude sta cercando nella memoria di Next…');
- let c=null;try{c=await pcContesto()}catch(_){}const pt=c&&c.testo.trim()?c.testo:'';
+ /* v1.78: nel seguito di un approfondimento il contesto resta la pagina del libro */
+ const apc=PCID&&AP_CONV[PCID]||null;let c=null;if(!apc)try{c=await pcContesto()}catch(_){}const pt=apc?apc.pt:(c&&c.testo.trim()?c.testo:'');
  if(!pt)pcNota(PH&&(!R||!remoteOn)?'L\'iPad non è collegato: rispondo senza la pagina.':(c&&c.numero?'Della pagina '+c.numero+' non ho ancora la trascrizione: rispondo senza la pagina.':'Nessuna pagina aperta: rispondo senza la pagina.'),w);
  const manda=id=>api('chat_invia',{id:id||undefined,testo:q,...(pt?{pagina_testo:pt}:{})});
  try{let r;try{r=await manda(PCID)}catch(e){if(PCID&&/conversazione/.test(String(e.message))){pcSalva(null);r=await manda(null)}else throw e}
-  pcSalva(r.id);w.remove();pcAdd({r:'a',t:r.risposta,fonti:r.fonti,web:r.web});if(r.titolo)$('pcTit').textContent=r.titolo}
+  pcSalva(r.id);w.remove();const dm=pcAdd({r:'a',t:r.risposta,fonti:r.fonti,web:r.web});if(apc){AP_CONV[r.id]=apc;apSalvaTasto(dm,r.risposta,apc.c)}if(r.titolo)$('pcTit').textContent=r.titolo}
  catch(e){w.remove();pcAdd({r:'a',t:e.message==='sessione'?'Devi rientrare con la tua mail e password.':'Non sono riuscito a rispondere: '+(e.message||'')})}
  finally{pcInvia.busy=false;$('qGo').disabled=false}}
 function pcNuova(){pcSalva(null);pcPrimo.fatto=1;$('chat').textContent='';$('pcTit').textContent='';$('pcList').hidden=true;$('pcLst').setAttribute('aria-expanded','false');
@@ -2484,6 +2501,130 @@ async function pcElenco(){const L=$('pcList');if(!L.hidden){L.hidden=true;$('pcL
  catch(e){p.textContent='Non riesco a leggere le conversazioni: '+e.message}}
 $('pcList').onclick=e=>{const b=e.target.closest('[data-id]');if(b)pcApri(b.dataset.id)};
 $('pcLst').onclick=pcElenco;$('pcNew').onclick=pcNuova;$('qGo').onclick=pcInvia;
+
+/* ===== v1.78 · «✦ Approfondisci» sulle pagine dei quaderni-libro =====
+   Il tasto sta nella colonna APPUNTI, sotto il riquadro «▶ Guarda» (o in alto se la pagina non ha video): non copre il testo stampato
+   e un tratto di penna che parte lì non scrive. Il tocco apre la chat con Claude (la stessa di sempre) con la carta dell'approfondimento:
+   la richiesta è pronta, Sante può aggiungere la sua domanda nel campo e premere «Approfondisci». Si usa chat_invia così com'è:
+   testo = richiesta (con chi è Sante e come vuole la spiegazione), pagina_testo = pagina del libro (titolo, giorno, frasi evidenziate,
+   testo stampato da righe.json, appunti a mano già trascritti), al massimo 3000 caratteri come accetta l'edge.
+   Ogni approfondimento apre una conversazione nuova; le domande successive nella stessa conversazione mandano ancora la pagina.
+   «Salva negli appunti del quaderno» scrive la risposta come testi posati (gli stessi di «Scrivi») sulle prime pagine libere in fondo
+   al quaderno; sulla pagina del libro compare poi il richiamo «Approfondimento a pag. N». */
+var AP=null;const AP_CONV={};const RIGHE_LIB=new Map();
+function righeLibro(lib){const v=libQ(lib),c=RIGHE_LIB.get(lib);if(c&&c.v===v)return c.d?Promise.resolve(c.d):c.p;
+ const o={v,d:null,p:null};o.p=fetch(LIBRO_URL+lib+'/righe.json'+v).then(r=>r.ok?r.json():null).then(j=>{o.d=j&&typeof j==='object'&&!Array.isArray(j)?j:null;if(!o.d&&RIGHE_LIB.get(lib)===o)RIGHE_LIB.delete(lib);return o.d}).catch(()=>{if(RIGHE_LIB.get(lib)===o)RIGHE_LIB.delete(lib);return null});
+ RIGHE_LIB.set(lib,o);return o.p}
+const apRighe=a=>(Array.isArray(a)?a:[]).filter(r=>r&&typeof r.t==='string'&&Array.isArray(r.b)&&r.b.length===4&&r.b.every(v=>typeof v==='number'&&Number.isFinite(v))).slice(0,500);
+/* testo della pagina: parole spezzate a fine riga ricomposte, a capo fra i paragrafi */
+function apTesto(R){let out='',prec=null;for(const r of R){const t=r.t.replace(/\s+/g,' ').trim();if(!t)continue;
+  if(prec){const h=Math.max(.008,prec.b[3]-prec.b[1]),gap=r.b[1]-prec.b[3];
+   if(/\p{L}-$/u.test(out)&&/^\p{Ll}/u.test(t)&&gap>=-.002&&gap<h*1.2)out=out.slice(0,-1)+t;
+   else out+=(gap>h*.9||r.b[1]<prec.b[1]-.002?'\n':' ')+t}else out=t;prec=r}return out}
+/* titolo: le righe più alte nella parte alta della pagina (non le intestazioni Livello/Giorno) */
+function apTitoloPag(R){const C=R.filter(r=>r.b[1]<.35&&r.b[3]-r.b[1]>=.024&&r.t.trim().length>=3&&!/^(Livello|Giorno)\b/i.test(r.t.trim()));if(!C.length)return '';
+ const hm=Math.max(...C.map(r=>r.b[3]-r.b[1]));return C.filter(r=>Math.abs(r.b[3]-r.b[1]-hm)<.0025).map(r=>r.t.trim()).join(' ').replace(/(\p{L})- (\p{Ll})/gu,'$1$2').slice(0,120)}
+/* frasi evidenziate: lo stesso calcolo di evidenziate() dell'edge (tratti k='hl' incrociati con le righe, gomma dopo esclusa) */
+function apEvidenziate(tratti,righe,W,H){W=W||800;H=H||1067;const arr=(Array.isArray(tratti)?tratti:[]).filter(s=>s&&!s.clr&&Array.isArray(s.p));const seg=[];
+ arr.forEach((s,i)=>{if(s.k!=='hl')return;const gomme=arr.slice(i+1).filter(g=>g.k==='gomma');
+  const via=q=>gomme.some(g=>{const r=(g.w||16)/2;return g.p.some(z=>Math.hypot((z[0]-q[0])*W,(z[1]-q[1])*H)<=r)});let prec=null;
+  for(const q of s.p){if(!Array.isArray(q)||typeof q[0]!=='number'||via(q)){prec=null;continue}
+   if(prec)seg.push([Math.min(prec[0],q[0]),Math.max(prec[0],q[0]),(prec[1]+q[1])/2]);else seg.push([q[0],q[0],q[1]]);prec=q}});
+ if(!seg.length)return [];const pezzi=[],out=[];
+ righe.forEach((r,ir)=>{const [x0,y0,x1,y1]=r.b,t=String(r.t||'');if(!(x1>x0)||!t)return;const h=y1-y0,lo=y0+h*.15,hi=y1-h*.15;
+  const iv=seg.filter(g=>g[2]>=lo&&g[2]<=hi&&g[1]>=x0&&g[0]<=x1).map(g=>[Math.max(x0,g[0]),Math.min(x1,g[1])]).sort((a,b)=>a[0]-b[0]);if(!iv.length)return;
+  const U=[];for(const v of iv){const l=U[U.length-1];if(l&&v[0]<=l[1]+.012)l[1]=Math.max(l[1],v[1]);else U.push([...v])}
+  for(const [a,z] of U){if((z-a)<.025&&(z-a)/(x1-x0)<.12)continue;let i0=Math.floor((a-x0)/(x1-x0)*t.length),i1=Math.ceil((z-x0)/(x1-x0)*t.length);
+   while(i0>0&&t[i0-1]!==' ')i0--;while(i1<t.length&&t[i1]!==' ')i1++;const p=t.slice(i0,i1).trim();if(p)pezzi.push({t:p,riga:ir,inizio:i0===0,fine:i1>=t.length})}});
+ for(const p of pezzi){const l=out.length?out[out.length-1]:null;if(l&&l.fine&&/\p{L}-$/u.test(l.t)&&p.inizio&&p.riga===l.riga+1){l.t=l.t.slice(0,-1)+p.t;l.fine=p.fine;l.riga=p.riga}else out.push({...p})}
+ return out.map(p=>p.t)}
+async function apContesto(b,n){const m=LIBRO_RE.exec(paperOf(b,n)||'');if(!m)return null;const lib=m[1],nome=m[2],D=await righeLibro(lib),R=D?apRighe(D[nome]):[];
+ let titolo=apTitoloPag(R),segue=false;
+ if(!titolo&&D)for(let k=n-1;k>=Math.max(1,n-8)&&!titolo;k--){const x=LIBRO_RE.exec(paperOf(b,k)||'');if(!x||x[1]!==lib)break;titolo=apTitoloPag(apRighe(D[x[2]]));segue=!!titolo}
+ const g=R.map(r=>/\bGiorno\s+(\d{1,3})\b/.exec(r.t)).find(Boolean);
+ const ev=apEvidenziate(ST[b.id+'#'+n]||[],R,book.clientWidth||800,book.clientHeight||1067).map(x=>x.slice(0,300)).slice(0,12);
+ const tr=TRC[b.id+'#'+n];
+ return {qid:b.id,qn:String(b.n||'Quaderno').slice(0,80),n,lib,nome,titolo,segue,giorno:g?+g[1]:0,testo:apTesto(R),ev,mano:tr&&tr.t?String(tr.t).trim().slice(0,800):'',letto:!!D&&R.length>0}}
+function apDove(c){return 'la pagina '+c.n+' del mio corso di IA'+(c.titolo?' «'+c.titolo+'»'+(c.segue?' (seguito)':''):'')+(c.giorno?', giorno '+c.giorno:'')}
+function apRichiesta(c,dom){let t='Approfondisci '+apDove(c)+'.\nSono un imprenditore del fotovoltaico (Next) e in IA sono principiante: spiegami meglio i concetti della pagina'+(c.ev.length?', soprattutto le frasi che ho evidenziato':'')+', un passo alla volta, con esempi concreti del lavoro di Next (contatti, preventivi, impianti, monitoraggio). Lascia i termini tecnici in inglese come si usano (per esempio transformer, embedding, token) e spiegali. Chiudi con una cosa semplice da provare o da tenere a mente.';
+ if(dom)t+='\nLa mia domanda: '+dom;return t.slice(0,3900)}
+function apPagina(c){let h='Pagina '+c.n+' del quaderno-libro «'+c.qn+'» (libro '+c.lib+', pagina '+c.nome+')'+(c.giorno?' · Giorno '+c.giorno:'')+(c.titolo?' · '+c.titolo+(c.segue?' (seguito)':''):'')+'.';
+ if(c.ev.length){let e='\n\nFrasi evidenziate da Sante su questa pagina:';for(const x of c.ev){if(e.length+x.length>1300)break;e+='\n- «'+x+'»'}h+=e}
+ if(c.testo){const r=2990-h.length-32;if(r>200)h+='\n\nTesto stampato della pagina:\n'+(c.testo.length>r?c.testo.slice(0,r-1)+'…':c.testo)}
+ if(c.mano&&2990-h.length>120)h+='\n\nAppunti scritti a mano sulla pagina: '+c.mano.slice(0,2990-h.length-40);
+ return h.slice(0,3000)}
+function apChiudi(){AP=null;$('apx').hidden=true;$('qGo').textContent='Invia';$('q').placeholder='Chiedi a Claude: conosce la memoria di Next'}
+async function apApri(n){if(S.open<0||!B()||!(n>=1))return;const b=B();closePops();openClaude();
+ AP={n,qid:b.id,c:null};$('apx').hidden=false;$('apxS').textContent='pagina '+n;$('apxR').textContent='Leggo la pagina…';$('apxD').textContent='';
+ $('qGo').textContent='Approfondisci';$('q').placeholder='Aggiungi la tua domanda (se vuoi), poi Approfondisci';$('pcList').hidden=true;$('pcLst').setAttribute('aria-expanded','false');
+ let c=null;try{c=await apContesto(b,n)}catch(e){}
+ if(!AP||AP.n!==n||AP.qid!==b.id)return;
+ if(!c){$('apxR').textContent='Questa non è una pagina del libro.';return}
+ AP.c=c;$('apxS').textContent='pagina '+n+(c.titolo?' · '+c.titolo:'')+(c.giorno?' · giorno '+c.giorno:'');
+ $('apxR').textContent=(c.letto?'Chiedo a Claude di spiegarti meglio questa pagina, con esempi di Next. Mando il testo della pagina':'Non riesco a leggere il testo della pagina adesso: Claude avrà solo il numero e il titolo')+(c.ev.length?(c.ev.length===1?' e la frase che hai evidenziato.':' e le '+c.ev.length+' frasi che hai evidenziato.'):'.')+' Se vuoi, scrivi qui sotto la tua domanda.';
+ $('apxD').textContent=apRichiesta(c,'')+'\n\n— contesto della pagina —\n'+apPagina(c)}
+$('apxX').onclick=apChiudi;
+async function apInvia(){if(pcInvia.busy||!AP||!AP.c)return;const c=AP.c,dom=$('q').value.trim().slice(0,1500),testo=apRichiesta(c,dom),pt=apPagina(c);
+ $('q').value='';apChiudi();pcInvia.busy=true;$('qGo').disabled=true;
+ /* conversazione nuova per ogni approfondimento */
+ pcSalva(null);pcPrimo.fatto=1;$('chat').textContent='';$('pcTit').textContent='';
+ pcAdd({r:'u',t:testo});const w=pcNota('Claude sta preparando l\'approfondimento della pagina '+c.n+'…');
+ try{const r=await api('chat_invia',{testo,pagina_testo:pt});pcSalva(r.id);AP_CONV[r.id]={pt,c};w.remove();
+  const d=pcAdd({r:'a',t:r.risposta,fonti:r.fonti,web:r.web});apSalvaTasto(d,r.risposta,c);apInizio(d);if(r.titolo)$('pcTit').textContent=r.titolo}
+ catch(e){w.remove();pcAdd({r:'a',t:e.message==='sessione'?'Devi rientrare con la tua mail e password.':'Non sono riuscito a rispondere: '+(e.message||'')})}
+ finally{pcInvia.busy=false;$('qGo').disabled=false}}
+/* la risposta lunga si legge dall'inizio: la chat scorre fino alla sua prima riga */
+function apInizio(d){try{const ch=$('chat');ch.scrollTop=Math.max(0,d.getBoundingClientRect().top-ch.getBoundingClientRect().top+ch.scrollTop-8)}catch(_){}}
+function apSalvaTasto(d,testo,c){if(!d||!c||!testo)return;const b=document.createElement('button');b.type='button';b.className='apsv';b.textContent='Salva negli appunti del quaderno';b.onclick=()=>apSalva(b,testo,c);d.append(b)}
+/* prima pagina con l'approfondimento della pagina n (testi posati con ap=n), cercata a ogni cambio del quaderno */
+const AP_SV={e:-1,m:null};
+function apSalvato(b,n){if(AP_SV.e!==EPOCH||AP_SV.q!==b.id){const m=new Map(),pre=b.id+'#';for(const k in ST){if(!k.startsWith(pre))continue;const p=+k.slice(pre.length);for(const o of ST[k]||[])if(o&&!o.clr&&o.ap>=1&&o.t!=null&&!(m.get(o.ap)<=p))m.set(o.ap,p)}AP_SV.e=EPOCH;AP_SV.q=b.id;AP_SV.m=m}return AP_SV.m.get(n)||0}
+function apVai(p){if(S.open<0||!B())return;const b=B();$('all')&&$('all').classList.remove('on');if(closed){S.pg[b.id]=p;redo=[];openCover();save();return}if(p!==pn())flip(p>pn()?1:-1,p)}
+function apSalva(btn,testo,c){if(S.open<0||!B()||B().id!==c.qid){toast('Apri il quaderno «'+c.qn+'» per salvare l\'approfondimento.',4500);return}
+ const b=B(),W=Math.round(book.clientWidth||600),H=Math.round(book.clientHeight||800);
+ /* prima pagina libera dopo l'ultima carta del libro (massimo di carte_pagina + 1), saltando le pagine già scritte;
+    anche le pagine di seguito sono solo pagine libere */
+ let m=0;for(const k of Object.keys(b.pp||{}))if(/^\d+$/.test(k)&&isLibro(b.pp[k]))m=Math.max(m,+k);
+ const scritta=n=>(ST[pkey(n)]||[]).some(s=>s&&!s.clr);const libera=d=>{let n=d;while(scritta(n)||isLibro(paperOf(b,n)))n++;return n};
+ const pulito=String(testo).replace(/\r/g,'').replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/^#{1,6}\s*/gm,'').replace(/^\s*[-*]\s+/gm,'• ').replace(/\n{3,}/g,'\n\n').trim();
+ const fs=Math.max(11,Math.round(W*.021)),lh=Math.round(fs*1.42),fT=Math.round(fs*1.3),lhT=Math.round(fT*1.22),fP=Math.round(fs*.82);
+ const FB=`500 ${fs}px Newsreader, Georgia, serif`,FT=`600 ${fT}px Newsreader, Georgia, serif`,FP=`500 ${fP}px Inter, sans-serif`,x0=.08,mw=W*.84,yMax=H*.9;
+ const wr=(f,s)=>{ctx.save();ctx.font=f;const r=wrapText(ctx,s,mw);ctx.restore();return r};
+ const righe=wr(FB,pulito),tit=wr(FT,'Approfondimento · pagina '+c.n+(c.titolo?' · '+c.titolo:'')),ora=new Date().toLocaleDateString('it-IT');
+ const pag=[];let i=0;
+ let pn_=m;
+ while((i<righe.length||!pag.length)&&pag.length<12){const it=[];pn_=libera(pn_+1);let y=H*.07;
+  if(!pag.length){it.push({t:tit.join('\n'),x:x0,y:(y+fT)/H,c:'#8e2a20',font:FT,f:fT,lh:lhT,rw:W,ap:c.n});y+=fT+lhT*(tit.length-1)+fP*1.6;
+   it.push({t:'Da «'+c.qn+'», pagina '+c.n+(c.giorno?' · giorno '+c.giorno:'')+' · Claude, '+ora,x:x0,y:y/H,c:'#8a7c68',font:FP,f:fP,lh:fP,rw:W,ap:c.n});y+=fP*1.4}
+  else{it.push({t:'Approfondimento · pagina '+c.n+' (seguito)',x:x0,y:(y+fP)/H,c:'#8a7c68',font:FP,f:fP,lh:fP,rw:W,ap:c.n});y+=fP*2}
+  const q=Math.max(1,Math.floor((yMax-y-fs)/lh)+1);let pz=righe.slice(i,i+q);i+=pz.length;
+  while(pz.length&&!pz[0].trim())pz.shift();
+  if(pag.length===11&&i<righe.length)pz=[...pz.slice(0,-1),'… (il resto è nella chat)'];
+  if(pz.length)it.push({t:pz.join('\n'),x:x0,y:(y+fs)/H,c:'#1f1b16',font:FB,f:fs,lh,rw:W,ap:c.n});
+  ensureIds(it);pag.push([pn_,it])}
+ for(const [n_,it] of pag){const k=pkey(n_);ST[k]=(ST[k]||[]).concat(it);try{DIRTY.add(k)}catch(_){}}
+ EPOCH++;save();try{draw();apAgg()}catch(_){}
+ const pf=pag[0][0],pl=pag[pag.length-1][0],dove=pag.length===1?'a pagina '+pf:pl-pf===pag.length-1?'alle pagine '+pf+'–'+pl:'alle pagine '+pag.map(x=>x[0]).join(', ');btn.disabled=true;btn.textContent='Salvato '+dove;
+ const v=document.createElement('button');v.type='button';v.className='apsv';v.textContent='Vai alla pagina '+pf;v.onclick=()=>apVai(pf);btn.after(v);
+ toast('Approfondimento salvato '+dove+' del quaderno',4500)}
+/* posizione: sotto il riquadro del video, se c'è (si aggiorna quando la miniatura arriva o la pagina cambia misura) */
+const AP_RO=typeof ResizeObserver==='function'?new ResizeObserver(es=>{for(const e of es){const cont=e.target.classList.contains('vidc')?e.target.parentElement:e.target;if(cont)apPos(cont)}}):null;
+function apPos(cont){const a=cont.querySelector(':scope>.apc');if(!a)return;const c=cont.querySelector(':scope>.vidc'),H=cont.clientHeight||800;let top=H*.052;
+ if(c&&c.offsetHeight&&c.offsetParent===cont)top=c.offsetTop+c.offsetHeight+Math.max(6,H*.009);
+ a.style.top=Math.round(top)+'px';const g=cont.querySelector(':scope>.apg');if(g)g.style.top=Math.round(top+a.offsetHeight+2)+'px'}
+function apAgg(){const b=S.open>=0?B():null;
+ const metti=(cont,n)=>{if(!cont)return;let a=cont.querySelector(':scope>.apc'),g=cont.querySelector(':scope>.apg');const p=b&&n>=1?paperOf(b,n):'';
+  if(!b||closed||!(n>=1)||!isLibro(p)||/copertina/.test(p)){if(a)a.remove();if(g)g.remove();return}
+  const bw=cont.clientWidth||book.clientWidth||600,picc=bw<480,vf=Math.max(9.5,Math.min(13,bw*.0175)).toFixed(1)+'px';
+  if(!a){a=document.createElement('button');a.type='button';a.className='apc';a.addEventListener('pointerdown',e=>e.stopPropagation());a.addEventListener('click',e=>{e.stopPropagation();apApri(+a.dataset.n)});
+   const t=document.createElement('b'),st=document.createElement('i');st.textContent='✦ ';t.append(st,'Approfondisci');const s=document.createElement('small');s.textContent='spiegami meglio questa pagina';a.append(t,s);cont.append(a);if(AP_RO&&!cont._apro){cont._apro=1;AP_RO.observe(cont)}}
+  a.dataset.n=n;a.classList.toggle('picc',picc);a.style.setProperty('--vf',vf);a.setAttribute('aria-label','Approfondisci la pagina '+n+' con Claude');
+  const c=cont.querySelector(':scope>.vidc');if(c&&AP_RO&&!c._apro){c._apro=1;AP_RO.observe(c)}
+  const sv=apSalvato(b,n);
+  if(sv){if(!g){g=document.createElement('button');g.type='button';g.className='apg';g.addEventListener('pointerdown',e=>e.stopPropagation());g.addEventListener('click',e=>{e.stopPropagation();apVai(+g.dataset.p)});cont.append(g)}
+   g.dataset.p=sv;g.classList.toggle('picc',picc);g.style.setProperty('--vf',vf);g.textContent=(picc?'→ pag. ':'Approfondimento a pag. ')+sv;g.setAttribute('aria-label','Vai all\'approfondimento salvato a pagina '+sv)}else if(g)g.remove();
+  apPos(cont)};
+ metti(book,b?pn():0);const o=$('otherW');metti(o,b&&S.two&&!closed?+o.dataset.n:0)}
 
 
 /* ===== v1.75: TERMINALE PYTHON per gli esercizi del corso =====
